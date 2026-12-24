@@ -5,8 +5,8 @@ metadata:
   type: skill
   status: experimental
   owner: founder
-  last_reviewed: 2026-10-31
-  version: 0.1.0
+  last_reviewed: 2026-12-25
+  version: 0.2.0
 ---
 # 3w-motion-teardown
 
@@ -24,7 +24,7 @@ their tools. Credit both; do not bundle them or invent their capabilities.
 
 ## When to use
 
-Use for a bounded motion-site study from a URL or screen recording, to produce an evidence report, motion specification and original rebuild.
+Use for a bounded motion-site study from a URL or screen recording, to produce an evidence report, motion specification and original rebuild. When the question is only "how was this built?", use the quick code census and stop there.
 
 ## When not to use
 
@@ -48,6 +48,32 @@ real decisions, grouped as multiple choice: scope, art direction, asset rights
 or budget, and target stack. Honour existing answers. Make routine decisions
 yourself. Keep raw bundles, mirrors and shader capture private and excluded
 from public output; never copy source or shaders into the rebuild.
+
+### Quick code census
+
+Use this route for a fast answer with no rebuild. From this skill's folder:
+
+```sh
+python3 -I ../../motion-teardown/agent-system/scripts/teardown_fetch.py \
+  https://example.com /path/to/new-empty-folder --beautify
+```
+
+1. Use a new, empty, private folder for each site. The script downloads the
+   page's scripts and styles and never runs them; neither should you.
+2. Read `census.md` from top to bottom, including its limits. Then read the code
+   at its "Where to read first" lines, in the `pretty/` folder.
+3. For each memorable moment write: timestamp, file and line, mechanism, and
+   why it suits the brand.
+4. Never name a mechanism from frames alone. Before writing "WebGL" or
+   "shader", search the fetched code for its signatures. None found means the
+   claim is unproved.
+5. If a moment has no code behind it, say that only the frame shows it. If the
+   code has a moment that the recording misses, say so too.
+
+`--reanalyze` repeats the census without fetching. `--extra URL` adds a script
+that the page loads later. Code loaded in other ways can be missing, so an
+absent library is not proof that the site does not use it. Move to the eight
+stages when you need measured motion or an original rebuild.
 
 ### Eight stages, in order
 
@@ -101,7 +127,7 @@ Label claims Documented, Interpretation, Hypothesis or Unknown. Retain source UR
 
 ## Output
 
-A scroll map, reconciled evidence report, motion specification, asset plan, build contract and comparison report, with rights exclusions and unresolved questions.
+For the quick census: a table of moments with their mechanisms, evidence and gaps. For the full route: a scroll map, reconciled evidence report, motion specification, asset plan, build contract and comparison report, with rights exclusions and unresolved questions.
 
 ## Quality checks
 

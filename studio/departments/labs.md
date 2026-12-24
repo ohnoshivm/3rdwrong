@@ -13,7 +13,7 @@ Run non-client experiments, develop reusable house technology, and publish open-
 
 Status: proposed registry routing. Source review does not establish live tool performance, licence clearance, runtime connectivity or founder approval.
 
-65 tools; 9 lead, 0 specialist, 7 bench, 49 parked, 0 excluded; 9 active / 56 library.
+66 tools; 9 lead, 1 specialist, 7 bench, 49 parked, 0 excluded; 10 active / 56 library.
 
 ## Sub-departments → jobs → leads
 
@@ -45,6 +45,7 @@ Status: proposed registry routing. Source review does not establish live tool pe
 
 | Tool | Job | Trigger |
 | --- | --- | --- |
+| `skill:ai-website-cloner-template` | `experiments/effect-studies` | Use when deconstructing a reference website (cloning, replication or reverse engineering, including animated pages) for study only; never ship cloned layouts, assets or code in client work. |
 
 ## Bench and parked summary
 
@@ -71,7 +72,7 @@ and the charter gates remain required.
 
 | Sub-department | Lead | Specialist | Bench | Parked | Excluded | Active | Library | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| experiments | 3 | 0 | 7 | 49 | 0 | 3 | 56 | 59 |
+| experiments | 3 | 1 | 7 | 49 | 0 | 4 | 56 | 60 |
 | house-engine | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
 | open-source-showcase | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 3 |
 

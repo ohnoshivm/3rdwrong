@@ -12,7 +12,7 @@ last_reviewed: 2026-10-23
 
 Use this guide alongside the [department charter](../studio/departments/design.md). The [registry](../toolkit/sources/registry.json) owns routing; cards document use. All generated guidance retains its source review state.
 
-Card coverage: **186/186 (100.0%)** lead/specialist tools. Start with the lead; maker ≠ checker.
+Card coverage: **188/188 (100.0%)** lead/specialist tools. Start with the lead; maker ≠ checker.
 
 ## Design qa
 
@@ -145,6 +145,8 @@ Card coverage: **186/186 (100.0%)** lead/specialist tools. Start with the lead; 
   Trigger: A flagship assignment or the studio own identity needs a consequential concept or critique decision; use Opus/max.
 - **Specialist:** [`figma:figma-use-figjam`](../toolkit/cards/design/direction/figma--figma-use-figjam.md) — A FigJam-specific companion skill for the Figma MCP workflow.
   Trigger: A Figma file/workspace exists or is explicitly requested, and the task requires use figjam. Load this prerequisite only for its corresponding Figma operation.
+- **Specialist:** [`skill:3w-site-concept`](../toolkit/cards/design/direction/skill--3w-site-concept.md) — Finds the idea behind a website from the brand's own facts, verbs and materials, and stops for approval before any build.
+  Trigger: Use when a website, landing page or redesign needs its idea before any layout or motion code, or when a site looks generic.
 - **Specialist:** [`skill:alina-head-of-website-department`](../toolkit/cards/design/direction/skill--alina-head-of-website-department.md) — A website-project coordinator for research, art direction, interface, implementation hand-off and evidence-based QA.
   Trigger: When the approved scope specifically requires starting a studio site, identity touchpoint, or coordinated creative web project.
 - **Specialist:** [`skill:ceos-creative-direction`](../toolkit/cards/design/direction/skill--ceos-creative-direction.md) — A digital concept specialist that turns a website brief into distinct, original concept narratives.
@@ -163,6 +165,8 @@ Card coverage: **186/186 (100.0%)** lead/specialist tools. Start with the lead; 
   Trigger: A digital interaction question needs source-backed interface reference research; record it under taste/.
 - **Specialist:** [`skill:3w-taste-graph`](../toolkit/cards/design/direction/skill--3w-taste-graph.md) — The studio's prerequisite for creative output: retrieve curated principles, exemplars and anti-patterns for the actual brief before making work.
   Trigger: Before any creative-output task, load a Taste Graph reference pack for the brief (AGENTS.md; D-0020).
+- **Specialist:** [`skill:awwwards-whiteboard`](../toolkit/cards/design/direction/skill--awwwards-whiteboard.md) — Records real scroll, hover and transition clips from award-level sites and lays them out on one playable board, section by section.
+  Trigger: Use when a website brief needs moving references for each page section and screenshots or link lists are not enough.
 - **Specialist:** [`skill:brutalist-skill`](../toolkit/cards/design/direction/skill--brutalist-skill.md) — A specialist aesthetic system for deliberately industrial, brutalist digital interfaces.
   Trigger: When the approved scope specifically requires exploring or applying the aesthetic system described by this skill.
 - **Specialist:** [`skill:daily-ui-inspiration-capture`](../toolkit/cards/design/direction/skill--daily-ui-inspiration-capture.md) — A workflow specialist for packaging dated UI inspiration references with local evidence and prompts.

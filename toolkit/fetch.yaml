@@ -514,6 +514,23 @@ packages:
     the pinned upstream README for service credentials, native runtimes and optional
     runtime setup.
   component_only: false
+- id: pack-ohnoshivm-agentkindlabs-mit
+  upstream_url: https://github.com/ohnoshivm/AgentKindLabs
+  commit: 0a397c9e106034ce3d17583c9a5fdc1c15261189
+  licence: MIT
+  pin_basis: explicit public installation snapshot; not proof of installed identity
+  destination: ~/.3rdwrong/fetch/pack-ohnoshivm-agentkindlabs-mit
+  what_to_install:
+  - id: skill:awwwards-whiteboard
+    kind: skill
+    role: specialist
+    candidates:
+    - awwwards-whiteboard
+    upstream_name: awwwards-whiteboard
+  runtime_setup: Source checkout only. No third-party setup hooks are executed. Read
+    the pinned upstream README for service credentials, native runtimes and optional
+    runtime setup.
+  component_only: false
 - id: pack-mengto-skills-mit
   upstream_url: https://github.com/MengTo/Skills
   commit: 398cd41c86ba42fbb30e944ae507f463648f08b7

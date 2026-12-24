@@ -3,7 +3,7 @@ title: "Design: consistency qa"
 type: guide
 status: proposed
 owner: founder
-last_reviewed: 2026-10-24
+last_reviewed: 2026-12-25
 ---
 # Consistency qa
 

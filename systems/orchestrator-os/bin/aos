@@ -1,0 +1,1145 @@
+#!/usr/bin/env python3
+"""aos — ORCHESTRATOR OS runtime.
+
+Enforces the parts of the system a prompt cannot: DELEGATE-12 contracts,
+pre-flight validation, a task state machine, file-ownership collisions,
+retry and concurrency limits, schema-checked handoffs, blind-review briefs,
+durable memory and the evaluation scorecard.
+
+Standard library only. Python 3.9+.
+"""
+import argparse
+import contextlib
+import fnmatch
+import json
+import os
+import re
+import shutil
+import statistics
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+HOME = Path(__file__).resolve().parent.parent
+TEMPLATES = HOME / "templates"
+SCHEMAS = HOME / "schemas"
+WS = "agent-os"
+
+STATUSES = ["pending", "active", "blocked", "failed", "review", "accepted"]
+TRANSITIONS = {
+    "pending": {"active", "blocked"},
+    "active": {"review", "failed", "blocked", "pending"},
+    "blocked": {"pending", "active", "failed"},
+    "review": {"accepted", "pending", "failed"},
+    "failed": {"pending"},
+    "accepted": set(),
+}
+SECTIONS = [
+    "OBJECTIVE", "WHY", "SCOPE", "CONTEXT", "INPUTS", "CAPABILITIES",
+    "METHOD", "CONSTRAINTS", "DELIVERABLES", "ACCEPTANCE CRITERIA",
+    "VERIFICATION", "HANDOFF",
+]
+SECTION_ALIASES = {"ACCEPTANCE": "ACCEPTANCE CRITERIA"}
+NEVER_NA = {"OBJECTIVE", "SCOPE", "DELIVERABLES", "ACCEPTANCE CRITERIA", "VERIFICATION", "HANDOFF"}
+BLIND_SECTIONS = ["OBJECTIVE", "SCOPE", "DELIVERABLES", "ACCEPTANCE CRITERIA", "VERIFICATION", "CONSTRAINTS"]
+SUBJECTIVE = [
+    "best", "good", "great", "nice", "clean", "beautiful", "high-quality", "high quality",
+    "appropriate", "appropriately", "properly", "as needed", "robust", "intuitive",
+    "user-friendly", "modern", "polished", "etc", "and so on", "reasonable",
+]
+REJECT_CATEGORIES = ["quality", "evidence", "scope", "routing", "incomplete", "regression", "other"]
+PLACEHOLDER = re.compile(r"\{\{[^}]*\}\}")
+DEFAULT_LIMITS = {"max_concurrency": 4, "max_attempts": 3, "max_tasks": 40}
+
+
+class AosError(Exception):
+    pass
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def today():
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+# --------------------------------------------------------------------------- workspace
+
+class Workspace:
+    def __init__(self, root):
+        self.root = Path(root).resolve()  # project root
+        self.dir = self.root / WS
+        self.state_path = self.dir / "STATE.json"
+
+    @classmethod
+    def find(cls, explicit=None):
+        if explicit:
+            ws = cls(explicit)
+            if not ws.state_path.exists():
+                raise AosError("no %s/STATE.json under %s (run `aos init`)" % (WS, ws.root))
+            return ws
+        env = os.environ.get("AOS_ROOT")
+        if env:
+            return cls.find(env)
+        p = Path.cwd().resolve()
+        for cand in [p] + list(p.parents):
+            if (cand / WS / "STATE.json").exists():
+                return cls(cand)
+        raise AosError("no %s/ workspace found from %s upward (run `aos init`)" % (WS, p))
+
+    def path(self, *parts):
+        return self.dir.joinpath(*parts)
+
+    def rel(self, p):
+        try:
+            return str(Path(p).resolve().relative_to(self.root))
+        except ValueError:
+            return str(p)
+
+    @contextlib.contextmanager
+    def locked(self):
+        """Exclusive lock so parallel workers can call aos safely."""
+        lock = self.path(".lock")
+        fh = open(lock, "a+")
+        try:
+            try:
+                import fcntl
+                fcntl.flock(fh, fcntl.LOCK_EX)
+            except ImportError:  # non-POSIX: best effort
+                pass
+            yield
+        finally:
+            fh.close()
+
+    def load(self):
+        with open(self.state_path) as f:
+            return json.load(f)
+
+    def save(self, state):
+        state["updated_at"] = now()
+        fd, tmp = tempfile.mkstemp(dir=str(self.dir), prefix=".state.", suffix=".json")
+        with os.fdopen(fd, "w") as f:
+            json.dump(state, f, indent=2)
+            f.write("\n")
+        os.replace(tmp, self.state_path)
+
+    def task(self, state, tid):
+        t = state["tasks"].get(tid)
+        if not t:
+            raise AosError("unknown task %s" % tid)
+        return t
+
+
+def transition(task, to, note=""):
+    frm = task["status"]
+    if to not in TRANSITIONS[frm]:
+        raise AosError("illegal transition %s -> %s for %s" % (frm, to, task["id"]))
+    task["status"] = to
+    task["updated_at"] = now()
+    task["history"].append({"from": frm, "to": to, "at": task["updated_at"], "note": note})
+
+
+# --------------------------------------------------------------------------- contracts
+
+def parse_contract(text):
+    """Return (headers dict, sections dict) from a DELEGATE-12 markdown contract."""
+    headers, sections, current = {}, {}, None
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    for line in text.splitlines():
+        m = re.match(r"^##\s+(?:\d+[.)]\s*)?(.+?)\s*$", line)
+        if m and not line.startswith("###"):
+            name = m.group(1).strip().upper()
+            name = SECTION_ALIASES.get(name, name)
+            current = name
+            sections[current] = []
+            continue
+        if current is None:
+            hm = re.match(r"^([A-Za-z][A-Za-z ]+):\s*(.*)$", line)
+            if hm:
+                headers[hm.group(1).strip().lower()] = hm.group(2).strip()
+        else:
+            sections[current].append(line)
+    return headers, {k: "\n".join(v).strip() for k, v in sections.items()}
+
+
+def split_list(value):
+    if not value or value.strip().lower() in ("none", "n/a", "-", ""):
+        return []
+    return [v.strip() for v in value.split(",") if v.strip()]
+
+
+def is_na(body):
+    return bool(re.match(r"^\s*(n/?a|none|not applicable)\b", body, re.I))
+
+
+def list_items(body):
+    return [l for l in body.splitlines() if re.match(r"^\s*(?:[-*+]|\d+[.)])\s+\S", l)]
+
+
+def paths_overlap(a, b):
+    a, b = a.rstrip("/"), b.rstrip("/")
+    if a == b or fnmatch.fnmatch(a, b) or fnmatch.fnmatch(b, a):
+        return True
+    return a.startswith(b + "/") or b.startswith(a + "/")
+
+
+def find_cycle(tasks):
+    color = {}
+
+    def visit(n, stack):
+        color[n] = 1
+        for d in tasks.get(n, {}).get("depends_on", []):
+            if d not in tasks:
+                continue
+            if color.get(d) == 1:
+                return stack + [n, d]
+            if not color.get(d):
+                c = visit(d, stack + [n])
+                if c:
+                    return c
+        color[n] = 2
+        return None
+
+    for n in tasks:
+        if not color.get(n):
+            c = visit(n, [])
+            if c:
+                return c
+    return None
+
+
+def preflight(ws, state, tid):
+    """Validate a task contract before dispatch. Returns (errors, warnings)."""
+    task = ws.task(state, tid)
+    cpath = ws.path(task["contract"])
+    errors, warnings = [], []
+    if not cpath.exists():
+        return ["contract file missing: %s" % ws.rel(cpath)], []
+    headers, sections = parse_contract(cpath.read_text())
+
+    # headers
+    if headers.get("task id") != tid:
+        errors.append("header 'Task ID' must be %s (found %r)" % (tid, headers.get("task id")))
+    for h in ("specialist",):
+        if not headers.get(h):
+            errors.append("header '%s' is empty" % h.title())
+    for h, v in headers.items():
+        if PLACEHOLDER.search(v):
+            errors.append("header '%s' still has a placeholder: %s" % (h.title(), v))
+
+    # sections
+    for name in SECTIONS:
+        if name not in sections:
+            errors.append("missing section: ## %s" % name)
+            continue
+        body = sections[name]
+        if not body:
+            errors.append("section %s is empty" % name)
+            continue
+        ph = PLACEHOLDER.findall(body)
+        if ph:
+            errors.append("section %s has unfilled placeholders: %s" % (name, ", ".join(ph[:3])))
+        if name in NEVER_NA and is_na(body):
+            errors.append("section %s cannot be N/A" % name)
+    extra = [s for s in sections if s not in SECTIONS]
+    if extra:
+        warnings.append("unrecognised sections (ignored): %s" % ", ".join(extra))
+
+    obj = sections.get("OBJECTIVE", "")
+    if obj:
+        sentences = [s for s in re.split(r"(?<=[.!?])\s+", obj) if s.strip()]
+        if len(obj.split()) > 70 or len(sentences) > 3:
+            warnings.append("OBJECTIVE is long; it should name one outcome (%d words)" % len(obj.split()))
+
+    scope = sections.get("SCOPE", "")
+    if scope and not is_na(scope):
+        if not re.search(r"^\s*included\s*:", scope, re.I | re.M):
+            errors.append("SCOPE must contain an 'Included:' list")
+        if not re.search(r"^\s*excluded\s*:", scope, re.I | re.M):
+            errors.append("SCOPE must contain an 'Excluded:' list (explicit exclusions prevent scope creep)")
+
+    acc = sections.get("ACCEPTANCE CRITERIA", "")
+    items = list_items(acc)
+    if acc and not items:
+        errors.append("ACCEPTANCE CRITERIA must be a list of observable pass/fail conditions")
+    for item in items:
+        low = " " + re.sub(r"[^a-z\- ]", " ", item.lower()) + " "
+        hits = [w for w in SUBJECTIVE if " %s " % w in low]
+        if hits:
+            warnings.append("subjective acceptance criterion (%s): %s" % (", ".join(hits), item.strip()[:90]))
+
+    if not list_items(sections.get("DELIVERABLES", "")) and sections.get("DELIVERABLES"):
+        warnings.append("DELIVERABLES should list each artefact, format and location")
+
+    caps = sections.get("CAPABILITIES", "")
+    if caps and not re.search(r"^\s*tools\s*:", caps, re.I | re.M):
+        warnings.append("CAPABILITIES has no 'Tools:' line")
+    if caps and not re.search(r"^\s*budget\s*:", caps, re.I | re.M):
+        warnings.append("CAPABILITIES has no 'Budget:' line (time/token/cost limit)")
+
+    # dependencies
+    tasks = state["tasks"]
+    dep_owns = []
+    for d in task["depends_on"]:
+        if d not in tasks:
+            errors.append("dependency %s does not exist" % d)
+        elif tasks[d]["status"] != "accepted":
+            errors.append("dependency %s is not accepted (status: %s)" % (d, tasks[d]["status"]))
+        else:
+            dep_owns += tasks[d]["owns"]
+    cyc = find_cycle(tasks)
+    if cyc and tid in cyc:
+        errors.append("dependency cycle: %s" % " -> ".join(cyc))
+
+    # inputs must be accessible (backticked paths), unless produced by a dependency
+    for raw in re.findall(r"`([^`\s]+)`", sections.get("INPUTS", "")):
+        if "://" in raw or not ("/" in raw or re.search(r"\.[A-Za-z0-9]{1,6}$", raw)):
+            continue
+        p = Path(os.path.expanduser(raw))
+        p = p if p.is_absolute() else ws.root / p
+        if p.exists() or any(paths_overlap(raw, o) for o in dep_owns):
+            continue
+        if any(ch in raw for ch in "*?["):
+            continue
+        errors.append("input not accessible: %s" % raw)
+
+    # ownership collisions with in-flight tasks
+    for other in tasks.values():
+        if other["id"] == tid or other["status"] not in ("active", "review"):
+            continue
+        for a in task["owns"]:
+            for b in other["owns"]:
+                if paths_overlap(a, b):
+                    errors.append("ownership collision on %s with %s (%s)" % (a, other["id"], other["status"]))
+
+    active = sum(1 for t in tasks.values() if t["status"] == "active")
+    if active >= state["limits"]["max_concurrency"]:
+        warnings.append("concurrency limit reached (%d active); `aos start` will refuse" % active)
+    if task["attempts"] >= state["limits"]["max_attempts"]:
+        errors.append("retry limit reached (%d attempts); report the failure instead of looping" % task["attempts"])
+    return errors, warnings
+
+
+# --------------------------------------------------------------------------- handoffs
+
+def _req(obj, key, typ, errs, where):
+    if key not in obj:
+        errs.append("%s: missing '%s'" % (where, key))
+        return None
+    if not isinstance(obj[key], typ):
+        errs.append("%s: '%s' must be %s" % (where, key, typ.__name__ if isinstance(typ, type) else "/".join(t.__name__ for t in typ)))
+        return None
+    return obj[key]
+
+
+def validate_handoff(ws, tid, h):
+    errs = []
+    if not isinstance(h, dict):
+        return ["handoff must be a JSON object"]
+    if h.get("task_id") != tid:
+        errs.append("task_id must be %s" % tid)
+    status = _req(h, "status", str, errs, "handoff")
+    if status and status not in ("completed", "partial", "failed", "blocked"):
+        errs.append("status must be completed|partial|failed|blocked")
+    _req(h, "summary", str, errs, "handoff")
+    arts = _req(h, "artifacts", list, errs, "handoff") or []
+    for i, a in enumerate(arts):
+        w = "artifacts[%d]" % i
+        if not isinstance(a, dict):
+            errs.append("%s must be an object" % w)
+            continue
+        p = _req(a, "path", str, errs, w)
+        _req(a, "description", str, errs, w)
+        if p and "://" not in p:
+            fp = Path(os.path.expanduser(p))
+            fp = fp if fp.is_absolute() else ws.root / fp
+            if not fp.exists():
+                errs.append("%s: artefact does not exist on disk: %s" % (w, p))
+    for key in ("findings", "unresolved_issues", "next_steps", "assumptions"):
+        v = _req(h, key, list, errs, "handoff")
+        if v is not None and not all(isinstance(x, str) for x in v):
+            errs.append("handoff: '%s' must be a list of strings" % key)
+    ver = _req(h, "verification", list, errs, "handoff") or []
+    results = []
+    for i, v in enumerate(ver):
+        w = "verification[%d]" % i
+        if not isinstance(v, dict):
+            errs.append("%s must be an object" % w)
+            continue
+        _req(v, "check", str, errs, w)
+        _req(v, "method", str, errs, w)
+        r = _req(v, "result", str, errs, w)
+        if r and r not in ("pass", "fail", "not_run"):
+            errs.append("%s: result must be pass|fail|not_run" % w)
+        ev = v.get("evidence", "")
+        if r in ("pass", "fail") and (not isinstance(ev, str) or not ev.strip()):
+            errs.append("%s: a %s result needs evidence (command output, citation, file:line)" % (w, r))
+        results.append(r)
+    if status == "completed":
+        if not arts:
+            errs.append("completed handoff must list at least one artefact")
+        if "pass" not in results:
+            errs.append("completed handoff needs at least one passing verification with evidence")
+        if "fail" in results:
+            errs.append("completed handoff cannot contain failing checks; use status 'partial' or 'failed'")
+    if status in ("failed", "blocked", "partial") and not h.get("unresolved_issues"):
+        errs.append("%s handoff must list unresolved_issues" % status)
+    cost = h.get("cost")
+    if cost is not None:
+        if not isinstance(cost, dict):
+            errs.append("cost must be an object")
+        else:
+            for k in ("tokens", "usd", "minutes"):
+                if k in cost and not isinstance(cost[k], (int, float)):
+                    errs.append("cost.%s must be a number" % k)
+    return errs
+
+
+def validate_verdict(tid, v):
+    errs = []
+    if not isinstance(v, dict):
+        return ["verdict must be a JSON object"]
+    if v.get("task_id") != tid:
+        errs.append("task_id must be %s" % tid)
+    if v.get("verdict") not in ("accept", "reject"):
+        errs.append("verdict must be accept|reject")
+    checks = v.get("criteria")
+    if not isinstance(checks, list) or not checks:
+        errs.append("criteria must be a non-empty list (one entry per acceptance criterion)")
+        checks = []
+    failed = 0
+    for i, c in enumerate(checks):
+        w = "criteria[%d]" % i
+        if not isinstance(c, dict):
+            errs.append("%s must be an object" % w)
+            continue
+        for k in ("criterion", "result", "evidence"):
+            if not isinstance(c.get(k), str) or not c.get(k).strip():
+                errs.append("%s: '%s' is required" % (w, k))
+        if c.get("result") not in ("pass", "fail", "unverifiable"):
+            errs.append("%s: result must be pass|fail|unverifiable" % w)
+        if c.get("result") in ("fail", "unverifiable"):
+            failed += 1
+    if v.get("verdict") == "accept" and failed:
+        errs.append("cannot accept with failing or unverifiable criteria")
+    if v.get("verdict") == "reject":
+        if not failed:
+            errs.append("reject verdict must identify at least one failing criterion")
+        if v.get("category") not in REJECT_CATEGORIES:
+            errs.append("reject verdict needs category: %s" % "|".join(REJECT_CATEGORIES))
+        if not isinstance(v.get("repairs"), list) or not v.get("repairs"):
+            errs.append("reject verdict needs 'repairs': a list of focused corrective instructions")
+    return errs
+
+
+# --------------------------------------------------------------------------- commands
+
+def cmd_init(a):
+    root = Path(a.dir).resolve()
+    d = root / WS
+    if (d / "STATE.json").exists() and not a.force:
+        raise AosError("%s already exists (use --force to re-scaffold missing files)" % d)
+    src = TEMPLATES / "agent-os"
+    for p in sorted(src.rglob("*")):
+        rel = p.relative_to(src)
+        dst = d / rel
+        if p.is_dir():
+            dst.mkdir(parents=True, exist_ok=True)
+        elif not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            text = p.read_text().replace("{{PROJECT}}", a.project or root.name).replace("{{DATE}}", today())
+            dst.write_text(text)
+    sysmd = d / "SYSTEM.md"
+    if not sysmd.exists():
+        shutil.copy(HOME / "prompts" / "ORCHESTRATOR.md", sysmd)
+    if not (d / "STATE.json").exists():
+        state = {"version": 1, "project": a.project or root.name, "created_at": now(),
+                 "updated_at": now(), "limits": dict(DEFAULT_LIMITS), "tasks": {}}
+        Workspace(root).save(state)
+    print("initialised %s" % d)
+    print("next: fill PROJECT.md and STANDARDS.md, then `aos task new T-001 ...`")
+
+
+def cmd_task_new(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        state = ws.load()
+        tid = a.id
+        if not re.match(r"^[A-Za-z][A-Za-z0-9._-]*$", tid):
+            raise AosError("task id must be alphanumeric (e.g. T-001)")
+        if tid in state["tasks"]:
+            raise AosError("task %s already exists" % tid)
+        if len(state["tasks"]) >= state["limits"]["max_tasks"]:
+            raise AosError("max_tasks limit (%d) reached; consolidate before adding more" % state["limits"]["max_tasks"])
+        deps = split_list(a.depends_on)
+        for d in deps:
+            if d not in state["tasks"]:
+                raise AosError("dependency %s does not exist (create it first)" % d)
+        owns = split_list(a.owns)
+        contract = "TASKS/%s.contract.md" % tid
+        text = (TEMPLATES / "task-contract.md").read_text()
+        text = (text.replace("{{TASK_ID}}", tid).replace("{{TITLE}}", a.title)
+                .replace("{{SPECIALIST}}", a.specialist)
+                .replace("{{DEPENDS_ON}}", ", ".join(deps) or "none")
+                .replace("{{OWNS}}", ", ".join(owns) or "none"))
+        cp = ws.path(contract)
+        cp.parent.mkdir(parents=True, exist_ok=True)
+        if cp.exists():
+            raise AosError("%s already exists" % ws.rel(cp))
+        cp.write_text(text)
+        state["tasks"][tid] = {
+            "id": tid, "title": a.title, "specialist": a.specialist, "status": "pending",
+            "depends_on": deps, "owns": owns, "attempts": 0, "contract": contract,
+            "handoffs": [], "reviews": [], "history": [], "cost": {},
+            "preflight": None, "created_at": now(), "updated_at": now(),
+        }
+        if find_cycle(state["tasks"]):
+            raise AosError("adding %s would create a dependency cycle" % tid)
+        ws.save(state)
+    print("created %s -> %s" % (tid, ws.rel(cp)))
+    print("fill every {{...}} field, then run `aos preflight %s`" % tid)
+
+
+def cmd_preflight(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        state = ws.load()
+        errors, warnings = preflight(ws, state, a.id)
+        t = ws.task(state, a.id)
+        cp = ws.path(t["contract"])
+        t["preflight"] = {"ok": not errors, "at": now(),
+                          "mtime": cp.stat().st_mtime if cp.exists() else None,
+                          "errors": errors, "warnings": warnings}
+        ws.save(state)
+    report(a.id, errors, warnings)
+    return 1 if errors else 0
+
+
+def report(tid, errors, warnings):
+    for e in errors:
+        print("  ERROR  %s" % e)
+    for w in warnings:
+        print("  warn   %s" % w)
+    print("preflight %s: %s" % (tid, "FAIL (%d errors)" % len(errors) if errors else "PASS"
+                                 + (" (%d warnings)" % len(warnings) if warnings else "")))
+
+
+def cmd_start(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        state = ws.load()
+        t = ws.task(state, a.id)
+        errors, warnings = preflight(ws, state, a.id)
+        if errors:
+            report(a.id, errors, warnings)
+            raise AosError("refusing to dispatch %s: preflight failed" % a.id)
+        active = sum(1 for x in state["tasks"].values() if x["status"] == "active")
+        if active >= state["limits"]["max_concurrency"]:
+            raise AosError("concurrency limit %d reached; wait for a task to finish" % state["limits"]["max_concurrency"])
+        transition(t, "active", a.note or "dispatched to %s" % t["specialist"])
+        t["attempts"] += 1
+        t["preflight"] = {"ok": True, "at": now(), "errors": [], "warnings": warnings}
+        ws.save(state)
+    print("%s active (attempt %d/%d)" % (a.id, t["attempts"], state["limits"]["max_attempts"]))
+    print("brief: `aos brief %s`" % a.id)
+
+
+def cmd_set(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        state = ws.load()
+        t = ws.task(state, a.id)
+        if a.status in ("accepted", "review", "active"):
+            raise AosError("use `aos review`/`aos handoff`/`aos start` to move a task to %s" % a.status)
+        if not a.note:
+            raise AosError("--note is required (why the status changed)")
+        transition(t, a.status, a.note)
+        ws.save(state)
+    print("%s -> %s" % (a.id, a.status))
+
+
+def cmd_handoff(a):
+    ws = Workspace.find(a.root)
+    raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text()
+    try:
+        h = json.loads(raw)
+    except ValueError as e:
+        raise AosError("handoff is not valid JSON: %s" % e)
+    with ws.locked():
+        state = ws.load()
+        t = ws.task(state, a.id)
+        if t["status"] != "active":
+            raise AosError("%s is %s; only active tasks accept handoffs" % (a.id, t["status"]))
+        errs = validate_handoff(ws, a.id, h)
+        if errs:
+            for e in errs:
+                print("  ERROR  %s" % e)
+            raise AosError("handoff rejected by schema gate; fix and resubmit")
+        out = ws.path("TASKS", "%s.handoff.%d.json" % (a.id, t["attempts"]))
+        out.write_text(json.dumps(h, indent=2) + "\n")
+        t["handoffs"].append(ws.rel(out))
+        for k, v in (h.get("cost") or {}).items():
+            if isinstance(v, (int, float)):
+                t["cost"][k] = t["cost"].get(k, 0) + v
+        to = {"completed": "review", "partial": "review", "failed": "failed", "blocked": "blocked"}[h["status"]]
+        transition(t, to, "handoff: %s" % h["status"])
+        ws.save(state)
+    print("%s handoff stored (%s) -> %s" % (a.id, ws.rel(out), to))
+    if to == "review":
+        print("next: independent review — `aos brief %s --verifier`" % a.id)
+
+
+def cmd_review(a):
+    ws = Workspace.find(a.root)
+    if a.file:
+        raw = sys.stdin.read() if a.file == "-" else Path(a.file).read_text()
+        try:
+            v = json.loads(raw)
+        except ValueError as e:
+            raise AosError("verdict is not valid JSON: %s" % e)
+    else:
+        if a.verdict not in ("accept", "reject"):
+            raise AosError("give --file VERDICT.json or --accept/--reject")
+        if not a.evidence:
+            raise AosError("--evidence is required: what you inspected or ran")
+        res = "pass" if a.verdict == "accept" else "fail"
+        v = {"task_id": a.id, "verdict": a.verdict, "reviewer": a.reviewer or "head-agent",
+             "criteria": [{"criterion": "all acceptance criteria", "result": res, "evidence": a.evidence}]}
+        if a.verdict == "reject":
+            v["category"] = a.category
+            v["repairs"] = a.repair or []
+    errs = validate_verdict(a.id, v)
+    if errs:
+        for e in errs:
+            print("  ERROR  %s" % e)
+        raise AosError("verdict rejected by schema gate")
+    with ws.locked():
+        state = ws.load()
+        t = ws.task(state, a.id)
+        if t["status"] != "review":
+            raise AosError("%s is %s; only tasks in review can be judged" % (a.id, t["status"]))
+        n = len(t["reviews"]) + 1
+        out = ws.path("TASKS", "%s.review.%d.json" % (a.id, n))
+        out.write_text(json.dumps(v, indent=2) + "\n")
+        t["reviews"].append({"n": n, "verdict": v["verdict"], "category": v.get("category"),
+                             "reviewer": v.get("reviewer", "unknown"), "at": now(), "file": ws.rel(out)})
+        if v["verdict"] == "accept":
+            transition(t, "accepted", "accepted by %s" % v.get("reviewer", "reviewer"))
+            msg = "%s ACCEPTED" % a.id
+        else:
+            rp = ws.path("TASKS", "%s.repair.%d.md" % (a.id, n))
+            lines = ["# REPAIR %d for %s" % (n, a.id), "", "Category: %s" % v["category"], "",
+                     "## Failed criteria"]
+            for c in v["criteria"]:
+                if c["result"] != "pass":
+                    lines.append("- %s — %s. Evidence: %s" % (c["criterion"], c["result"], c["evidence"]))
+            lines += ["", "## Required repairs"] + ["- %s" % r for r in v["repairs"]]
+            lines += ["", "Re-run the relevant tests and regression checks after repair."]
+            rp.write_text("\n".join(lines) + "\n")
+            if t["attempts"] >= state["limits"]["max_attempts"]:
+                transition(t, "failed", "rejected; retry limit reached")
+                msg = "%s REJECTED and FAILED (retry limit %d). Report it as unresolved." % (a.id, state["limits"]["max_attempts"])
+            else:
+                transition(t, "pending", "rejected (%s); repair %d queued" % (v["category"], n))
+                msg = "%s REJECTED -> pending with repair brief %s" % (a.id, ws.rel(rp))
+        ws.save(state)
+    print(msg)
+
+
+def latest(ws, t, kind):
+    pat = re.compile(r"^%s\.%s\.(\d+)\.\w+$" % (re.escape(t["id"]), kind))
+    files = [(int(m.group(1)), p) for p in ws.path("TASKS").iterdir() for m in [pat.match(p.name)] if m]
+    return max(files)[1] if files else None
+
+
+def cmd_brief(a):
+    ws = Workspace.find(a.root)
+    state = ws.load()
+    t = ws.task(state, a.id)
+    text = ws.path(t["contract"]).read_text()
+    headers, sections = parse_contract(text)
+    schema_dir = SCHEMAS
+    out = []
+    loc = ["", "## WORKING LOCATION",
+           "Project root: `%s`" % ws.root,
+           "All relative paths in this contract are relative to the project root. `cd` there before running commands.",
+           "aos CLI: `%s`" % (HOME / "bin" / "aos"), ""]
+    if a.verifier:
+        out += ["# BLIND VERIFICATION CONTRACT", "Task ID: %s" % t["id"], "Role: independent verifier", "",
+                "You are judging whether the artefacts satisfy the requirements below.",
+                "You have deliberately NOT been given the maker's reasoning or self-assessment.",
+                "Judge only from the requirements and the artefacts themselves. Run the checks; do not trust claims."] + loc
+        for s in BLIND_SECTIONS:
+            out += ["## %s" % s, sections.get(s, "(not specified)"), ""]
+        hf = latest(ws, t, "handoff")
+        out += ["## ARTEFACTS TO INSPECT"]
+        if hf:
+            for art in json.loads(hf.read_text()).get("artifacts", []):
+                out.append("- `%s`" % art["path"])
+        else:
+            out.append("- (no handoff recorded)")
+        out += ["", "## RETURN",
+                "Return ONLY a JSON object valid against `%s`:" % (schema_dir / "verdict.schema.json"),
+                "- one `criteria` entry per acceptance criterion, each with result pass|fail|unverifiable and concrete evidence",
+                "- `verdict`: accept only if every criterion passes",
+                "- on reject: `category` (%s) and `repairs` — focused, actionable fixes" % "|".join(REJECT_CATEGORIES),
+                "Do not edit the artefacts. Do not fabricate evidence."]
+    else:
+        out.append(text.rstrip())
+        out += loc[:-1]
+        rep = latest(ws, t, "repair")
+        if rep and t["status"] in ("pending", "active"):
+            out += ["", "## REPAIR REQUIRED (attempt %d)" % (t["attempts"] + (1 if t["status"] == "pending" else 0)),
+                    "A previous submission was rejected. Fix exactly these issues without regressing accepted work:", "",
+                    rep.read_text().strip()]
+        out += ["", "## HANDOFF FORMAT (machine-checked)",
+                "Finish by writing a JSON file valid against `%s` and report its path." % (schema_dir / "handoff.schema.json"),
+                "The orchestrator submits it with `aos handoff %s <file>`; it is rejected if:" % t["id"],
+                "- any listed artefact does not exist on disk",
+                "- a pass/fail check has no evidence",
+                "- status is `completed` without a passing check, or with a failing one",
+                "- status is partial/failed/blocked without unresolved_issues",
+                "Do not fabricate evidence or claim unperformed tests. Report `not_run` honestly."]
+    print("\n".join(out))
+
+
+def topo_layers(tasks):
+    layers, placed = [], set()
+    remaining = dict(tasks)
+    while remaining:
+        layer = sorted(tid for tid, t in remaining.items()
+                       if all(d in placed or d not in tasks for d in t["depends_on"]))
+        if not layer:
+            layers.append(sorted(remaining))  # cycle; dump rest
+            break
+        layers.append(layer)
+        placed.update(layer)
+        for tid in layer:
+            remaining.pop(tid)
+    return layers
+
+
+def ready_tasks(state):
+    tasks = state["tasks"]
+    busy = [t for t in tasks.values() if t["status"] in ("active", "review")]
+    out = []
+    for t in tasks.values():
+        if t["status"] != "pending":
+            continue
+        if not all(tasks.get(d, {}).get("status") == "accepted" for d in t["depends_on"]):
+            continue
+        if any(paths_overlap(x, y) for b in busy for x in t["owns"] for y in b["owns"]):
+            continue
+        out.append(t["id"])
+    return sorted(out)
+
+
+ICON = {"pending": "·", "active": "▶", "blocked": "■", "failed": "✗", "review": "?", "accepted": "✓"}
+
+
+def cmd_plan(a):
+    ws = Workspace.find(a.root)
+    state = ws.load()
+    tasks = state["tasks"]
+    if a.json:
+        print(json.dumps({"layers": topo_layers(tasks), "ready": ready_tasks(state),
+                          "tasks": {k: {"status": v["status"], "depends_on": v["depends_on"]} for k, v in tasks.items()}}, indent=2))
+        return
+    if not tasks:
+        print("no tasks yet")
+        return
+    cyc = find_cycle(tasks)
+    if cyc:
+        print("!! dependency cycle: %s" % " -> ".join(cyc))
+    ready = set(ready_tasks(state))
+    for i, layer in enumerate(topo_layers(tasks)):
+        print("stage %d%s" % (i + 1, "  (parallelisable)" if len(layer) > 1 else ""))
+        for tid in layer:
+            t = tasks[tid]
+            deps = (" <- " + ", ".join(t["depends_on"])) if t["depends_on"] else ""
+            flag = "  [READY]" if tid in ready else ""
+            print("  %s %-8s %-9s %-12s %s%s%s" % (ICON[t["status"]], tid, t["status"], t["specialist"], t["title"], deps, flag))
+    counts = {s: sum(1 for t in tasks.values() if t["status"] == s) for s in STATUSES}
+    print("\n" + "  ".join("%s=%d" % (k, v) for k, v in counts.items() if v))
+
+
+def cmd_next(a):
+    ws = Workspace.find(a.root)
+    state = ws.load()
+    r = ready_tasks(state)
+    active = sum(1 for t in state["tasks"].values() if t["status"] == "active")
+    slots = max(0, state["limits"]["max_concurrency"] - active)
+    print(json.dumps({"ready": r, "free_slots": slots, "dispatch_now": r[:slots]}) if a.json
+          else ("ready: %s\nfree slots: %d\ndispatch now: %s" % (", ".join(r) or "none", slots, ", ".join(r[:slots]) or "none")))
+
+
+def cmd_resume(a):
+    """Recovery brief for a fresh agent context."""
+    ws = Workspace.find(a.root)
+    state = ws.load()
+    tasks = state["tasks"]
+    print("# RESUME — %s (state updated %s)" % (state["project"], state["updated_at"]))
+    by = lambda s: [t for t in tasks.values() if t["status"] == s]
+    if by("active"):
+        print("\n## In flight (verify the worker is still running; if not, `aos set <id> pending --note interrupted`)")
+        for t in by("active"):
+            print("- %s %s (attempt %d, since %s)" % (t["id"], t["title"], t["attempts"], t["updated_at"]))
+    if by("review"):
+        print("\n## Awaiting review")
+        for t in by("review"):
+            print("- %s %s -> `aos brief %s --verifier`" % (t["id"], t["title"], t["id"]))
+    if by("blocked") or by("failed"):
+        print("\n## Blocked / failed")
+        for t in by("blocked") + by("failed"):
+            note = t["history"][-1]["note"] if t["history"] else ""
+            print("- %s [%s] %s — %s" % (t["id"], t["status"], t["title"], note))
+    r = ready_tasks(state)
+    print("\n## Ready to dispatch\n- %s" % (", ".join(r) if r else "none"))
+    done = by("accepted")
+    print("\n## Accepted (%d/%d)" % (len(done), len(tasks)))
+    for t in done:
+        print("- %s %s" % (t["id"], t["title"]))
+    for name in ("DECISIONS.md", "RISKS.md"):
+        p = ws.path(name)
+        if p.exists():
+            entries = [l for l in p.read_text().splitlines() if l.startswith("## ")]
+            if entries:
+                print("\n## Recent %s" % name[:-3].lower())
+                for l in entries[-5:]:
+                    print("- " + l[3:])
+    print("\nRead PLAN.md and PROJECT.md before planning further. Load other files only when needed.")
+
+
+def append_entry(ws, name, title, body_lines):
+    p = ws.path(name)
+    text = p.read_text() if p.exists() else "# %s\n" % name[:-3]
+    n = len(re.findall(r"^## ", text, re.M)) + 1
+    prefix = {"DECISIONS.md": "D", "LEARNINGS.md": "L", "RISKS.md": "R"}[name]
+    eid = "%s-%03d" % (prefix, n)
+    entry = "\n## %s · %s · %s\n%s\n" % (eid, today(), title, "\n".join(body_lines))
+    with open(p, "a") as f:
+        if not text.endswith("\n"):
+            f.write("\n")
+        f.write(entry)
+    return eid
+
+
+def cmd_decide(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        eid = append_entry(ws, "DECISIONS.md", a.title,
+                           ["- Decision: %s" % a.decision, "- Why: %s" % a.why,
+                            "- Approved by: %s" % a.by, "- Alternatives rejected: %s" % (a.rejected or "not recorded")])
+    print("recorded %s" % eid)
+
+
+def cmd_learn(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        state = ws.load()
+        for e in a.evidence:
+            if e not in state["tasks"]:
+                raise AosError("evidence task %s does not exist" % e)
+        status = "validated" if len(set(a.evidence)) >= 2 else "candidate (needs evidence from ≥2 runs before it changes enduring instructions)"
+        eid = append_entry(ws, "LEARNINGS.md", a.lesson,
+                           ["- Status: %s" % status, "- Evidence: %s" % (", ".join(a.evidence) or "none"),
+                            "- Apply when: %s" % (a.when or "not specified")])
+    print("recorded %s (%s)" % (eid, status.split(" ")[0]))
+
+
+def cmd_risk(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        eid = append_entry(ws, "RISKS.md", a.title, ["- Impact: %s" % a.impact, "- Mitigation: %s" % (a.mitigation or "none yet"),
+                                                     "- Status: open"])
+    print("recorded %s" % eid)
+
+
+def compute_metrics(state):
+    tasks = list(state["tasks"].values())
+    reviewed = [t for t in tasks if t["reviews"]]
+    accepted = [t for t in tasks if t["status"] == "accepted"]
+    terminal = [t for t in tasks if t["status"] in ("accepted", "failed")]
+    first_pass = [t for t in reviewed if t["reviews"][0]["verdict"] == "accept"]
+    misrouted = [t for t in reviewed if any(r["verdict"] == "reject" and r.get("category") in ("scope", "routing") for r in t["reviews"])]
+    troubled = [t for t in tasks if any(h["to"] in ("failed", "blocked") or "interrupt" in (h.get("note") or "").lower() for h in t["history"])]
+    recovered = [t for t in troubled if t["status"] == "accepted"]
+    usd = sum(t["cost"].get("usd", 0) for t in tasks)
+    tokens = sum(t["cost"].get("tokens", 0) for t in tasks)
+    minutes = sum(t["cost"].get("minutes", 0) for t in tasks)
+    pct = lambda n, d: round(100.0 * n / d, 1) if d else None
+    rej = {}
+    for t in tasks:
+        for r in t["reviews"]:
+            if r["verdict"] == "reject":
+                rej[r.get("category") or "other"] = rej.get(r.get("category") or "other", 0) + 1
+    return {
+        "tasks": len(tasks), "accepted": len(accepted), "terminal": len(terminal),
+        "acceptance_rate_pct": pct(len(accepted), len(terminal)),
+        "first_pass_quality_pct": pct(len(first_pass), len(reviewed)),
+        "delegation_precision_pct": pct(len(reviewed) - len(misrouted), len(reviewed)),
+        "recovery_reliability_pct": pct(len(recovered), len(troubled)),
+        "cost_per_accepted_usd": round(usd / len(accepted), 4) if accepted and usd else None,
+        "tokens_per_accepted": int(tokens / len(accepted)) if accepted and tokens else None,
+        "minutes_per_accepted": round(minutes / len(accepted), 1) if accepted and minutes else None,
+        "total_attempts": sum(t["attempts"] for t in tasks),
+        "rejections_by_category": rej,
+        "totals": {"usd": usd, "tokens": tokens, "minutes": minutes},
+    }
+
+
+def cmd_metrics(a):
+    ws = Workspace.find(a.root)
+    m = compute_metrics(ws.load())
+    if a.json:
+        print(json.dumps(m, indent=2))
+        return
+    f = lambda v, s="": "n/a" if v is None else "%s%s" % (v, s)
+    print("SCORECARD — %d tasks, %d accepted" % (m["tasks"], m["accepted"]))
+    print("  acceptance rate          %s   (accepted / reached a final verdict)" % f(m["acceptance_rate_pct"], "%"))
+    print("  first-pass quality       %s   (accepted on first review)" % f(m["first_pass_quality_pct"], "%"))
+    print("  delegation precision     %s   (reviewed without scope/routing rejection)" % f(m["delegation_precision_pct"], "%"))
+    print("  recovery reliability     %s   (failed/blocked/interrupted later accepted)" % f(m["recovery_reliability_pct"], "%"))
+    print("  cost per accepted        %s" % f(m["cost_per_accepted_usd"] and "$%s" % m["cost_per_accepted_usd"]))
+    print("  tokens per accepted      %s   (context efficiency)" % f(m["tokens_per_accepted"]))
+    print("  minutes per accepted     %s" % f(m["minutes_per_accepted"]))
+    print("  attempts                 %d" % m["total_attempts"])
+    if m["rejections_by_category"]:
+        print("  rejections               %s" % ", ".join("%s=%d" % kv for kv in sorted(m["rejections_by_category"].items())))
+
+
+def cmd_validate(a):
+    ws = Workspace.find(a.root)
+    state = ws.load()
+    errs = []
+    for k in ("version", "project", "limits", "tasks"):
+        if k not in state:
+            errs.append("STATE.json missing '%s'" % k)
+    for tid, t in state.get("tasks", {}).items():
+        if t.get("id") != tid:
+            errs.append("%s: id field mismatch" % tid)
+        if t.get("status") not in STATUSES:
+            errs.append("%s: invalid status %r" % (tid, t.get("status")))
+        for d in t.get("depends_on", []):
+            if d not in state["tasks"]:
+                errs.append("%s: unknown dependency %s" % (tid, d))
+        if not ws.path(t.get("contract", "")).exists():
+            errs.append("%s: contract file missing" % tid)
+        for h in t.get("handoffs", []) + [r["file"] for r in t.get("reviews", [])]:
+            if not (ws.root / h).exists():
+                errs.append("%s: recorded file missing: %s" % (tid, h))
+        if t.get("status") == "accepted" and not t.get("reviews"):
+            errs.append("%s: accepted without a recorded review" % tid)
+        prev = None
+        for h in t.get("history", []):
+            if prev is not None and h["from"] != prev:
+                errs.append("%s: history discontinuity at %s" % (tid, h["at"]))
+            prev = h["to"]
+        if prev is not None and prev != t.get("status"):
+            errs.append("%s: status does not match history" % tid)
+    cyc = find_cycle(state.get("tasks", {}))
+    if cyc:
+        errs.append("dependency cycle: %s" % " -> ".join(cyc))
+    for e in errs:
+        print("  ERROR  %s" % e)
+    print("state %s" % ("INVALID" if errs else "valid"))
+    return 1 if errs else 0
+
+
+def cmd_limits(a):
+    ws = Workspace.find(a.root)
+    with ws.locked():
+        state = ws.load()
+        for k in DEFAULT_LIMITS:
+            v = getattr(a, k)
+            if v is not None:
+                if v < 1:
+                    raise AosError("%s must be >= 1" % k)
+                state["limits"][k] = v
+        ws.save(state)
+    print(json.dumps(state["limits"]))
+
+
+# --------------------------------------------------------------------------- evals
+
+def cmd_eval_add(a):
+    ws = Workspace.find(a.root)
+    case = ws.path("EVALS", "cases", "%s.md" % a.case)
+    if not case.exists():
+        raise AosError("eval case %s not found (create %s from EVALS/cases/_template.md)" % (a.case, ws.rel(case)))
+    if a.score is not None and not 0 <= a.score <= 1:
+        raise AosError("--score must be within 0..1")
+    row = {"at": now(), "case": a.case, "config": a.config, "run": a.run, "passed": a.passed == "yes",
+           "score": a.score, "usd": a.usd, "tokens": a.tokens, "minutes": a.minutes,
+           "blind": a.blind, "notes": a.notes}
+    with ws.locked():
+        with open(ws.path("EVALS", "results.jsonl"), "a") as f:
+            f.write(json.dumps(row) + "\n")
+    print("recorded %s/%s run %s" % (a.config, a.case, a.run))
+
+
+def cmd_eval_report(a):
+    ws = Workspace.find(a.root)
+    p = ws.path("EVALS", "results.jsonl")
+    rows = [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+    if not rows:
+        print("no eval results yet")
+        return
+    configs = sorted({r["config"] for r in rows})
+    cases = sorted({r["case"] for r in rows})
+
+    def agg(rs):
+        sc = [r["score"] for r in rs if r.get("score") is not None]
+        usd = [r["usd"] for r in rs if r.get("usd") is not None]
+        return {"runs": len(rs), "pass_rate": round(100.0 * sum(r["passed"] for r in rs) / len(rs), 1),
+                "score_mean": round(statistics.mean(sc), 3) if sc else None,
+                "score_sd": round(statistics.stdev(sc), 3) if len(sc) > 1 else None,
+                "usd_mean": round(statistics.mean(usd), 4) if usd else None,
+                "blind_pct": round(100.0 * sum(1 for r in rs if r.get("blind")) / len(rs))}
+
+    out = {c: agg([r for r in rows if r["config"] == c]) for c in configs}
+    per_case = {k: {c: agg(rs) for c in configs for rs in [[r for r in rows if r["case"] == k and r["config"] == c]] if rs} for k in cases}
+    if a.json:
+        print(json.dumps({"configs": out, "cases": per_case}, indent=2))
+        return
+    print("%-22s %5s %8s %13s %10s %6s" % ("config", "runs", "pass%", "score±sd", "usd/run", "blind%"))
+    for c in configs:
+        s = out[c]
+        sc = "n/a" if s["score_mean"] is None else "%.3f±%s" % (s["score_mean"], s["score_sd"] if s["score_sd"] is not None else "-")
+        print("%-22s %5d %8s %13s %10s %6s" % (c, s["runs"], s["pass_rate"], sc, s["usd_mean"] if s["usd_mean"] is not None else "n/a", s["blind_pct"]))
+    thin = [c for c in configs if out[c]["runs"] < 3 * len(cases)]
+    if thin:
+        print("\nnote: fewer than 3 runs per case for %s — agent outputs vary; repeat before concluding." % ", ".join(thin))
+
+
+# --------------------------------------------------------------------------- cli
+
+def build_parser():
+    p = argparse.ArgumentParser(prog="aos", description="ORCHESTRATOR OS runtime")
+    p.add_argument("--root", help="project root containing agent-os/ (default: search upward, or $AOS_ROOT)")
+    sub = p.add_subparsers(dest="cmd")
+
+    s = sub.add_parser("init", help="scaffold agent-os/ in a project")
+    s.add_argument("dir", nargs="?", default=".")
+    s.add_argument("--project")
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_init)
+
+    s = sub.add_parser("task", help="task contracts")
+    ts = s.add_subparsers(dest="sub")
+    n = ts.add_parser("new", help="create a DELEGATE-12 contract")
+    n.add_argument("id")
+    n.add_argument("--title", required=True)
+    n.add_argument("--specialist", required=True, help="e.g. research, execution, strategy, verification")
+    n.add_argument("--depends-on", default="")
+    n.add_argument("--owns", default="", help="comma-separated paths/globs this task may write")
+    n.set_defaults(fn=cmd_task_new)
+
+    s = sub.add_parser("preflight", help="validate a contract before dispatch")
+    s.add_argument("id")
+    s.set_defaults(fn=cmd_preflight)
+
+    s = sub.add_parser("start", help="preflight + mark active (dispatch)")
+    s.add_argument("id")
+    s.add_argument("--note")
+    s.set_defaults(fn=cmd_start)
+
+    s = sub.add_parser("brief", help="print the compiled worker (or blind verifier) prompt")
+    s.add_argument("id")
+    s.add_argument("--verifier", action="store_true")
+    s.set_defaults(fn=cmd_brief)
+
+    s = sub.add_parser("handoff", help="submit a worker handoff JSON (schema gate)")
+    s.add_argument("id")
+    s.add_argument("file", help="path or - for stdin")
+    s.set_defaults(fn=cmd_handoff)
+
+    s = sub.add_parser("review", help="record an accept/reject verdict")
+    s.add_argument("id")
+    s.add_argument("--file", help="verifier verdict JSON (or -)")
+    g = s.add_mutually_exclusive_group()
+    g.add_argument("--accept", dest="verdict", action="store_const", const="accept")
+    g.add_argument("--reject", dest="verdict", action="store_const", const="reject")
+    s.add_argument("--evidence")
+    s.add_argument("--category", choices=REJECT_CATEGORIES, default="quality")
+    s.add_argument("--repair", action="append", help="repair instruction (repeatable)")
+    s.add_argument("--reviewer")
+    s.set_defaults(fn=cmd_review)
+
+    s = sub.add_parser("set", help="move a task to pending/blocked/failed with a note")
+    s.add_argument("id")
+    s.add_argument("status", choices=["pending", "blocked", "failed"])
+    s.add_argument("--note")
+    s.set_defaults(fn=cmd_set)
+
+    for name, fn, h in (("plan", cmd_plan, "show the dependency graph"),
+                        ("next", cmd_next, "list tasks ready to dispatch"),
+                        ("metrics", cmd_metrics, "evaluation scorecard")):
+        s = sub.add_parser(name, help=h)
+        s.add_argument("--json", action="store_true")
+        s.set_defaults(fn=fn)
+    sub.add_parser("resume", help="recovery brief for a fresh context").set_defaults(fn=cmd_resume)
+    sub.add_parser("validate", help="check STATE.json integrity").set_defaults(fn=cmd_validate)
+
+    s = sub.add_parser("limits", help="view/set budgets")
+    for k in DEFAULT_LIMITS:
+        s.add_argument("--" + k.replace("_", "-"), dest=k, type=int)
+    s.set_defaults(fn=cmd_limits)
+
+    s = sub.add_parser("decide", help="record an approved decision")
+    s.add_argument("title")
+    s.add_argument("--decision", required=True)
+    s.add_argument("--why", required=True)
+    s.add_argument("--by", default="user")
+    s.add_argument("--rejected")
+    s.set_defaults(fn=cmd_decide)
+
+    s = sub.add_parser("learn", help="record a lesson (validated only with ≥2 evidence tasks)")
+    s.add_argument("lesson")
+    s.add_argument("--evidence", action="append", default=[])
+    s.add_argument("--when")
+    s.set_defaults(fn=cmd_learn)
+
+    s = sub.add_parser("risk", help="record an open risk")
+    s.add_argument("title")
+    s.add_argument("--impact", required=True)
+    s.add_argument("--mitigation")
+    s.set_defaults(fn=cmd_risk)
+
+    s = sub.add_parser("eval", help="benchmark configurations")
+    es = s.add_subparsers(dest="sub")
+    e = es.add_parser("add", help="record one eval run")
+    e.add_argument("--case", required=True)
+    e.add_argument("--config", required=True, help="e.g. baseline, orchestrator-os-v1")
+    e.add_argument("--run", required=True, type=int)
+    e.add_argument("--passed", required=True, choices=["yes", "no"])
+    e.add_argument("--score", type=float, help="0..1 rubric score")
+    e.add_argument("--usd", type=float)
+    e.add_argument("--tokens", type=int)
+    e.add_argument("--minutes", type=float)
+    e.add_argument("--blind", action="store_true", help="scored by a reviewer blind to the config")
+    e.add_argument("--notes")
+    e.set_defaults(fn=cmd_eval_add)
+    e = es.add_parser("report", help="compare configurations")
+    e.add_argument("--json", action="store_true")
+    e.set_defaults(fn=cmd_eval_report)
+    return p
+
+
+def main(argv=None):
+    p = build_parser()
+    a = p.parse_args(argv)
+    if not getattr(a, "fn", None):
+        p.print_help()
+        return 2
+    try:
+        return a.fn(a) or 0
+    except AosError as e:
+        print("aos: %s" % e, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

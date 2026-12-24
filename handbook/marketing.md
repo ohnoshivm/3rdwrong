@@ -12,7 +12,7 @@ last_reviewed: 2026-10-23
 
 Use this guide alongside the [department charter](../studio/departments/marketing.md). The [registry](../toolkit/sources/registry.json) owns routing; cards document use. All generated guidance retains its source review state.
 
-Card coverage: **99/99 (100.0%)** lead/specialist tools. Start with the lead; maker ≠ checker.
+Card coverage: **100/100 (100.0%)** lead/specialist tools. Start with the lead; maker ≠ checker.
 
 ## Content social
 
@@ -105,6 +105,8 @@ Card coverage: **99/99 (100.0%)** lead/specialist tools. Start with the lead; ma
   Trigger: Use for the named audit, measurement, compliance, or reporting task when its evidence and data source are available.
 - **Specialist:** [`linkedin-skills:linkedin-post-writer`](../toolkit/cards/marketing/content-social/linkedin-skills--linkedin-post-writer.md) — LinkedIn Post Writer is a specialist for social-copy at 3RDWRONG, used when this trigger applies: Use when producing, adapting, reviewing, or engaging on the named social platform; follow its current channel norms.
   Trigger: Use when producing, adapting, reviewing, or engaging on the named social platform; follow its current channel norms.
+- **Specialist:** [`skill:3w-linkedin`](../toolkit/cards/marketing/content-social/skill--3w-linkedin.md) — One skill for all LinkedIn work.
+  Trigger: Use for any LinkedIn work: posts, ideas, plans, comments, messages, profile or analytics.
 
 ### Social listening
 

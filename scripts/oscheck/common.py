@@ -97,6 +97,9 @@ def is_frontmatter_exempt(path: str, patterns: list[str]) -> bool:
     for pattern in patterns:
         if normalized == pattern or Path(normalized).match(pattern):
             return True
+        # Path.match treats ** as one folder level, so match whole trees by prefix.
+        if pattern.endswith("/**") and normalized.startswith(pattern[:-2]):
+            return True
         if "/" not in pattern and Path(normalized).name == pattern:
             return True
     return False

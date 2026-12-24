@@ -18,6 +18,8 @@ prove outcomes. The identity engagement runs through
 - [Delivery playbooks](playbooks/README.md) say who runs each lifecycle stage,
   identity phase and Digital Experience stage, with which tools, checked by
   whom; [handoffs](handoffs/README.md) define what passes between departments.
+- [Agent build loop](agent-build-loop.md) takes a visual piece from an approved
+  concept through two competing agent builds to a measured release.
 - [Living identities](living-identities.md) sets a decision test for motion,
   generative, adaptive and interactive extensions.
 - [Perception-to-identity map](perception-to-identity-map.md) links the

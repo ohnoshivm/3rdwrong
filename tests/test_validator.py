@@ -15,7 +15,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.new_doc import main as new_doc_main
-from scripts.oscheck.common import is_iso_date, parse_frontmatter, slugify_heading
+from scripts.oscheck.common import is_frontmatter_exempt, is_iso_date, parse_frontmatter, slugify_heading
 from scripts.oscheck.decisions import check_decisions
 from scripts.oscheck.frontmatter import check_frontmatter
 from scripts.oscheck.links import check_links
@@ -193,6 +193,10 @@ class ValidatorChecksTests(unittest.TestCase):
         self.put("bad-version.md", doc_frontmatter(version=3))
         issues = check_frontmatter(self.root, self.config)
         self.assertTrue(any("version" in issue.message and "string" in issue.message for issue in issues))
+
+    def test_exempt_tree_covers_every_depth_and_nothing_beside_it(self) -> None:
+        self.assertTrue(is_frontmatter_exempt("systems/a/b/c/d.md", ["systems/a/**"]))
+        self.assertFalse(is_frontmatter_exempt("systems/ab/c.md", ["systems/a/**"]))
 
     def test_inbox_frontmatter_has_relaxed_requirements(self) -> None:
         self.put("inbox/note.md", doc_frontmatter(

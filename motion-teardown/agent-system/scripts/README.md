@@ -3,13 +3,13 @@ title: "Capture a motion system at known scroll positions"
 type: guide
 status: experimental
 owner: founder
-last_reviewed: 2026-10-31
+last_reviewed: 2026-12-25
 review_every_days: 180
 ---
 
 # Capture a motion system at known scroll positions
 
-Original Node tools, MIT © 2026 3RDWRONG. Use public pages you may inspect.
+Original Node and Python tools, MIT © 2026 3RDWRONG. Use public pages you may inspect.
 Captured third-party material stays in a private local study directory; it is
 not covered by this repo's licences. Do not commit a mirror, bundle or shader
 capture. Scripts never need your logged-in browser, cookies or API keys.
@@ -53,6 +53,24 @@ Frame matching and comparison need FFmpeg on PATH. Optional schema validation:
 Use one folder per run; files with the same names are replaced. Do not point
 `--out` at valuable existing files. Browser contexts are fresh, service workers
 are blocked so routes are observable, and TLS validation remains enabled.
+
+## Quick code census
+
+```sh
+python3 -I teardown_fetch.py https://example.com ./private-study/census --beautify
+```
+
+Needs Python 3 only. `--beautify` also uses `npx js-beautify` when it is
+available. The script fetches the page's scripts and styles into a new folder and
+writes `census.md`: libraries, versions, timings, masks, fonts and the lines to
+read first. It never runs what it downloads. `--reanalyze` repeats the census
+offline, `--extra URL` adds a file that the page loads later, and `--max-mb`
+changes the limit for each file (default 4). The result shows what the code
+contains, not what the page did.
+
+If Python stops with a certificate error, its install cannot read your system
+certificates. Try another Python, such as `/usr/bin/python3` on macOS. Do not turn
+certificate checks off.
 
 ## Record successful assets, then replay at the original origin
 

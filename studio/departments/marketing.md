@@ -13,7 +13,7 @@ Build the studio brand through voice, content, social, PR, awards and search/AEO
 
 Status: proposed registry routing. Source review does not establish live tool performance, licence clearance, runtime connectivity or founder approval.
 
-218 tools; 24 lead, 75 specialist, 115 bench, 4 parked, 0 excluded; 99 active / 119 library.
+219 tools; 24 lead, 76 specialist, 115 bench, 4 parked, 0 excluded; 100 active / 119 library.
 
 ## Sub-departments → jobs → leads
 
@@ -140,6 +140,7 @@ Status: proposed registry routing. Source review does not establish live tool pe
 | `skill:seo-technical` | `search-aeo/technical-seo` | Use when organic or AI search visibility is in scope for the studio presence or a specifically approved campaign. |
 | `skill:serp-analysis` | `search-aeo/keyword-research` | Use when the approved work needs this capability: Use when the user asks to "analyze the SERP" or "SERP分析"; maps SERP features, layout, ranking factors, search intent, AI Overviews, and snippet opportunities for a query. Not for keyword demand discovery — use keyword-research. SERP分析/搜索结果 |
 | `skill:sms` | `content-social/lifecycle-copy` | Use for the named audit, measurement, compliance, or reporting task when its evidence and data source are available. |
+| `skill:3w-linkedin` | `content-social/social-copy` | Use for any LinkedIn work: posts, ideas, plans, comments, messages, profile or analytics. |
 
 ## Bench and parked summary
 
@@ -164,7 +165,7 @@ and the charter gates remain required.
 | Sub-department | Lead | Specialist | Bench | Parked | Excluded | Active | Library | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | studio-brand-voice | 4 | 4 | 18 | 0 | 0 | 8 | 18 | 26 |
-| content-social | 8 | 38 | 70 | 4 | 0 | 46 | 74 | 120 |
+| content-social | 8 | 39 | 70 | 4 | 0 | 47 | 74 | 121 |
 | pr-awards | 6 | 5 | 7 | 0 | 0 | 11 | 7 | 18 |
 | search-aeo | 6 | 28 | 20 | 0 | 0 | 34 | 20 | 54 |
 

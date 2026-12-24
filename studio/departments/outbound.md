@@ -13,7 +13,7 @@ Find suitable prospects and open conversations through research, sequences and p
 
 Status: proposed registry routing. Source review does not establish live tool performance, licence clearance, runtime connectivity or founder approval.
 
-22 tools; 9 lead, 6 specialist, 7 bench, 0 parked, 0 excluded; 15 active / 7 library.
+23 tools; 10 lead, 6 specialist, 7 bench, 0 parked, 0 excluded; 16 active / 7 library.
 
 ## Sub-departments → jobs → leads
 
@@ -78,7 +78,7 @@ and the charter gates remain required.
 | Sub-department | Lead | Specialist | Bench | Parked | Excluded | Active | Library | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | prospecting-research | 3 | 2 | 1 | 0 | 0 | 5 | 1 | 6 |
-| outreach-sequences | 3 | 2 | 0 | 0 | 0 | 5 | 0 | 5 |
+| outreach-sequences | 4 | 2 | 0 | 0 | 0 | 6 | 0 | 6 |
 | partnerships-referrals | 3 | 2 | 6 | 0 | 0 | 5 | 6 | 11 |
 
 ## Operating contract

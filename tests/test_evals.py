@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import yaml
@@ -544,7 +544,7 @@ class EvalTests(unittest.TestCase):
         from scripts.eval_report import build_report
         run = self.prepare(demo=True)
         self.cli('score', run, '--judge-model', 'claude-opus-4-1', '--scores', self.scores(run))
-        report = build_report(self.root, date(2027, 2, 1))
+        report = build_report(self.root, date.today() + timedelta(days=100))
         self.assertIn('Pipeline demonstrations', report)
         self.assertIn('No eligible quality evidence', report)
         # Separate quality run; do not reclassify the demonstration.
@@ -561,7 +561,7 @@ class EvalTests(unittest.TestCase):
             criterion['score'] = 2
         self.write(scores, submission)
         self.cli('score', quality, '--judge-model', 'claude-opus-4-1', '--scores', scores)
-        report = build_report(self.root, date(2027, 2, 1))
+        report = build_report(self.root, date.today() + timedelta(days=100))
         self.assertIn('DISAGREEMENT', report)
         self.assertIn('RETEST', report)
         self.assertIn('tool:other', report)
