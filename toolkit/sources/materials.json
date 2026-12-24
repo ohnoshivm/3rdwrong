@@ -3271,6 +3271,12 @@
     "package": "pack-founder-3rdwrong-skills",
     "source": "skills/3w-labs-benchmark"
   },
+  "skill:3w-linkedin": {
+    "distribution": "vendor",
+    "kind": "skill",
+    "package": "pack-founder-3rdwrong-skills",
+    "source": "skills/3w-linkedin"
+  },
   "skill:3w-mark-exploration": {
     "distribution": "vendor",
     "kind": "skill",
@@ -3294,6 +3300,12 @@
     "kind": "skill",
     "package": "pack-founder-3rdwrong-skills",
     "source": "skills/3w-reply-triage"
+  },
+  "skill:3w-site-concept": {
+    "distribution": "vendor",
+    "kind": "skill",
+    "package": "pack-founder-3rdwrong-skills",
+    "source": "skills/3w-site-concept"
   },
   "skill:3w-taste-graph": {
     "distribution": "vendor",
@@ -3486,6 +3498,15 @@
     "kind": "skill",
     "package": "pack-founder-3rdwrong-skills",
     "source": "skills/awesome-design-md"
+  },
+  "skill:awwwards-whiteboard": {
+    "candidates": [
+      "awwwards-whiteboard"
+    ],
+    "distribution": "fetch",
+    "kind": "skill",
+    "package": "pack-ohnoshivm-agentkindlabs-mit",
+    "upstream_name": "awwwards-whiteboard"
   },
   "skill:banner-design": {
     "distribution": "vendor",

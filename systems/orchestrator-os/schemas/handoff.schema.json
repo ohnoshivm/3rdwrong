@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "orchestrator-os/handoff.schema.json",
+  "title": "Worker handoff",
+  "description": "Structured result a worker returns for one task contract. `aos handoff` enforces this plus semantic rules: listed artefacts must exist on disk; pass/fail checks need evidence; `completed` needs ≥1 passing check and no failing ones; partial/failed/blocked must list unresolved_issues.",
+  "type": "object",
+  "required": ["task_id", "status", "summary", "artifacts", "findings", "verification", "assumptions", "unresolved_issues", "next_steps"],
+  "additionalProperties": true,
+  "properties": {
+    "task_id": {"type": "string"},
+    "status": {"enum": ["completed", "partial", "failed", "blocked"]},
+    "summary": {"type": "string", "description": "Two to five sentences: what now exists. Not what was intended."},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "description"],
+        "properties": {
+          "path": {"type": "string", "description": "Relative to the project root, absolute, or a URL"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "findings": {"type": "array", "items": {"type": "string"}},
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "method", "result"],
+        "properties": {
+          "check": {"type": "string", "description": "Which acceptance criterion this proves"},
+          "method": {"type": "string", "description": "Command, inspection or source used"},
+          "result": {"enum": ["pass", "fail", "not_run"]},
+          "evidence": {"type": "string", "description": "Required for pass/fail: output excerpt, citation, file:line"}
+        }
+      }
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "unresolved_issues": {"type": "array", "items": {"type": "string"}},
+    "next_steps": {"type": "array", "items": {"type": "string"}},
+    "cost": {
+      "type": "object",
+      "properties": {
+        "tokens": {"type": "number"},
+        "usd": {"type": "number"},
+        "minutes": {"type": "number"}
+      }
+    }
+  }
+}

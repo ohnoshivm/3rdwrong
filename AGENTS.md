@@ -1,6 +1,6 @@
 # Agent instructions
 
-3RDWRONG OS is the public working knowledge base for a founder-led design-engineering studio with brand identity at the core and digital experience as the second pillar. It holds reviewed strategy, methods, research, templates, and experimental AI skills.
+3RDWRONG OS is the public working knowledge base for 3RDWRONG, an independent creative design studio. We specialise in identity, brand and websites, with 3D and more. It holds reviewed strategy, methods, research, templates, and experimental AI skills.
 
 It is not a client archive: client information, personal data, credentials, and confidential material stay outside this repository.
 
@@ -16,7 +16,7 @@ To choose a tool for a task, read [toolkit/cards/index.json](toolkit/cards/index
 
 When sources conflict, use this order and flag the conflict for a human:
 
-1. `studio/decisions/` — the decision log wins over other pages; approved D-0018 supersedes D-0001/D-0002, and approved D-0019 governs organisation/loading, D-0020 governs Taste Graph reference packs, and D-0021 governs anonymised client records, D-0022 sets the studio name 3RDWRONG, and D-0023/D-0024 set commercial, delivery and growth defaults, and D-0025 adopts Creative Technology selection and stack records; related proposals and hypotheses retain their statuses.
+1. `studio/decisions/` — the decision log wins over other pages; approved D-0018 supersedes D-0001/D-0002, and approved D-0019 governs organisation/loading, D-0020 governs Taste Graph reference packs, and D-0021 governs anonymised client records, D-0022 sets the studio name 3RDWRONG, and D-0023/D-0024 set commercial, delivery and growth defaults, and D-0025 adopts Creative Technology selection and stack records; proposed D-0026 changes only D-0018's category wording to "creative design studio"; related proposals and hypotheses retain their statuses.
 2. `studio/` — current studio strategy and operating facts.
 3. `methods/` — proposed and reviewed ways of working.
 4. `intelligence/` — source-based research and design references.
@@ -48,10 +48,16 @@ Read the `INDEX.md` entry first, then open the minimum files listed for the task
 | Task | Minimum files to read |
 | --- | --- |
 | Choose a technology stack or effect technique | `methods/creative-technology/selection-policy.md`, `methods/creative-technology/selection-matrix.md` |
+| Find a studio system | `systems/README.md` |
+| Find the idea for a website | `skills/3w-site-concept/SKILL.md`, `methods/agent-build-loop.md` |
+| Build a visual piece with agents | `methods/agent-build-loop.md` |
+| Study how a website moves | `skills/3w-motion-teardown/SKILL.md` |
+| Run a multi-agent task with checks | `systems/orchestrator-os/README.md` |
 | Record a stack decision | `templates/bundles/project-digital/workspace/stack-decision.md.tmpl` |
 | Choose a tool for a job | `toolkit/cards/index.json`, `handbook/<department>.md` |
 | Qualify a lead or run discovery | `growth/sales/README.md`, `growth/sales/qualification.md`, `growth/sales/discovery-call.md` |
 | Plan content | `growth/content/README.md`, `growth/content/production-workflow.md`, `taste/README.md`, `skills/3w-taste-graph/SKILL.md` |
+| Write for LinkedIn | `skills/3w-linkedin/SKILL.md`, `growth/content/README.md` |
 | Outreach | `growth/outbound/README.md`, `growth/outbound/compliance.md`, `studio/initial-icp.md` |
 | Case study, testimonial or award | `growth/proof/README.md`, `growth/proof/case-studies.md`, `growth/proof/testimonials.md`, `growth/proof/awards.md` |
 | Growth metrics | `growth/metrics.md`, `growth/sales/pipeline.md`, `business/scorecard.md` |
@@ -113,6 +119,9 @@ The operating split below is adapted from Founding Blueprint v1.0, 22 October 20
 | `3w-brand-discovery` | Gather and organise evidence for an identity project. |
 | `3w-category-code-audit` | Identify and test category conventions and opportunities. |
 | `3w-creative-direction` | Turn an approved strategy into a proposed creative direction. |
+| `3w-site-concept` | Find the idea for a website and stop for approval before any code. |
+| `3w-motion-teardown` | Explain how a motion website works, from a quick census to a full study. |
+| `3w-linkedin` | Write, plan and review LinkedIn work in the author's voice. |
 | `3w-identity-system-critic` | Review identity work against a stated brief and evidence. |
 | `3w-brand-consistency-qa` | Check applications against an identity system specification. |
 

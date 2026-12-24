@@ -17,14 +17,14 @@
     ]
   },
   "items_by_load": {
-    "active": 598,
+    "active": 601,
     "library": 314
   },
   "items_by_role": {
     "bench": 205,
-    "lead": 147,
+    "lead": 149,
     "parked": 106,
-    "specialist": 454
+    "specialist": 455
   },
   "unmapped_registry_ids": []
 }

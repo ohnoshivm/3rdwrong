@@ -9,24 +9,24 @@ review_every_days: 90
 
 # Department registry summary
 
-1,381 canonical tools; 1,531 discovery aliases; 11 departments in 4 groups. Every tool has one primary home. Current counts and leads include the v0.6 registry patches; the historical recut research is retained below; installation and distribution are documented separately in the [toolkit](../../toolkit/coverage.json).
+1,391 canonical tools; 1,543 discovery aliases; 11 departments in 4 groups. Every tool has one primary home. Current counts and leads include the v0.6 registry patches; the historical recut research is retained below; installation and distribution are documented separately in the [toolkit](../../toolkit/coverage.json).
 
 ## Department × role × load
 
 | Group | Department | Lead | Specialist | Bench | Parked | Excluded | Active | Library | Total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| CRAFT | design | 26 | 153 | 71 | 1 | 0 | 179 | 72 | 251 |
-| CRAFT | engineering | 30 | 170 | 39 | 99 | 0 | 200 | 138 | 338 |
-| CRAFT | labs | 9 | 0 | 7 | 49 | 0 | 9 | 56 | 65 |
+| CRAFT | design | 26 | 162 | 66 | 2 | 0 | 188 | 68 | 256 |
+| CRAFT | engineering | 30 | 172 | 39 | 99 | 0 | 202 | 138 | 340 |
+| CRAFT | labs | 9 | 1 | 7 | 49 | 0 | 10 | 56 | 66 |
 | DELIVERY | strategy | 16 | 13 | 12 | 0 | 0 | 29 | 12 | 41 |
 | DELIVERY | production | 9 | 11 | 11 | 3 | 0 | 20 | 14 | 34 |
 | DELIVERY | media | 14 | 33 | 6 | 15 | 0 | 47 | 21 | 68 |
-| GROWTH | marketing | 24 | 75 | 115 | 4 | 0 | 99 | 119 | 218 |
+| GROWTH | marketing | 24 | 76 | 115 | 4 | 0 | 100 | 119 | 219 |
 | GROWTH | advertising | 12 | 19 | 32 | 0 | 0 | 31 | 32 | 63 |
-| GROWTH | outbound | 9 | 6 | 7 | 0 | 0 | 15 | 7 | 22 |
+| GROWTH | outbound | 10 | 6 | 7 | 0 | 0 | 16 | 7 | 23 |
 | GROWTH | sales | 12 | 7 | 21 | 0 | 0 | 19 | 21 | 40 |
 | STUDIO | operations | 17 | 160 | 48 | 16 | 0 | 177 | 64 | 241 |
-| **Total** | | 178 | 647 | 369 | 187 | 0 | 825 | 556 | 1381 |
+| **Total** | | 179 | 660 | 364 | 188 | 0 | 839 | 552 | 1391 |
 
 ## All jobs and leads
 

@@ -2197,6 +2197,29 @@
     },
     {
       "account_decision": null,
+      "audit_class": "FETCH",
+      "class": "FETCH",
+      "id": "pack-ohnoshivm-agentkindlabs-mit",
+      "installer_commit": "0a397c9e106034ce3d17583c9a5fdc1c15261189",
+      "installer_pin_basis": "explicit public installation snapshot; not proof of installed identity",
+      "kind": "skill-pack",
+      "licence": "MIT",
+      "licence_scope": "pinned-commit",
+      "notices": [],
+      "pin_status": "pinned",
+      "pinned_ref": [
+        "0a397c9e106034ce3d17583c9a5fdc1c15261189"
+      ],
+      "reason": "Studio-authored kit in its own public repository; MIT LICENSE file present at the pinned commit; only the awwwards-whiteboard skill folder is installed.",
+      "tool_count": 1,
+      "tool_ids": [
+        "skill:awwwards-whiteboard"
+      ],
+      "upstream_url": "https://github.com/ohnoshivm/AgentKindLabs",
+      "versions": []
+    },
+    {
+      "account_decision": null,
       "audit_class": "VENDOR",
       "class": "VENDOR",
       "id": "pack-leonxlnx-taste-skill-mit",

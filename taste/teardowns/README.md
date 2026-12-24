@@ -4,3 +4,4 @@ These concise studies turn measured observations into transferable questions for
 
 - [Lusion](lusion.md)
 - [Buttermax](buttermax.md)
+- [Igloo](igloo.md)

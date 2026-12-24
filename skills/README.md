@@ -1,6 +1,6 @@
 # Skills
 
-These twenty-four Agent Skills are **experimental**. Their outputs are drafts for human review; none can approve strategy, design, rights or release.
+These twenty-six Agent Skills are **experimental**. Their outputs are drafts for human review; none can approve strategy, design, rights or release.
 
 | Skill | Purpose | Phase | Inputs | Output |
 | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ These twenty-four Agent Skills are **experimental**. Their outputs are drafts fo
 | [3w-typography-system](3w-typography-system/SKILL.md) | Brand type selection, licensing, scripts and web fonts | 05 Identity / 06 System | Chosen route, scripts, media, content strings | Shortlist, licence and script tables, hierarchy, font budget |
 | [3w-colour-system](3w-colour-system/SKILL.md) | Perception-aware colour roles, contrast, print and tokens | 05 Identity / 06 System / 07 Validation | Chosen route, colour direction, applications, printer | Roles, computed contrast and colour-vision tables, print and token spec |
 | [3w-composition-system](3w-composition-system/SKILL.md) | Brand-wide composition across formats | 05 Identity / 06 System | Draft mark, type and colour; applications with dimensions | Invariants, grids, format rules, test record, templates |
-
+| [3w-site-concept](3w-site-concept/SKILL.md) | Find the idea for a website before any code | Before design or build | Business facts, materials, references | Concept Card for approval |
 | [3w-behavioural-lens](3w-behavioural-lens/SKILL.md) | Cited behavioural mechanisms as testable hypotheses | 02–03 Strategy | Decision, behaviour, sourced evidence | Mechanism table, hypotheses, rejected levers |
 | [3w-narrative-analysis](3w-narrative-analysis/SKILL.md) | Sourced brand, founder and cultural stories | 01–03 Strategy | Source material with provenance | Story inventory and anchor recommendation |
 | [3w-image-production](3w-image-production/SKILL.md) | Brief, route, rights and AI consent, export | After art direction | Approved art direction, placements, consents | Image production register |
@@ -24,6 +24,8 @@ These twenty-four Agent Skills are **experimental**. Their outputs are drafts fo
 | [3w-prospect-qualification](3w-prospect-qualification/SKILL.md) | Contact, watch or exclude before outbound | L0 outbound | Sourced account research | Qualification record |
 | [3w-reply-triage](3w-reply-triage/SKILL.md) | Classify and answer outbound replies | L0 outbound | Replies, suppression list | Triage table and suppression updates |
 | [3w-whatsapp-outreach](3w-whatsapp-outreach/SKILL.md) | Founder-approved one-to-one WhatsApp opener batches | L0 outbound | Sourced contacts, suppression list, approved offer | Approved batch and send log |
+| [3w-linkedin](3w-linkedin/SKILL.md) | LinkedIn posts, plans, replies and reviews in the author's voice | Marketing | Draft or idea, true facts, voice notes | Text for approval |
+| [3w-motion-teardown](3w-motion-teardown/SKILL.md) | Explain how a motion website works | Labs / research | Reference URL, sections, recording if available | Code census, or full evidence report and rebuild specification |
 | [3w-effect-study](3w-effect-study/SKILL.md) | Re-author an effect as an original technique card | Labs | Study question, source recipe | Technique card with budget fit |
 | [3w-labs-benchmark](3w-labs-benchmark/SKILL.md) | Reproducible comparison for a decision | Labs | Options, fixture, threshold | Benchmark record |
 | [3w-engine-validation](3w-engine-validation/SKILL.md) | Gate a house-engine kit before project use | Labs | Kit, README, demo, licences | Validation record with one verdict |

@@ -22,8 +22,8 @@
         "packages": 42
       }
     },
-    "fetch_packages": 25,
-    "fetch_tool_ids": 204,
+    "fetch_packages": 26,
+    "fetch_tool_ids": 205,
     "manual_packages": 201,
     "manual_tool_ids": 480,
     "plugins": 12,
@@ -1428,6 +1428,160 @@
       "sha256": "0df43a826962ce0887bd2d62cd6e4c1bf67e4ddeee4a59319ebe2b4bf7dd09c4"
     },
     {
+      "bytes": 3899,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/CREDITS.md",
+      "sha256": "c90558900bab9915e3c9273b8629b3a221d9b7eed1fb238e262fdb4cb2f8d5f4"
+    },
+    {
+      "bytes": 6270,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/SKILL.md",
+      "sha256": "d130d77485bab9ba0b0450f329f9ccd9f3a729d12dc067c65d124b6723382cf8"
+    },
+    {
+      "bytes": 7008,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/content-strategy.md",
+      "sha256": "2f69135cf2502e673ad2b3e8219a34dcdc211c8d0b82ff73a2a7a5cbcf206073"
+    },
+    {
+      "bytes": 6867,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/ideation.md",
+      "sha256": "a0a008c595662e5a596892eee0ce86d495a2efa9fd424e0abc16e52f2f1a6ecb"
+    },
+    {
+      "bytes": 11719,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/algorithm-and-specs.md",
+      "sha256": "75c7eb926dd313b5396d788587b5c0d9fed0e723221f8ea49164edffb761719a"
+    },
+    {
+      "bytes": 7812,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/analytics.md",
+      "sha256": "a19197ee212c4112da1942332ef47b7295ebd7939a12263f568f1298bb87c733"
+    },
+    {
+      "bytes": 6770,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/automation.md",
+      "sha256": "b5d9f48d09ba7e177ab6d366f0c0e8d7611613dd181a7a330504929d7734f36c"
+    },
+    {
+      "bytes": 5319,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/company-and-advocacy.md",
+      "sha256": "7e3a608da52514ceb93e2099e9947548dfe89bc85d7ada80620784d50b06e2ba"
+    },
+    {
+      "bytes": 12100,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/engagement.md",
+      "sha256": "66bcb3dc490f26b60a874b6fe4d8c3c06a17d66a0d5bc3cd66b93534a227d7d7"
+    },
+    {
+      "bytes": 13214,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/formats.md",
+      "sha256": "5d66ac9ce5a180b13ea264d635aa97b2916e96662dd0144c35c9fae1d3e11592"
+    },
+    {
+      "bytes": 18012,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/hooks.md",
+      "sha256": "4afa37d3ec9faaab8884f1c672abee37adde8120c0102283846110a4265dc4e0"
+    },
+    {
+      "bytes": 14269,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/humanizer.md",
+      "sha256": "abc138ea8c4c931a88c15ebbe05333448882f1335a8d9b2d3c85d84df433625c"
+    },
+    {
+      "bytes": 13561,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/outreach.md",
+      "sha256": "00b8e55cdb856d2b4f7260a656f9673a5449dd6af9b2e51c1f8a2997333f770c"
+    },
+    {
+      "bytes": 9733,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/profile.md",
+      "sha256": "d97f52577282a1f781d0264b1d1f9f4db11d9e18ad3d73aa9e58dc9f17cb0bb7"
+    },
+    {
+      "bytes": 9191,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/references/rules.md",
+      "sha256": "d1656070f5e11345f505523c69594b9eef43eed9992846595b8cfe981b989a82"
+    },
+    {
+      "bytes": 14568,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/scripts/li_check.py",
+      "sha256": "b2b7810e55c83c41e5fbac071353f78816cc12ab626efe3db88f74f684a35aee"
+    },
+    {
+      "bytes": 5138,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/soul.md",
+      "sha256": "2e19ddc274500704b128a523d02fe9ebe98735f08167dfb0232ec381403a4b20"
+    },
+    {
+      "bytes": 1588,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/templates/rubric.md",
+      "sha256": "8cd732ec30e38b48949425743d33ae1772434a092fe2866361b758b55c46a336"
+    },
+    {
+      "bytes": 3477,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/templates/story-bank.md",
+      "sha256": "06e72e76b5071f700829f3794a4b345f35f9b6c53a2b6dc3ca54e0da0f0220e6"
+    },
+    {
+      "bytes": 2087,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/templates/voice-profile.md",
+      "sha256": "cf9209b300b24b3437e75a987d31c2114c2573baf3f8fb98e439bfe0efaa5842"
+    },
+    {
+      "bytes": 4889,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/voice.md",
+      "sha256": "bb835329011fd9831e2f6f35ef0a019d789e9efade6f87bbc5ff4c1fb8ce458f"
+    },
+    {
+      "bytes": 11070,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-linkedin/writing.md",
+      "sha256": "6ca4db5d3a4462fbf20899b37d9cc5de179e118453210c1a7efc16c19cbc5f1d"
+    },
+    {
       "bytes": 13039,
       "licence": "mixed; see plugin notices",
       "package": "3rdwrong-core",
@@ -1435,11 +1589,11 @@
       "sha256": "89a72cd03808eaf847a6891da668f625d8c51e0662f0449bca65dd2ae998b96e"
     },
     {
-      "bytes": 6475,
+      "bytes": 7912,
       "licence": "mixed; see plugin notices",
       "package": "3rdwrong-core",
       "path": "toolkit/plugins/3rdwrong-core/skills/3w-motion-teardown/SKILL.md",
-      "sha256": "19a0750435f522d9cc85ce51a29143a718be6283e6ccc8465a79cf373d6c2fa6"
+      "sha256": "08470012f71d298bbc1de3976be6de3bbe641c9a7aeb023704eeaa0c8861d8a7"
     },
     {
       "bytes": 1171,
@@ -1524,6 +1678,104 @@
       "package": "3rdwrong-core",
       "path": "toolkit/plugins/3rdwrong-core/skills/3w-reply-triage/SKILL.md",
       "sha256": "6153e78f16a4c1ed070a8c6e5395f8077e227de75c3854d830a28f026a981b17"
+    },
+    {
+      "bytes": 7037,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/SKILL.md",
+      "sha256": "bae95dad6d1f3b21add76b3e96d640c41b5c1e0f5639e3e805173eebb4f66fda"
+    },
+    {
+      "bytes": 75713,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/lab/index.html",
+      "sha256": "8a0b3cfd5d291ead7bf21263da0cceeb2e3b72e77ffe96d75ee3b8be30c72b4e"
+    },
+    {
+      "bytes": 6608,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/critic.md",
+      "sha256": "519f0330bd92a02c0225fce835fe779727d3c9dd72dedec7510608286e68415b"
+    },
+    {
+      "bytes": 9213,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/motion-system.md",
+      "sha256": "e2ca534c43eb8baacaab60718ce42bbc0889d282ea4ab1cd21c52b96ebf4cd20"
+    },
+    {
+      "bytes": 27314,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/moves.md",
+      "sha256": "04c8f5b2d3253a5302ce7b44d16fad317ce0d98cb4738d246e11ba01c9d1af3c"
+    },
+    {
+      "bytes": 3633,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/team.md",
+      "sha256": "be120deaa3fab4b2eaf4934ecf93e8fd7cdcf9a8039f8447eb72effe9c45694a"
+    },
+    {
+      "bytes": 16892,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/teardowns/bulletproof.md",
+      "sha256": "92c7a0975c599d266f43019c35cc903c95067138afae6a5aaca3f3d48eab5316"
+    },
+    {
+      "bytes": 10420,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/teardowns/elicyon.md",
+      "sha256": "05500d74d0fc58ff596868177756ad7829c22c91e9491cbdb859864c9c743abb"
+    },
+    {
+      "bytes": 9365,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/teardowns/era-residence.md",
+      "sha256": "96942a2095da915f071b240081bc1c159f0e6ffa65d6dd445783ddd3ab582679"
+    },
+    {
+      "bytes": 20313,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/thinking-toolkit.md",
+      "sha256": "b090398a2de5aefa072d0178fb8b7756158ba2729e086c23aa02aaa5f03454fc"
+    },
+    {
+      "bytes": 11744,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/references/verb-shape-library.md",
+      "sha256": "7ca641dc1b6d8ed03ee30fa71c8f49e438f007374c3e1f46c0c74c9a04792bab"
+    },
+    {
+      "bytes": 2868,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/templates/creative-brief.md",
+      "sha256": "a142f7f3d3ef5bb7ddf86118ac3581099848c9aeb404485b0446c76c390e78bb"
+    },
+    {
+      "bytes": 5793,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/tools/decks.json",
+      "sha256": "6c84744d2442b8817a4464e81f5a5a923aa3ecf346fc7a38f4ba7bcfa018159f"
+    },
+    {
+      "bytes": 3074,
+      "licence": "mixed; see plugin notices",
+      "package": "3rdwrong-core",
+      "path": "toolkit/plugins/3rdwrong-core/skills/3w-site-concept/tools/seed.py",
+      "sha256": "4a82b502508f71ad5f032ad812408b025ef6c88ed59ac2ec7a2424d2e9423f2b"
     },
     {
       "bytes": 7160,
@@ -22575,25 +22827,25 @@
       "sha256": "31e89c01ae9f567239673fbd49ffce0a43bba2ad76dea0f7a78761a93895f8e9"
     },
     {
-      "bytes": 255619,
+      "bytes": 256190,
       "licence": "MIT",
       "package": "toolkit-metadata",
       "path": "toolkit/sources/materials.json",
-      "sha256": "af4fd9698daa0aee78027d412803d0dd84230fe979318331b64c65253b003e58"
+      "sha256": "f588d113402ffc547850e614bf329a52f9b04853878967fe91bb01e165050c46"
     },
     {
-      "bytes": 304301,
+      "bytes": 305195,
       "licence": "MIT",
       "package": "toolkit-metadata",
       "path": "toolkit/sources/packages.json",
-      "sha256": "a58ac423afded4c4a706532229af7a27f0b74df27caa58ad41f6bd4420c31386"
+      "sha256": "8863f30c421d2c37123e1aef7a5ea0010dc9d2aa6edc57798356badb678b5208"
     },
     {
-      "bytes": 919703,
+      "bytes": 921446,
       "licence": "MIT",
       "package": "toolkit-metadata",
       "path": "toolkit/sources/registry.json",
-      "sha256": "19c1289944929469b5143068f428112fc7bef808bafd2bc37111b475a563b73f"
+      "sha256": "2330f72d88dc847389138a6d3fca6a8635af615b58149af5addf8bffa1a2db00"
     },
     {
       "bytes": 60108,
@@ -58027,10 +58279,10 @@
   ],
   "generated_sha256": {
     ".claude-plugin/marketplace.json": "c8edfd2004aaa99fba23aafc324aca8947f968f75b773632f2bb68c4ab3c1fe5",
-    "THIRD_PARTY_NOTICES.md": "a56d3ce955f85254ac24d9526fa31b2332024bbae8b77eec94c5e3f849c69cde",
-    "toolkit/coverage.json": "57735e62d394899f61e7439be0b2db0da7669baf4588be33f7ffedb166eb1e4a",
-    "toolkit/fetch.yaml": "ad131a534a3bec05786dfda34ffcc25fdff132c74b5d24837ace1da50acb3c04",
-    "toolkit/install-plan.json": "6f2c2dc643ef9f8aafe3f7ff17e81e0c6a57fbad4ad6c9c6529157957876fc0a",
+    "THIRD_PARTY_NOTICES.md": "4b91578e35af5da266bbc6563e5dbdf0d38e8c7504e5c8efb472f439c617d92b",
+    "toolkit/coverage.json": "c365a1a381fdbf41975d6994abd953d9ab6cb6753348021040d2f713a75b6858",
+    "toolkit/fetch.yaml": "5ab1ca24e322b94ae11eb461fafb52cd92920c623c293351c3af0f51c9072989",
+    "toolkit/install-plan.json": "734c2517b2e0e36bc342421e540a9c7bf6958391ee3aaf810dfdafb28b93187b",
     "toolkit/manual.md": "40fde2fe775240c08a567e7c9d0fd7f4ac164126d3d42b2bce508973d63d2876",
     "toolkit/manual.yaml": "c5c63d9ebe73635801180c5dea99cc092d8227c3a4958cc48d1b9b12511c5401",
     "toolkit/secret-allowlist.json": "1616e24fdb32696e9619763c08e806499d92468b5ae2fe7d76c2492f472152d9"

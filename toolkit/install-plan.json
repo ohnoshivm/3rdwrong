@@ -724,6 +724,27 @@
       ]
     },
     {
+      "commit": "0a397c9e106034ce3d17583c9a5fdc1c15261189",
+      "component_only": false,
+      "destination": "~/.3rdwrong/fetch/pack-ohnoshivm-agentkindlabs-mit",
+      "id": "pack-ohnoshivm-agentkindlabs-mit",
+      "licence": "MIT",
+      "pin_basis": "explicit public installation snapshot; not proof of installed identity",
+      "runtime_setup": "Source checkout only. No third-party setup hooks are executed. Read the pinned upstream README for service credentials, native runtimes and optional runtime setup.",
+      "upstream_url": "https://github.com/ohnoshivm/AgentKindLabs",
+      "what_to_install": [
+        {
+          "candidates": [
+            "awwwards-whiteboard"
+          ],
+          "id": "skill:awwwards-whiteboard",
+          "kind": "skill",
+          "role": "specialist",
+          "upstream_name": "awwwards-whiteboard"
+        }
+      ]
+    },
+    {
       "commit": "398cd41c86ba42fbb30e944ae507f463648f08b7",
       "component_only": false,
       "destination": "~/.3rdwrong/fetch/pack-mengto-skills-mit",
@@ -8738,6 +8759,20 @@
     },
     {
       "aliases": [
+        "skill:3w-linkedin"
+      ],
+      "department": "core",
+      "distribution": "vendor",
+      "id": "skill:3w-linkedin",
+      "kind": "skill",
+      "load": "active",
+      "name": "3w-linkedin",
+      "package": "pack-founder-3rdwrong-skills",
+      "role": "lead",
+      "source": "skills/3w-linkedin"
+    },
+    {
+      "aliases": [
         "skill:3w-mark-exploration"
       ],
       "department": "core",
@@ -8791,6 +8826,20 @@
       "package": "pack-founder-3rdwrong-skills",
       "role": "lead",
       "source": "skills/3w-reply-triage"
+    },
+    {
+      "aliases": [
+        "skill:3w-site-concept"
+      ],
+      "department": "core",
+      "distribution": "vendor",
+      "id": "skill:3w-site-concept",
+      "kind": "skill",
+      "load": "active",
+      "name": "3w-site-concept",
+      "package": "pack-founder-3rdwrong-skills",
+      "role": "lead",
+      "source": "skills/3w-site-concept"
     },
     {
       "aliases": [
@@ -9215,6 +9264,23 @@
       "package": "pack-founder-3rdwrong-skills",
       "role": "specialist",
       "source": "skills/awesome-design-md"
+    },
+    {
+      "aliases": [
+        "skill:awwwards-whiteboard"
+      ],
+      "candidates": [
+        "awwwards-whiteboard"
+      ],
+      "department": "design",
+      "distribution": "fetch",
+      "id": "skill:awwwards-whiteboard",
+      "kind": "skill",
+      "load": "active",
+      "name": "3w-skill-awwwards-whiteboard",
+      "package": "pack-ohnoshivm-agentkindlabs-mit",
+      "role": "specialist",
+      "upstream_name": "awwwards-whiteboard"
     },
     {
       "aliases": [

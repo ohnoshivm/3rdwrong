@@ -1,5 +1,10 @@
 # Studio knowledge
 
+3RDWRONG is an independent creative design studio. We specialise in identity,
+brand and websites, with 3D and more. This wording is proposed in
+[D-0026](decisions/0026-creative-design-studio.md) and replaces only the category
+wording in D-0018.
+
 This directory records the studio's direction, audience assumptions, offer,
 operating principles and decisions. Read the decision records when a document
 conflicts with them: **decisions/ wins conflicts**.
@@ -7,7 +12,7 @@ conflicts with them: **decisions/ wins conflicts**.
 | Document | Status | Use |
 | --- | --- | --- |
 | [Positioning v0.1](positioning.md) | Founder-authored hypothesis; original core superseded by D-0018 | Preserve the source thesis; D-0018 governs conflicts |
-| [Positioning v0.2 proposal](positioning-v0.2-proposal.md) | Proposed | Review wording for the approved design-engineering direction |
+| [Positioning v0.2 proposal](positioning-v0.2-proposal.md) | Proposed | Review the direction in D-0018; revise its category wording for D-0026 |
 | [Initial ICP](initial-icp.md) | Hypothesis | Qualify discovery and test the initial audience |
 | [Strategic rationale](strategic-rationale.md) | Proposed | Keep diagnosis, opportunity and strategic directions visible |
 | [Portfolio strategy](portfolio-strategy.md) | Proposed | Build evidence through a small, honest body of work |

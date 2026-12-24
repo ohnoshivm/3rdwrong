@@ -12,6 +12,7 @@
     "node_modules/**",
     "tests/fixtures/**",
     ".claude/agents/**",
+    "systems/orchestrator-os/**",
     "toolkit/vendor/**",
     "toolkit/plugins/**"
   ]

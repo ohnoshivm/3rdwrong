@@ -19583,6 +19583,48 @@
       "role": "bench",
       "sub_department": "content-social",
       "trigger": "Activate only for an explicit social-copy requirement after reviewing source, overlap, host prerequisites and scope."
+    },
+    {
+      "aliases": [
+        "skill:3w-site-concept"
+      ],
+      "department": "design",
+      "id": "skill:3w-site-concept",
+      "job": "concept-direction",
+      "kind": "repo-skill",
+      "load": "active",
+      "reason": "Studio method for website concepts with a stop for human approval before code; narrower than 3w-creative-direction, which leads identity routes. Experimental.",
+      "role": "specialist",
+      "sub_department": "direction",
+      "trigger": "Use when a website, landing page or redesign needs its idea before any layout or motion code, or when a site looks generic."
+    },
+    {
+      "aliases": [
+        "skill:awwwards-whiteboard"
+      ],
+      "department": "design",
+      "id": "skill:awwwards-whiteboard",
+      "job": "inspiration-taste",
+      "kind": "skill",
+      "load": "active",
+      "reason": "Studio-authored motion-reference kit, fetched from its own public repository at a pinned commit. Experimental.",
+      "role": "specialist",
+      "sub_department": "direction",
+      "trigger": "Use when a website brief needs moving references for each page section and screenshots or link lists are not enough."
+    },
+    {
+      "aliases": [
+        "skill:3w-linkedin"
+      ],
+      "department": "marketing",
+      "id": "skill:3w-linkedin",
+      "job": "social-copy",
+      "kind": "repo-skill",
+      "load": "active",
+      "reason": "Studio synthesis of eleven MIT LinkedIn projects with an approval step before anything is published. Experimental; it does not displace the social-copy lead.",
+      "role": "specialist",
+      "sub_department": "content-social",
+      "trigger": "Use for any LinkedIn work: posts, ideas, plans, comments, messages, profile or analytics."
     }
   ]
 }

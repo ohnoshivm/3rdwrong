@@ -13,7 +13,7 @@ Build award-level digital experiences and robust product/platform systems; own H
 
 Status: proposed registry routing. Source review does not establish live tool performance, licence clearance, runtime connectivity or founder approval.
 
-338 tools; 30 lead, 170 specialist, 39 bench, 99 parked, 0 excluded; 200 active / 138 library.
+340 tools; 30 lead, 172 specialist, 39 bench, 99 parked, 0 excluded; 202 active / 138 library.
 
 ## Sub-departments → jobs → leads
 
@@ -239,6 +239,8 @@ Status: proposed registry routing. Source review does not establish live tool pe
 | `vercel:vercel-cli` | `platform-performance/deployment-and-release` | Use for engineering/platform-performance/deployment-and-release when the brief specifically requires: Vercel CLI expert guidance . |
 | `vercel:vercel-functions` | `platform-performance/cloud-platform-guidance` | Use for engineering/platform-performance/cloud-platform-guidance when the brief specifically requires: Vercel Functions expert guidance — Node.js/Bun/Python runtimes, Fluid Compute, long-duration (30 min) functions, large functions (5 GB bundles), Docker/OCI container images, plan limits, streaming, WebSockets, and C… . |
 | `vercel:vercel-storage` | `platform-performance/cloud-platform-guidance` | Use for engineering/platform-performance/cloud-platform-guidance when the brief specifically requires: Vercel storage expert guidance — Blob, Global Config (formerly Edge Config), and Marketplace storage (Neon Postgres, Upstash Redis) . |
+| `skill:archify` | `engineering-qa-security/technical-architecture` | Use when creating validated architecture, workflow, sequence, data-flow, lifecycle, ERD or class diagrams as explorable standalone HTML. |
+| `skill:karpathy-guidelines` | `engineering-qa-security/code-review` | Use when any build agent writes, reviews or refactors code, to avoid overcomplication, make surgical changes, surface assumptions and define verifiable success criteria. |
 
 ## Bench and parked summary
 
@@ -259,7 +261,7 @@ No lead coverage gaps.
 | creative-engineering | 6 | 52 | 0 | 1 | 0 | 58 | 1 | 59 |
 | product-frontend | 7 | 35 | 11 | 30 | 0 | 42 | 41 | 83 |
 | platform-performance | 7 | 41 | 16 | 36 | 0 | 48 | 52 | 100 |
-| engineering-qa-security | 10 | 42 | 12 | 32 | 0 | 52 | 44 | 96 |
+| engineering-qa-security | 10 | 44 | 12 | 32 | 0 | 54 | 44 | 98 |
 
 ## Creative Technology ownership
 

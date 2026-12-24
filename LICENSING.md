@@ -4,7 +4,7 @@ This repository has separate licences because executable tooling, original creat
 
 ## Code
 
-The validator, tests, schemas, and GitHub configuration are licensed under the [MIT License](LICENSE). The MIT licence applies to code and repository tooling in `scripts/`, `tests/`, `schemas/`, and `.github/`, plus `motion-teardown/agent-system/scripts/`, `motion-teardown/agent-system/schemas/`, `motion-teardown/tracks/dev/tests/`, the scripts under `motion-teardown/media/`, and `motion-teardown/export/build_exports.py`.
+The validator, tests, schemas, and GitHub configuration are licensed under the [MIT License](LICENSE). The MIT licence applies to code and repository tooling in `scripts/`, `tests/`, `schemas/`, and `.github/`, plus `motion-teardown/agent-system/scripts/`, `motion-teardown/agent-system/schemas/`, `motion-teardown/tracks/dev/tests/`, the scripts under `motion-teardown/media/`, `motion-teardown/export/build_exports.py`, `systems/orchestrator-os/`, the code in `systems/liquid-glass/`, `skills/3w-site-concept/lab/`, `skills/3w-site-concept/tools/` and `skills/3w-linkedin/scripts/`.
 
 ## Original documentation and creative material
 
@@ -19,6 +19,10 @@ The [licensing-model decision](studio/decisions/0009-licensing-model.md) records
 ## Upstream Agency Agents
 
 The files in `.claude/agents/` are upstream Agency Agents material licensed under MIT, not CC BY 4.0. Their original copyright and complete MIT licence are reproduced in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); [the agent lock](agents/agency-agents.lock.json) records provenance and file hashes. Preserve the upstream notice when reusing these files.
+
+## LinkedIn skill sources
+
+`skills/3w-linkedin/` rewrites and combines ideas from eleven MIT-licensed projects. Their copyright lines and the MIT licence text are in [its credits](skills/3w-linkedin/CREDITS.md) and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#linkedin-skill). Keep those notices when you reuse the skill.
 
 ## Third-party toolkit
 

@@ -3,7 +3,7 @@ title: Repository architecture
 type: guide
 status: proposed
 owner: founder
-last_reviewed: 2026-10-23
+last_reviewed: 2026-12-25
 ---
 
 # Repository architecture
@@ -16,7 +16,7 @@ The repository is a version-controlled second brain for durable studio knowledge
 | --- | --- |
 | `INDEX.md` | Generated index of frontmatter documents for people and AI retrieval. |
 | `inbox/` | Temporary capture area for rough public-safe notes, triaged weekly. |
-| `studio/` | Positioning, offer, philosophy, roadmap, and decision records. |
+| `studio/` | Creative design studio description (D-0026, proposed), positioning, offer, philosophy, roadmap, and decision records. |
 | `methods/` | Engagement stages, quality practices, and the learning loop. |
 | `intelligence/` | Cited studies and transferable observations from public work. |
 | `taste/` | Curated aesthetic and experiential references; inspiration only. |
@@ -24,7 +24,9 @@ The repository is a version-controlled second brain for durable studio knowledge
 | `templates/` | Reusable starts for projects, research, learning, and critique. |
 | `templates/bundles/` | CLI-rendered project, proposal, SOW and change-order records; studio content briefs and case studies; vault-only invoice, reviews, rates, estimates, discovery, outreach and win/loss records. |
 | `bin/` | `3w` workspace, vault and anonymity-check command wrapper. |
-| `skills/` | Six `3w-` experimental, structured AI workflows. |
+| `systems/` | Index of every studio system, plus Orchestrator OS, the liquid glass kit and the second-brain method. |
+| `motion-teardown/` | Motion study playbook, learning tracks, templates and capture tools. |
+| `skills/` | Twenty-six `3w-` experimental, structured AI workflows. |
 | `agents/` and `.claude/agents/` | Upstream MIT personas, pinned hashes and repo-level update instructions; excluded from knowledge indexing. |
 | `projects/` | Codenamed, contract-cleared anonymised client records (D-0021) and internal exploration; no client identities, money or files. |
 | `experiments/` | Explicit hypotheses and documented outcomes. |

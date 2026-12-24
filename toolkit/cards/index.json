@@ -1133,6 +1133,19 @@
       "summary": "A FigJam-specific companion skill for the Figma MCP workflow."
     },
     {
+      "id": "skill:3w-site-concept",
+      "department": "design",
+      "sub_department": "direction",
+      "job": "concept-direction",
+      "role": "specialist",
+      "trigger": "Use when a website, landing page or redesign needs its idea before any layout or motion code, or when a site looks generic.",
+      "invoke": "3w-site-concept skill",
+      "availability": "repo",
+      "distribution": "repo",
+      "card": "toolkit/cards/design/direction/skill--3w-site-concept.md",
+      "summary": "Finds the idea behind a website from the brand's own facts, verbs and materials, and stops for approval before any build."
+    },
+    {
       "id": "skill:alina-head-of-website-department",
       "department": "design",
       "sub_department": "direction",
@@ -1235,6 +1248,19 @@
       "distribution": "vendor",
       "card": "toolkit/cards/design/direction/skill--3w-taste-graph.md",
       "summary": "The studio's prerequisite for creative output: retrieve curated principles, exemplars and anti-patterns for the actual brief before making work."
+    },
+    {
+      "id": "skill:awwwards-whiteboard",
+      "department": "design",
+      "sub_department": "direction",
+      "job": "inspiration-taste",
+      "role": "specialist",
+      "trigger": "Use when a website brief needs moving references for each page section and screenshots or link lists are not enough.",
+      "invoke": "awwwards-whiteboard skill",
+      "availability": "both",
+      "distribution": "fetch",
+      "card": "toolkit/cards/design/direction/skill--awwwards-whiteboard.md",
+      "summary": "Records real scroll, hover and transition clips from award-level sites and lays them out on one playable board, section by section."
     },
     {
       "id": "skill:brutalist-skill",
@@ -6097,6 +6123,19 @@
       "distribution": "vendor",
       "card": "toolkit/cards/marketing/content-social/linkedin-skills--linkedin-post-writer.md",
       "summary": "LinkedIn Post Writer is a specialist for social-copy at 3RDWRONG, used when this trigger applies: Use when producing, adapting, reviewing, or engaging on the named social platform; follow its current channel norms."
+    },
+    {
+      "id": "skill:3w-linkedin",
+      "department": "marketing",
+      "sub_department": "content-social",
+      "job": "social-copy",
+      "role": "specialist",
+      "trigger": "Use for any LinkedIn work: posts, ideas, plans, comments, messages, profile or analytics.",
+      "invoke": "3w-linkedin skill",
+      "availability": "repo",
+      "distribution": "repo",
+      "card": "toolkit/cards/marketing/content-social/skill--3w-linkedin.md",
+      "summary": "One skill for all LinkedIn work."
     },
     {
       "id": "skill:social-pulse-monitor",

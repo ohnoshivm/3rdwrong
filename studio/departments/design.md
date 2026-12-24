@@ -21,7 +21,7 @@ Decide concept, identity and experience intent; own WHAT and WHY with independen
 
 Status: proposed registry routing. Source review does not establish live tool performance, licence clearance, runtime connectivity or founder approval.
 
-251 tools; 26 lead, 153 specialist, 71 bench, 1 parked, 0 excluded; 179 active / 72 library.
+256 tools; 26 lead, 162 specialist, 66 bench, 2 parked, 0 excluded; 188 active / 68 library.
 
 ## Sub-departments → jobs → leads
 
@@ -226,11 +226,20 @@ Status: proposed registry routing. Source review does not establish live tool pe
 | `vectorlab-ux-skills:viewports` | `design-qa/visual-qa-browser` | A supplied layout overflows or loses usability between 375px and 1280px. |
 | `agent:visual-designer` | `identity-craft/typography` | An approved brand type and colour system must be converted into digital tokens, a type ramp, measured contrast table and grid specification for a build. |
 | `skill:3w-taste-graph` | `direction/inspiration-taste` | Before any creative-output task, load a Taste Graph reference pack for the brief (AGENTS.md; D-0020). |
+| `frontend-design:frontend-design` | `experience-design/ui-design` | Use when building new UI or reshaping an existing one, to get distinctive, intentional visual design rather than templated defaults. |
+| `skill:awesome-design-md` | `identity-craft/design-system-guidelines` | Use when you need a DESIGN.md reference to study a brand or product visual system; it is inspiration only, never a source to copy into client work. |
+| `skill:emil-design-eng` | `experience-design/ui-design` | Use when the user wants UI polish, component design, animation decisions or the invisible details that make software feel great. |
+| `skill:frontend-slides` | `identity-craft/presentation` | Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk or pitch. |
+| `stitch-design:generate-design` | `experience-design/ui-design` | Use when generating new screens from text prompts or images, editing existing screens, or generating design variants with Stitch MCP. |
+| `superdesign:superdesign` | `identity-craft/composition-layout` | Use when the user wants to design or redesign a page, feature, flow, slide deck or brand-new product on the Superdesign canvas, or to compare and explore visual variants. |
+| `ui-ux-pro-max:ui-styling` | `experience-design/ui-design` | Use when building user interfaces, implementing design systems, creating responsive layouts, adding accessible components, or customising themes and dark mode. |
+| `skill:3w-site-concept` | `direction/concept-direction` | Use when a website, landing page or redesign needs its idea before any layout or motion code, or when a site looks generic. |
+| `skill:awwwards-whiteboard` | `direction/inspiration-taste` | Use when a website brief needs moving references for each page section and screenshots or link lists are not enough. |
 
 ## Bench and parked summary
 
-- **bench: 71.** `agency:design-whimsy-injector`, `frontend-design-premium:frontend-design-premium`, `product-design:ideate`, `product-design:index`, `skill:agency-grid-layout-minimal`, `skill:audit-ai-design-slop`, `skill:aura-asset-images`, `skill:beautiful-shadows`, `skill:blue-cloudy-clean-modern`, `skill:blue-laser-clean-glass-layout`, `skill:book-serif-index`, `skill:bright-green-tech-system-webgl`, `skill:build-daily-inspiration-sites`, `skill:chrome-browser`, `skill:clean-minimal-beige-light-mode`, `skill:company-logos`, `skill:container-lines`, `skill:corner-diagonals`, `skill:corner-lasers`, `skill:cro`, `skill:css-alpha-masking`, `skill:dark-blue-contrasting-clean`, `skill:dark-glass-clean-layout`, `skill:dither-laser-dark-mode`, `skill:documentary-brutalist-agency`, `skill:editorial-portfolio-chapters`, `skill:editorial-service-booking`, `skill:editorial-tech`, `skill:emil-design-eng`, `skill:framed-grid-layout`, `skill:framed-tech-dark-border-gradient`, `skill:funky-purple-container-tech`, `skill:glass-dark-mode-clock`, `skill:glass-dark-ui`, `skill:gstack-browse`, `skill:gstack-design-consultation`, `skill:gstack-diagram`, `skill:high-contrast-skeuomorphic-clean`, `skill:image-first-grid-layout`, `skill:impeccable`, `skill:landing-optimizer`, `skill:landing-page`, `skill:light-mode-paper-technical`, `skill:like-wish-what-if`, `skill:master-of-visual-design`, `skill:mesh-gradient-dark-blue-clean`, `skill:nested-container-clean-agency`, `skill:nested-container-frames`, `skill:number-details`, `skill:operational-enterprise-ai`, `skill:orange-clean-paper-saas`, `skill:paywalls`, `skill:popups`, `skill:product-proof-saas`, `skill:redesign-skill`, `skill:signup`, `skill:site-architecture`, `skill:tech-green-dark-mode-modern`, `skill:unsplash-asset-images`, `skill:web-design-guidelines`, `stitch-design:code-to-design`, `stitch-design:generate-design`, `stitch-design:upload-to-stitch`, `stitch-utilities:enhance-prompt`, `superdesign:superdesign`, `ui-ux-pro-max:design`, `ui-ux-pro-max:slides`, `ui-ux-pro-max:ui-styling`, `visualize:visualize`, `watch:watch`, `wix:wix-design-system`
-- **parked: 1.** `skill:prototype`
+- **bench: 66.** `agency:design-whimsy-injector`, `frontend-design-premium:frontend-design-premium`, `product-design:ideate`, `product-design:index`, `skill:agency-grid-layout-minimal`, `skill:audit-ai-design-slop`, `skill:aura-asset-images`, `skill:beautiful-shadows`, `skill:blue-cloudy-clean-modern`, `skill:blue-laser-clean-glass-layout`, `skill:book-serif-index`, `skill:bright-green-tech-system-webgl`, `skill:build-daily-inspiration-sites`, `skill:chrome-browser`, `skill:clean-minimal-beige-light-mode`, `skill:company-logos`, `skill:container-lines`, `skill:corner-diagonals`, `skill:corner-lasers`, `skill:cro`, `skill:css-alpha-masking`, `skill:dark-blue-contrasting-clean`, `skill:dark-glass-clean-layout`, `skill:dither-laser-dark-mode`, `skill:documentary-brutalist-agency`, `skill:editorial-portfolio-chapters`, `skill:editorial-service-booking`, `skill:editorial-tech`, `skill:framed-grid-layout`, `skill:framed-tech-dark-border-gradient`, `skill:funky-purple-container-tech`, `skill:glass-dark-mode-clock`, `skill:glass-dark-ui`, `skill:gstack-browse`, `skill:gstack-design-consultation`, `skill:gstack-diagram`, `skill:high-contrast-skeuomorphic-clean`, `skill:image-first-grid-layout`, `skill:landing-optimizer`, `skill:landing-page`, `skill:light-mode-paper-technical`, `skill:like-wish-what-if`, `skill:master-of-visual-design`, `skill:mesh-gradient-dark-blue-clean`, `skill:nested-container-clean-agency`, `skill:nested-container-frames`, `skill:number-details`, `skill:operational-enterprise-ai`, `skill:orange-clean-paper-saas`, `skill:paywalls`, `skill:popups`, `skill:product-proof-saas`, `skill:redesign-skill`, `skill:signup`, `skill:site-architecture`, `skill:tech-green-dark-mode-modern`, `skill:unsplash-asset-images`, `skill:web-design-guidelines`, `stitch-design:code-to-design`, `stitch-design:upload-to-stitch`, `stitch-utilities:enhance-prompt`, `ui-ux-pro-max:design`, `ui-ux-pro-max:slides`, `visualize:visualize`, `watch:watch`, `wix:wix-design-system`
+- **parked: 2.** `reference:awesome-design-md-library`, `skill:prototype`
 - **excluded: 0.** None.
 
 Individual reasons and activation requirements are in the [canonical registry](../../toolkit/sources/registry.json). Library means callable by explicit name after review; it is not loaded by default.
@@ -244,9 +253,9 @@ Human approval remains mandatory; [delivery subjob gaps](registry-summary.md#des
 
 | Sub-department | Lead | Specialist | Bench | Parked | Excluded | Active | Library | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| direction | 6 | 21 | 5 | 0 | 0 | 27 | 5 | 32 |
-| identity-craft | 8 | 49 | 34 | 0 | 0 | 57 | 34 | 91 |
-| experience-design | 5 | 42 | 28 | 1 | 0 | 47 | 29 | 76 |
+| direction | 6 | 23 | 5 | 0 | 0 | 29 | 5 | 34 |
+| identity-craft | 8 | 52 | 33 | 1 | 0 | 60 | 34 | 94 |
+| experience-design | 5 | 46 | 24 | 1 | 0 | 51 | 25 | 76 |
 | design-qa | 7 | 41 | 4 | 0 | 0 | 48 | 4 | 52 |
 
 ## Operating contract

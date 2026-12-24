@@ -124,7 +124,7 @@ brand. Bracketed fields are placeholders.
 > shelf next to established fragrance houses, a gifting moment, a much smaller
 > label.
 >
-> I run 3RDWRONG, a design-engineering studio that builds identity systems
+> I run 3RDWRONG, a creative design studio that builds identity systems
 > meant to hold up across that kind of expansion. This short piece on how we
 > test an identity at small sizes may be useful whatever you decide: [link].
 >

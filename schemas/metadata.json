@@ -201,7 +201,8 @@
     "THIRD_PARTY_NOTICES.md",
     ".claude/agents/**",
     "toolkit/manual.md",
-    "toolkit/SECURITY-REVIEW.md"
+    "toolkit/SECURITY-REVIEW.md",
+    "systems/orchestrator-os/**"
   ],
   "required_skill_sections": [
     "Purpose",

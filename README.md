@@ -1,6 +1,6 @@
 # 3RDWRONG Creative Operating System
 
-3RDWRONG is an emerging independent design-engineering studio: **brand identity at the core, digital experience as the second pillar, perception-led by method.** Living identity remains a capability. See the approved direction in [D-0018](studio/decisions/0018-design-engineering-studio.md).
+3RDWRONG is an independent creative design studio. We specialise in identity, brand and websites, with 3D and more. The wording is proposed in [D-0026](studio/decisions/0026-creative-design-studio.md); the offers and quality bar stay as approved in [D-0018](studio/decisions/0018-design-engineering-studio.md).
 
 The repository is [`ohnoshivm/3rdwrong`](https://github.com/ohnoshivm/3rdwrong), with local home `~/3rdwrong`. Everything committed here is public and open source under the applicable licences, including the [founding blueprint](studio/archive/founding-blueprint-v1.0.md) and [unvalidated pricing hypotheses](studio/pricing.md). See [D-0017](studio/decisions/0017-fully-open-repository.md).
 
@@ -18,7 +18,8 @@ This repository is the studio's version-controlled second brain: a public operat
 | [`intelligence/`](intelligence/README.md) | Cited agency, project, visual-system, and research studies. |
 | [`taste/`](taste/README.md) | Curated aesthetic and experiential references only; no policy or offer change. |
 | [`templates/`](templates/README.md) | Reusable project, research, learning, strategy, and critique documents. |
-| [`skills/`](skills/README.md) | Six `3w-` experimental AI workflows with evidence and human-review requirements. |
+| [`systems/`](systems/README.md) | Plain index of every studio system, plus the agent orchestrator, the liquid glass kit and the shared-notes method. |
+| [`skills/`](skills/README.md) | Twenty-six `3w-` experimental AI workflows with evidence and human-review requirements. |
 | [`agents/`](agents/README.md) | Upstream Agency Agents catalogue minus founder exclusions, provenance, lock and repo-level update instructions. |
 | [`projects/`](projects/README.md) | Codenamed, contract-cleared anonymised project records and internal exploration. |
 | [`motion-teardown/`](motion-teardown/README.md) | Experimental motion study, eight-stage playbook, learning tracks and evidence tools. |
@@ -32,6 +33,7 @@ This repository is the studio's version-controlled second brain: a public operat
 ## Start here
 
 - Retrieval index: [INDEX.md](INDEX.md).
+- Everything the studio has built, in one list: [Studio systems](systems/README.md).
 - Human onboarding: [Getting started](docs/getting-started.md).
 - How knowledge is reviewed: [Knowledge governance](docs/knowledge-governance.md).
 - How agents should load context: [AI integration](docs/ai-integration.md) and [agent instructions](AGENTS.md).
@@ -74,7 +76,7 @@ Shell equivalents are `claude plugin marketplace add ohnoshivm/3rdwrong#system/v
 ## Using with Claude Code
 
 1. Open Claude Code at the repository root so it can read `AGENTS.md` and the task router.
-2. Have it read `INDEX.md` first, then follow the closest task route in `AGENTS.md`. Claude Code can discover the six `3w-` skills through `.claude/skills` and the 229-agent catalogue (53 founder exclusions) through `.claude/agents`; route to studio skills first.
+2. Have it read `INDEX.md` first, then follow the closest task route in `AGENTS.md`. Claude Code can discover the twenty-six `3w-` skills through `.claude/skills` and the 229-agent catalogue (53 founder exclusions) through `.claude/agents`; route to studio skills first.
 3. Review every proposed change and keep speculative material in its correct status.
 
 Example prompts:
@@ -131,7 +133,7 @@ The OS is for the founder, collaborators, researchers, designers, and AI tools w
 
 ## Complete and experimental
 
-The repository foundation, governance rules, validation tools, and entry-point documentation are in place. [D-0018](studio/decisions/0018-design-engineering-studio.md) records the approved design-engineering direction; [D-0019](studio/decisions/0019-organisation-and-loading-policy.md) records the approved organisation and loading policy. The original operating philosophy remains recorded. Positioning wording, offer details, delivery workflows and the 12-month roadmap remain proposed; department guides and the portable registry are integrated, with routing and capability evaluations still proposed.
+The repository foundation, governance rules, validation tools, and entry-point documentation are in place. [D-0018](studio/decisions/0018-design-engineering-studio.md) records the approved offers and quality bar, and [D-0026](studio/decisions/0026-creative-design-studio.md) proposes the creative design studio wording; [D-0019](studio/decisions/0019-organisation-and-loading-policy.md) records the approved organisation and loading policy. The original operating philosophy remains recorded. Positioning wording, offer details, delivery workflows and the 12-month roadmap remain proposed; department guides and the portable registry are integrated, with routing and capability evaluations still proposed.
 
 The studio's own visual identity is still in exploration and is not approved. The skills are experimental. The ICP and existing pricing remain hypotheses and need review for D-0018; Digital Experience pricing is to be set by founder. The ambition to become a leading studio within 6–12 months is an ambition, not current standing or validated market evidence. Statuses on individual documents show what is ready for use and what still needs review.
 

@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Lab · 3w-site-concept recipes</title>
+<!--
+  Original code written for the 3w-site-concept skill (2026-12-04).
+  The PRINCIPLES were learned from teardowns (see ../references/teardowns); no site code, copy or assets were copied.
+  Every recipe registers itself in window.LAB = {ok, skipped, failed, ready} so an agent can verify it headlessly.
+  Libraries: GSAP 3.15 (+ScrollTrigger, SplitText, CustomEase, Flip) and Lenis 1.3.21, pinned CDN URLs.
+-->
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.21/dist/lenis.css">
+<style>
+  :root {
+    --paper: #f2ede3; --paper-2: #e6dfd1; --ink: #1c1a16; --muted: #6b655a; --accent: #c8432a;
+    --ease-out: cubic-bezier(.25,1,.5,1); --ease-inout: cubic-bezier(.75,0,.25,1);
+    --dur-ui: .15s; --dur-s: .4s; --dur-m: .8s; --dur-l: 1.2s;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --pad: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+  body { overflow-x: clip; }
+  a { color: inherit; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .label { font: 500 11px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .label b { color: var(--accent); font-weight: 600; }
+  .note { max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  section { position: relative; }
+  .block { padding: 14vh var(--pad); }
+  .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+  svg { display: block; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- lab chrome ---------- */
+  .lab-head { min-height: 100vh; padding: 12vh var(--pad) 8vh; display: grid; align-content: end; gap: 28px; }
+  .lab-title { font-family: var(--serif); font-size: clamp(54px, 11vw, 190px); line-height: .86; margin: 0; letter-spacing: -.03em; }
+  .lab-status { font: 500 13px/1.4 var(--mono); padding: 10px 14px; border: 1px solid currentColor; width: fit-content; }
+  .lab-status[data-state="ok"] { color: #2e6b3a; } .lab-status[data-state="fail"] { color: var(--accent); }
+  .toc { columns: 3 220px; font: 13px/1.9 var(--mono); padding: 0; margin: 0; list-style: none; }
+  .toc a { text-decoration: none; border-bottom: 1px solid var(--paper-2); }
+  .rail { position: fixed; left: 18px; top: 50%; translate: 0 -50%; height: 34vh; width: 18px; z-index: 50; display: grid; justify-items: center; gap: 8px; pointer-events: none; mix-blend-mode: multiply; }
+  .rail-track { width: 1px; height: 100%; background: linear-gradient(var(--ink) 0 0) top / 1px calc(var(--progress, 0) * 100%) no-repeat, var(--paper-2); }
+  .rail-num { font: 600 11px/1 var(--mono); }
+  .badge { position: fixed; right: 18px; top: 18px; width: 92px; height: 92px; z-index: 50; pointer-events: none; }
+  .badge-ring { width: 100%; height: 100%; }
+  .badge-dot { position: absolute; inset: 0; margin: auto; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+  /* ---------- reveal-grammar ---------- */
+  .grammar { display: grid; gap: 40px; max-width: 1100px; }
+  .g-h { font-family: var(--serif); font-size: clamp(44px, 7vw, 110px); line-height: .95; margin: 0; perspective: 600px; }
+  .g-p { font-size: clamp(17px, 1.6vw, 22px); line-height: 1.5; max-width: 52ch; margin: 0; }
+  .g-a { font-family: var(--serif); font-style: italic; font-size: clamp(36px, 5vw, 76px); margin: 0; color: var(--accent); perspective: 500px; }
+  .g-line { height: 1px; background: var(--ink); border: 0; margin: 0; }
+  .g-slide { margin: 0; aspect-ratio: 16 / 7; overflow: hidden; }
+  .g-slide svg { width: 100%; height: 100%; }
+  .g-ctn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .g-ctn > div { border-top: 1px solid var(--ink); padding-top: 12px; font-size: 14px; line-height: 1.5; }
+
+  /* ---------- shape-section-rise ---------- */
+  .rise-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .rise-sticky svg { width: 100%; height: 100%; }
+  .rise-arch { position: relative; z-index: 1; margin-top: -30vh; background: var(--paper);
+    border-radius: 50vw 50vw 0 0 / 34vw 34vw 0 0; min-height: 120vh; padding: 22vh var(--pad) 12vh; text-align: center; display: grid; justify-items: center; align-content: start; gap: 22px; }
+  .rise-arch h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 7vw, 116px); line-height: .95; margin: 0; max-width: 14ch; }
+
+  /* ---------- ring-text ---------- */
+  #ring-text { min-height: 150vh; display: grid; place-items: center; overflow: hidden; }
+  .ring { width: min(110vw, 1200px); }
+  .ring-words { font: 400 54px var(--serif); text-transform: uppercase; letter-spacing: .02em; fill: var(--ink); }
+  .ring-center { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+
+  /* ---------- dive ---------- */
+  #dive { height: 280vh; }
+  .dive-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #2b2620; }
+  .dive-scene { width: 100%; height: 100%; transform-origin: 64% 72%; }
+  .dive-scene svg { width: 100%; height: 100%; }
+  .dive-caption { position: absolute; left: var(--pad); bottom: 8vh; color: var(--paper); max-width: 30ch; }
+  .dive-caption h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 80px); margin: 0 0 10px; line-height: 1; }
+
+  /* ---------- frame-open ---------- */
+  #frame-open { height: 100vh; overflow: hidden; }
+  .frame-room, .frame-room svg { width: 100%; height: 100%; }
+  .frame-cover { position: absolute; inset: 0; background: var(--accent); display: grid; place-items: center; }
+  .frame-title { position: absolute; left: var(--pad); bottom: 7vh; color: var(--paper); font-family: var(--serif); font-size: clamp(36px, 6vw, 96px); margin: 0; line-height: .95; text-shadow: 0 1px 30px rgba(0,0,0,.25); }
+  .replay { position: absolute; right: var(--pad); bottom: 7vh; z-index: 3; background: var(--paper); border: 0; padding: 12px 16px; font: 500 12px var(--mono); cursor: pointer; }
+  .intro { position: fixed; inset: 0; z-index: 80; background: var(--accent); display: none; place-items: center; }
+  .intro.is-on { display: grid; }
+  .intro-mark { font: 400 clamp(40px, 8vw, 120px) var(--serif); color: var(--paper); }
+  .intro-skip { position: absolute; right: 18px; bottom: 18px; background: none; border: 1px solid var(--paper); color: var(--paper); padding: 8px 12px; font: 500 12px var(--mono); cursor: pointer; }
+
+  /* ---------- depth-sandwich ---------- */
+  #depth-sandwich { padding: 12vh var(--pad); }
+  .sandwich { position: relative; aspect-ratio: 16 / 10; overflow: hidden; max-width: 1400px; margin: 0 auto; }
+  .sandwich > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: translate .8s var(--ease-inout), outline-color .3s; outline: 1px dashed transparent; }
+  .sw-back { z-index: 1; } .sw-word { z-index: 2; } .sw-front { z-index: 3; pointer-events: none; }
+  .sw-word { display: grid; place-items: center; margin: 0; font: 400 clamp(64px, 17vw, 300px)/1 var(--serif); letter-spacing: -.04em; color: var(--paper); text-transform: uppercase; }
+  .is-exploded .sandwich > * { outline-color: var(--accent); }
+  .is-exploded .sw-back { translate: -5% 5%; } .is-exploded .sw-front { translate: 5% -5%; }
+  .explode { margin-top: 18px; background: none; border: 1px solid var(--ink); padding: 10px 14px; font: 500 12px var(--mono); cursor: pointer; }
+
+  /* ---------- scatter-assemble + stack-wipe ---------- */
+  .stage { position: relative; height: 100vh; overflow: hidden; }
+  .panel { position: absolute; inset: 0; }
+  .panel svg { width: 100%; height: 100%; }
+  .scatter { position: absolute; top: 24px; left: var(--pad); right: var(--pad); margin: 0; display: flex; justify-content: space-between; font: 400 clamp(48px, 10vw, 170px)/1 var(--serif); color: var(--paper); z-index: 2; }
+  .ltr { display: inline-block; will-change: transform; }
+  .panel-info { position: absolute; right: var(--pad); bottom: 6vh; color: var(--paper); max-width: 32ch; font-size: 15px; line-height: 1.5; z-index: 2; }
+  .stage.is-static { height: auto; } .stage.is-static .panel { position: relative; height: 80vh; }
+
+  /* ---------- verb-sentence ---------- */
+  #verb-sentence { height: 100vh; display: grid; align-content: center; padding: 0 var(--pad); }
+  .sculpt-box { position: relative; max-width: 1200px; }
+  .sculpt, .sculpt-ghost { margin: 0; font: 400 clamp(30px, 4.6vw, 74px)/1.1 var(--serif); letter-spacing: -.015em; }
+  .sculpt { position: relative; }
+  .sculpt-ghost { position: absolute; top: 0; left: 0; width: 100%; visibility: hidden; text-align: right; }
+  .w { display: inline-block; }
+  .w.is-gone { display: none; }
+  .sculpt b { font-weight: 400; color: var(--accent); }
+
+  /* ---------- passe-partout ---------- */
+  #passe-partout { height: 110vh; overflow: hidden; display: grid; place-items: center; }
+  .pp-bg { position: absolute; inset: -12% 0; }
+  .pp-bg svg { width: 100%; height: 100%; }
+  .pp-frame { position: relative; width: min(520px, 86vw); height: min(660px, 80vh); }
+  .pp-mat { position: absolute; inset: 0; border: solid var(--paper); --mat-y: 150px; --mat-x: 110px; border-width: var(--mat-y) var(--mat-x); transition: border-width .7s var(--ease-out); pointer-events: none; }
+  #passe-partout.is-open .pp-mat { --mat-y: 128px; --mat-x: 92px; }
+  .pp-line { position: absolute; left: 24px; right: 24px; z-index: 2; margin: 0; font: 400 clamp(20px, 2.2vw, 30px)/1.05 var(--serif); text-transform: uppercase; }
+  .pp-line.top { top: 26px; } .pp-line.bottom { bottom: 26px; text-align: right; }
+  .pp-window { position: absolute; inset: 150px 110px; z-index: 2; display: grid; place-items: center; color: var(--paper); text-decoration: none; font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  .pp-window span { border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: translate var(--dur-ui) var(--ease-out); }
+  #passe-partout.is-open .pp-window span { translate: 0 -3px; }   /* layer 1: feedback within 150ms; the mat is layer 2 */
+
+  /* ---------- opposing-lines ---------- */
+  #opposing-lines { padding: 26vh 0; overflow: hidden; }
+  .ol { margin: 0; font: 400 clamp(60px, 13vw, 220px)/.9 var(--serif); text-transform: uppercase; letter-spacing: -.03em; }
+  .ol-line { display: block; white-space: nowrap; }
+  .ol-line:nth-child(2) { padding-left: 18vw; color: var(--accent); }
+
+  /* ---------- sentence-toggle ---------- */
+  #sentence-toggle { padding: 18vh var(--pad); display: grid; gap: 40px; }
+  .t-sentence { font: 400 clamp(34px, 5.4vw, 88px)/1.05 var(--serif); margin: 0; max-width: 18ch; }
+  .t-sentence button { background: none; border: 0; padding: 0 .08em; font: inherit; cursor: pointer; color: var(--muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+  .t-sentence button[aria-pressed="true"] { color: var(--accent); text-decoration: none; }
+  .t-scene { position: relative; aspect-ratio: 16 / 7; overflow: hidden; }
+  .t-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* ---------- alpha-video-ornament ---------- */
+  #alpha-video-ornament { padding: 18vh var(--pad); display: grid; grid-template-columns: 1fr minmax(180px, 360px); gap: 40px; align-items: center; }
+  .ornament { margin: 0; }
+  .ornament video { width: 100%; height: auto; display: block; }
+  pre.code { font: 12px/1.6 var(--mono); background: var(--paper-2); padding: 16px; overflow-x: auto; margin: 0; }
+
+  /* ---------- flip-plinth ---------- */
+  #flip-plinth { padding: 14vh var(--pad); min-height: 120vh; display: grid; gap: 28px; }
+  .fp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .fp-home { aspect-ratio: 3 / 4; }
+  .fp-card { width: 100%; height: 100%; border: 0; padding: 0; background: var(--paper-2); cursor: pointer; display: block; }
+  .fp-card svg { width: 100%; height: 100%; }
+  .fp-stage { position: relative; height: 70vh; border-top: 1px solid var(--ink); }
+  .plinth-slot { position: absolute; left: 50%; bottom: 14%; width: min(220px, 40vw); aspect-ratio: 3 / 4; translate: -50% 0; }
+  .plinth-slot::after { content: ""; position: absolute; left: -12%; right: -12%; bottom: -14px; height: 14px; background: var(--ink); }
+  .hero-slot { position: absolute; inset: 6% 0; }
+  .fp-stage .fp-card { height: 100%; }
+
+  /* ---------- inset-postcard ---------- */
+  #inset-postcard { height: 100vh; overflow: hidden; background: #3a2733; }
+  .pc-photo { position: absolute; inset: 0; overflow: hidden; }
+  .pc-inner, .pc-inner svg { width: 100%; height: 100%; }
+  .pc-note { position: absolute; left: var(--pad); bottom: 6vh; color: var(--paper); font: 400 clamp(26px, 3.4vw, 56px)/1 var(--serif); margin: 0; z-index: 2; }
+  .pc-stamp { position: absolute; right: 26%; top: 13%; z-index: 2; width: 84px; height: 96px; border: 2px dashed var(--paper); color: var(--paper); display: grid; place-items: center; font: 600 11px var(--mono); }
+
+  /* ---------- stepped-window-flipbook (default = end state; JS sets the start) ---------- */
+  #stepped-window-flipbook { height: 100vh; overflow: hidden; background: #16130f; color: var(--paper); }
+  .swf-window { position: absolute; left: 50%; top: 50%; width: 0; height: 0; translate: -50% -50%; z-index: 2; visibility: hidden; }
+  .swf-frames { position: absolute; inset: 0; overflow: hidden; }
+  .swf-frames svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .swf-half { position: absolute; margin: 0; font: 400 clamp(22px, 3vw, 44px)/1 var(--serif); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .swf-half.a { left: 0; top: 0; translate: -100% -50%; padding-right: .25em; }      /* rides the top-left corner */
+  .swf-half.b { right: 0; bottom: 0; translate: 100% 50%; padding-left: .25em; }     /* rides the bottom-right corner */
+  .swf-scene { position: absolute; inset: 0; z-index: 3; }
+  .swf-scene svg { width: 100%; height: 100%; }
+  .swf-head { position: absolute; left: var(--pad); right: var(--pad); bottom: 9vh; z-index: 4; margin: 0; font: 400 clamp(44px, 8vw, 140px)/.92 var(--serif); letter-spacing: -.03em; color: var(--paper); }
+  .swf-mask { display: block; overflow: hidden; }
+  .swf-word { display: inline-block; }
+  #stepped-window-flipbook .replay { z-index: 5; }
+
+  /* ---------- footage-lit-type ---------- */
+  #footage-lit-type { padding: 12vh var(--pad); }
+  .fl-stage { position: relative; aspect-ratio: 16 / 9; max-height: 86vh; margin: 0 auto 18px; overflow: hidden; isolation: isolate; }
+  .fl-base, .fl-top { position: absolute; inset: 0; }
+  .fl-film { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fl-head { position: absolute; left: 6%; bottom: 8%; z-index: 2; margin: 0; font: 400 clamp(48px, 10vw, 180px)/.9 var(--serif); letter-spacing: -.03em; text-transform: uppercase; color: var(--paper); }
+  /* the sandwich: black + white type (alpha per word) × a synced copy of the film, inverted, multiplied over the base */
+  .fl-top { z-index: 2; background: #000; filter: hue-rotate(180deg) invert(1); mix-blend-mode: multiply; }
+  .fl-top .fl-head { color: #fff; }
+  .fl-top .fl-w { opacity: var(--a, .7); }
+  .fl-top .fl-film { z-index: 3; mix-blend-mode: multiply; }
+  #footage-lit-type[data-mode="one"] .fl-top { display: none; }
+  #footage-lit-type[data-mode="one"] .fl-base .fl-head { color: #fff; mix-blend-mode: difference; }
+  .fl-toggle { background: none; border: 1px solid var(--ink); padding: 8px 12px; font: 500 12px var(--mono); cursor: pointer; text-transform: none; letter-spacing: 0; }
+
+  /* ---------- mark-mask-takeover (default = end state; JS sets the start) ---------- */
+  #mark-mask-takeover { height: 220vh; }
+  .mm-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--paper); }
+  .mm-work { position: absolute; inset: 0; z-index: 1; }
+  .mm-work svg { width: 100%; height: 100%; }
+  .mm-mark { position: absolute; left: 50%; top: 50%; z-index: 2; width: min(34vw, 46vh); aspect-ratio: 200 / 260; translate: -50% -50%; overflow: visible; visibility: hidden; }
+  .mm-mark path { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .mm-title { position: absolute; left: var(--pad); bottom: 8vh; z-index: 3; margin: 0; color: var(--paper); font: 400 clamp(36px, 6vw, 100px)/.95 var(--serif); }
+  .mm-caption { position: absolute; left: var(--pad); top: 6vh; z-index: 3; margin: 0; }
+
+  /* ---------- reading-line-index ---------- */
+  #reading-line-index { padding: 14vh 0 34vh; overflow: hidden; --pw: max(22vw, 150px); }
+  .rl-list { list-style: none; margin: 24vh 0 0; padding: 0; }
+  .rl-row { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; height: clamp(70px, 9vw, 150px); }
+  .rl-name { font: 400 clamp(44px, 8vw, 140px)/1 var(--serif); text-transform: uppercase; letter-spacing: -.03em; white-space: nowrap; }
+  .rl-row > .rl-name { position: relative; z-index: 1; transition: opacity .4s var(--ease-out); }
+  .rl-row.is-faded > .rl-name { opacity: .2; }
+  .rl-num { position: absolute; left: var(--pad); top: 50%; translate: 0 -50%; font: 500 12px var(--mono); color: var(--muted); }
+  .rl-poster { position: absolute; left: 50%; top: 50%; z-index: 2; width: var(--pw); aspect-ratio: 3 / 4; translate: -50% -50%; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease-out); }
+  .rl-poster svg { width: 100%; height: 100%; }
+  /* a white copy of the name, difference-blended, clipped to the poster's column: it changes colour only over the poster */
+  .rl-ink { position: absolute; inset: 0; z-index: 3; display: flex; justify-content: center; align-items: center; color: #fff; mix-blend-mode: difference; clip-path: inset(0 calc(50% - var(--pw) / 2)); opacity: 0; pointer-events: none; }
+  .rl-row.is-active .rl-poster, .rl-row.is-active .rl-ink { opacity: 1; }
+
+  .end { padding: 30vh var(--pad); }
+  .fit-wrap { width: 100%; }
+  [data-fit-text] { display: inline-block; white-space: nowrap; font-family: var(--serif); line-height: .85; letter-spacing: -.03em; }
+
+  @media (max-width: 760px) {
+    .g-ctn { grid-template-columns: 1fr; }
+    #alpha-video-ornament { grid-template-columns: 1fr; }
+    .fp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pp-window { inset: 120px 70px; }
+    .pp-mat { --mat-y: 120px; --mat-x: 70px; }
+    #passe-partout.is-open .pp-mat { --mat-y: 104px; --mat-x: 58px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-mat, .sandwich > *, .rl-row > .rl-name, .rl-poster { transition: none; }
+  }
+  html.reduce-motion .pp-mat, html.reduce-motion .sandwich > *,
+  html.reduce-motion .rl-row > .rl-name, html.reduce-motion .rl-poster { transition: none; }
+</style>
+</head>
+<body>
+<div class="rail" aria-hidden="true"><div class="rail-track"></div><div class="rail-num">00</div></div>
+<div class="badge" aria-hidden="true">
+  <svg class="badge-ring" viewBox="0 0 200 200"><defs><path id="badgePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+    <text font-family="ui-monospace, Menlo, monospace" font-size="17" letter-spacing="5" fill="#1c1a16"><textPath href="#badgePath">MOTION · LAB · MOTION · LAB · MOTION · LAB ·</textPath></text></svg>
+  <span class="badge-dot"></span>
+</div>
+<div class="intro" aria-hidden="true"><div class="intro-mark">Lab</div><button class="intro-skip" type="button">Skip</button></div>
+
+<header class="lab-head" id="top">
+  <p class="label">3w-site-concept · <b>motion lab</b></p>
+  <h1 class="lab-title">Recipes that<br>perform verbs</h1>
+  <p class="note">Each section is one mechanism from <code>references/moves.md</code>. Each is written from scratch with an original look. Read the code at the bottom of this file. Every recipe registers in <code>window.LAB</code>; reduced-motion users get the end states.</p>
+  <p class="lab-status" id="lab-status" role="status">loading libraries…</p>
+  <p class="note">Preview the still version with <a href="?motion=reduce">?motion=reduce</a>. It behaves like the OS "reduce motion" setting.</p>
+  <ul class="toc">
+    <li><a href="#reveal-grammar">reveal-grammar</a></li><li><a href="#shape-section-rise">shape-section-rise</a></li>
+    <li><a href="#ring-text">ring-text</a></li><li><a href="#dive">dive</a></li><li><a href="#frame-open">frame-open</a></li>
+    <li><a href="#depth-sandwich">depth-sandwich</a></li><li><a href="#scatter-assemble">scatter-assemble + stack-wipe</a></li>
+    <li><a href="#verb-sentence">verb-sentence</a></li><li><a href="#passe-partout">passe-partout</a></li>
+    <li><a href="#opposing-lines">opposing-lines</a></li><li><a href="#sentence-toggle">sentence-toggle</a></li>
+    <li><a href="#alpha-video-ornament">alpha-video-ornament</a></li><li><a href="#flip-plinth">flip-plinth</a></li>
+    <li><a href="#inset-postcard">inset-postcard</a></li><li><a href="#stepped-window-flipbook">stepped-window-flipbook</a></li>
+    <li><a href="#footage-lit-type">footage-lit-type</a></li><li><a href="#mark-mask-takeover">mark-mask-takeover</a></li>
+    <li><a href="#reading-line-index">reading-line-index</a></li><li>fixed: progress-rail, velocity-badge, soft-snap, fit-text</li>
+  </ul>
+</header>
+
+<!-- reveal-grammar: one function animates every element by declared content type -->
+<section id="reveal-grammar" class="block">
+  <p class="label">reveal-grammar · verbs: any · <b>types × states</b></p>
+  <div class="grammar">
+    <h2 class="g-h" data-reveal="h">A grammar, not effects</h2>
+    <p class="g-a" data-reveal="a">said once, kept everywhere</p>
+    <hr class="g-line" data-reveal="line">
+    <p class="g-p" data-reveal="p">Declare what each element is: a heading, a paragraph, an accent, a rule, an image or a block. One function gives every type its entrance. The site then speaks with one voice, and the set-pieces stand out against that calm.</p>
+    <figure class="g-slide" data-reveal="slide"><svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="700" fill="#cdbfa6"/><rect y="430" width="1600" height="270" fill="#8a6f52"/><circle cx="1180" cy="250" r="120" fill="#f2ede3"/><rect x="180" y="300" width="380" height="260" fill="#5c4a3a"/></svg></figure>
+    <div class="g-ctn" data-reveal-group>
+      <div data-reveal="ctn">h: chars rotate in on Y, stagger .05</div>
+      <div data-reveal="ctn">p: masked lines rise 110% → 0</div>
+      <div data-reveal="ctn">a: accent chars tilt up on X from the baseline</div>
+    </div>
+  </div>
+</section>
+
+<!-- shape-section-rise: the next section's top edge is the brand silhouette; normal scroll does the animation -->
+<section id="shape-section-rise">
+  <div class="rise-sticky" aria-hidden="true">
+    <svg class="rise-scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#d8c7a7"/><circle cx="800" cy="520" r="210" fill="#e9dcc2"/><rect y="560" width="1600" height="440" fill="#2f4c5a"/><rect y="560" width="1600" height="18" fill="#e9dcc2" opacity=".5"/></svg>
+  </div>
+  <div class="rise-arch">
+    <p class="label">shape-section-rise · verb: <b>rise / embrace</b></p>
+    <h3 data-reveal="h">The edge is the brand's silhouette</h3>
+    <p class="note">CSS only: a fully rounded top edge, plus a negative margin over a sticky layer. Swap the radius for <code>clip-path: path()</code> to use any outline: a bottle shoulder, a gable, a lens.</p>
+  </div>
+</section>
+
+<!-- ring-text: SVG textPath; scroll spreads the words and turns the ring -->
+<section id="ring-text">
+  <h2 class="sr-only">Words spread around a ring as you scroll</h2>
+  <svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="ringPath" d="M500,500 m-380,0 a380,380 0 1,1 760,0 a380,380 0 1,1 -760,0"/></defs>
+    <text class="ring-words"><textPath href="#ringPath" startOffset="18%">words open out around the ring</textPath></text></svg>
+  <div class="ring-center"><p class="label">ring-text · verbs: <b>orbit / open / embrace</b></p></div>
+</section>
+
+<!-- dive: scale toward a meaningful pixel (the doorway), accelerating -->
+<section id="dive">
+  <div class="dive-sticky">
+    <div class="dive-scene" aria-hidden="true">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#4a3f33"/><rect y="820" width="1600" height="180" fill="#2b241d"/>
+        <path d="M934 820 V640 a90 90 0 0 1 180 0 V820 Z" fill="#f0c987"/><path class="dive-light" d="M934 820 V640 a90 90 0 0 1 180 0 V820 Z" fill="#fff4dc" opacity="0"/>
+        <rect x="200" y="300" width="300" height="380" fill="#5a4c3e"/></svg>
+    </div>
+    <div class="dive-caption"><p class="label" style="color:#e6dfd1">dive · verbs: <b>enter / immerse</b></p><h3>Step through the light</h3><p>Scale 1 → 2.4 with the transform origin on the doorway. Ease "in" so the move accelerates as you commit.</p></div>
+  </div>
+</section>
+
+<!-- frame-open: an evenodd polygon hole opens in a solid wall (scroll version + time-based intro version) -->
+<section id="frame-open">
+  <div class="frame-room" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#cfc3ad"/><rect y="720" width="1600" height="280" fill="#7d6a55"/>
+      <rect x="980" y="180" width="380" height="420" fill="#eef0ea"/><rect x="1166" y="180" width="8" height="420" fill="#cfc3ad"/><rect x="980" y="386" width="380" height="8" fill="#cfc3ad"/>
+      <rect x="260" y="520" width="520" height="40" fill="#3e3228"/><rect x="300" y="560" width="22" height="160" fill="#3e3228"/><rect x="718" y="560" width="22" height="160" fill="#3e3228"/>
+      <circle cx="420" cy="470" r="48" fill="#b8613f"/></svg>
+  </div>
+  <div class="frame-cover" aria-hidden="true"></div>
+  <h2 class="frame-title">A frame opens<br>from the centre</h2>
+  <button class="replay" type="button">Replay as a 1.8s intro</button>
+</section>
+
+<!-- depth-sandwich: photo (back) + type + same-size transparent cut-out (front); photo and cut-out move together -->
+<section id="depth-sandwich">
+  <p class="label">depth-sandwich · verbs: <b>place / arrange</b> · same viewBox = same pixel size</p>
+  <div class="sandwich">
+    <svg class="sw-back" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="1000" fill="#9fae9b"/><rect y="760" width="1600" height="240" fill="#5f5a48"/><rect x="1080" y="160" width="300" height="360" fill="#e7e1cf"/><rect x="180" y="220" width="220" height="160" fill="#465243"/></svg>
+    <p class="sw-word">Placed</p>
+    <svg class="sw-front" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M520 560 q0-90 90-90 h300 q90 0 90 90 v120 h40 q40 0 40 40 v80 h-60 v60 h-40 v-60 h-460 v60 h-40 v-60 h-60 v-80 q0-40 40-40 h40 z" fill="#3b2f26"/>
+      <path d="M1290 760 l-30-180 q60 20 70 120 q20-150 80-170 q-10 120-40 230 z" fill="#2f4630"/><rect x="1250" y="740" width="120" height="80" fill="#8a5a3c"/></svg>
+  </div>
+  <button class="explode" type="button" aria-pressed="false">Show the three layers</button>
+</section>
+
+<!-- scatter-assemble (+ stack-wipe inside): zig-zag letters gather into a line; then the panel wipes up to reveal the next -->
+<section id="scatter-assemble">
+  <div class="stage" id="stack-wipe">
+    <article class="panel" style="z-index:3"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="1000" fill="#6e5a46"/><rect y="700" width="1600" height="300" fill="#3f3328"/><rect x="560" y="420" width="480" height="40" fill="#d9c9ad"/></svg>
+      <h2 class="scatter">Gather</h2><p class="panel-info">scatter-assemble · verbs: <b>arrange / gather</b>. Letters start in a three-beat pattern (top, bottom, middle) and settle on one line.</p></article>
+    <article class="panel" style="z-index:2"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="1000" fill="#5a6b6e"/><rect y="640" width="1600" height="360" fill="#2f3a3c"/><circle cx="1200" cy="300" r="110" fill="#dfe6e2"/></svg>
+      <h2 class="scatter">Arrange</h2><p class="panel-info">stack-wipe · verb: <b>uncover</b>. The panel above clips away from the bottom edge up; this one never moved.</p></article>
+    <article class="panel" style="z-index:1"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="1000" fill="#8b5e4b"/><rect y="760" width="1600" height="240" fill="#4b3026"/><rect x="300" y="300" width="260" height="380" fill="#e9d6c0"/></svg>
+      <h2 class="scatter">Present</h2><p class="panel-info">The last panel stays. The scene's scroll length is panels × stage height.</p></article>
+  </div>
+</section>
+
+<!-- verb-sentence: the copy performs its own verb ("we remove…" removes words), survivors recompose -->
+<section id="verb-sentence" data-snap>
+  <p class="label">verb-sentence · verb: <b>sculpt / remove</b> · the copy is written for the motion</p>
+  <div class="sculpt-box">
+    <p class="sr-only">We remove everything that is not essential, until what stays is light, stone and silence.</p>
+    <p class="sculpt" aria-hidden="true"><span data-cut>We remove everything that is not essential, until</span> what stays is <b>light,</b> <b>stone</b> and <b>silence.</b></p>
+  </div>
+</section>
+
+<!-- passe-partout: a hollow mat (thick border) over a parallax background; hover or focus opens the window -->
+<section id="passe-partout">
+  <div class="pp-bg" aria-hidden="true"><svg viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1200" fill="#7b4a2c"/>
+    <g fill="none" stroke="#d99a5b" stroke-opacity=".35" stroke-width="3"><circle cx="520" cy="620" r="120"/><circle cx="520" cy="620" r="220"/><circle cx="520" cy="620" r="330"/><circle cx="520" cy="620" r="450"/><circle cx="1180" cy="380" r="90"/><circle cx="1180" cy="380" r="200"/><circle cx="1180" cy="380" r="320"/></g></svg></div>
+  <div class="pp-frame">
+    <div class="pp-mat" aria-hidden="true"></div>
+    <p class="pp-line top">The frame is<br>the invitation</p>
+    <a class="pp-window" href="#top"><span>Begin here</span></a>
+    <p class="pp-line bottom">passe-partout ·<br>verb: present</p>
+  </div>
+</section>
+
+<!-- opposing-lines: title lines drift against each other while the page travels -->
+<section id="opposing-lines">
+  <p class="label" style="padding:0 var(--pad)">opposing-lines · verbs: <b>travel / journey</b></p>
+  <h2 class="ol"><span class="ol-line">Along the</span><span class="ol-line">long coast</span><span class="ol-line">road home</span></h2>
+</section>
+
+<!-- sentence-toggle: the tagline's variable word is the control -->
+<section id="sentence-toggle" data-current="slow">
+  <p class="label">sentence-toggle · verbs: <b>return / choose</b></p>
+  <p class="t-sentence">Steeped <span role="group" aria-label="Steeping"><button type="button" data-state="slow" aria-pressed="true">slowly</button>&thinsp;/&thinsp;<button type="button" data-state="fast" aria-pressed="false">quickly</button></span>, poured for you.</p>
+  <div class="t-scene" aria-hidden="true">
+    <svg data-layer="slow" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="700" fill="#c98a3d"/><rect y="520" width="1600" height="180" fill="#6b3f1e"/><path d="M700 330 h200 v150 q0 50-50 50 h-100 q-50 0-50-50z" fill="#f2ede3"/><path d="M760 300 q-20-40 0-80 q20-40 0-80" stroke="#f2ede3" stroke-width="6" fill="none" opacity=".6"/></svg>
+    <svg data-layer="fast" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="700" fill="#7f8d94"/><rect y="520" width="1600" height="180" fill="#3b4449"/><path d="M700 330 h200 v150 q0 50-50 50 h-100 q-50 0-50-50z" fill="#f2ede3"/><path d="M780 300 l-30-120 M830 300 l30-120" stroke="#f2ede3" stroke-width="6" fill="none" opacity=".6"/></svg>
+  </div>
+</section>
+
+<!-- alpha-video-ornament: a real material as a transparent loop; poster first, play only when visible -->
+<section id="alpha-video-ornament">
+  <div>
+    <p class="label">alpha-video-ornament · verbs: <b>bloom / live</b></p>
+    <p class="note">Ship a short transparent loop of the brand's real material: a plant, steam, fabric or ink. This mirrors the markup pattern verified on a live site (WebM first, then a HEVC-alpha .mov declared as video/mp4, plus a poster). The lab ships no video files, so the poster shows and the player logic stays idle.</p>
+    <pre class="code">&lt;video muted playsinline loop disablepictureinpicture preload="none" poster="material.avif"&gt;
+  &lt;source src="material.webm" type="video/webm"&gt;   &lt;!-- VP9 + alpha --&gt;
+  &lt;source src="material.mov"  type="video/mp4"&gt;    &lt;!-- HEVC + alpha (Safari) --&gt;
+&lt;/video&gt;</pre>
+  </div>
+  <figure class="ornament"><video muted playsinline loop disablepictureinpicture preload="none" aria-hidden="true"
+    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 420'%3E%3Cpath d='M150 410 C150 300 140 200 160 20' stroke='%23384a33' stroke-width='6' fill='none'/%3E%3Cpath d='M152 120 q-90-40-110-120 q90 20 110 120z M156 200 q90-30 120-110 q-100 10-120 110z M150 290 q-80-20-120-100 q90 0 120 100z' fill='%234f6b45'/%3E%3C/svg%3E"></video></figure>
+</section>
+
+<!-- flip-plinth: pick → present on a plinth → become the hero (GSAP Flip, two beats) -->
+<section id="flip-plinth">
+  <p class="label">flip-plinth · verbs: <b>curate / present</b> · click an object; click again or press Escape to return it</p>
+  <div class="fp-grid">
+    <div class="fp-home"><button class="fp-card" type="button" aria-label="Present the vase"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#d8cdb9"/><path d="M120 110 h60 v30 q50 40 50 120 q0 90-80 90 q-80 0-80-90 q0-80 50-120z" fill="#5e7a6c"/></svg></button></div>
+    <div class="fp-home"><button class="fp-card" type="button" aria-label="Present the bowl"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#cbbfa8"/><path d="M50 220 h200 q0 110-100 110 q-100 0-100-110z" fill="#9b5b3a"/></svg></button></div>
+    <div class="fp-home"><button class="fp-card" type="button" aria-label="Present the lamp"><svg viewBox="0 0 300 400" aria-hidden="true"><rect width="300" height="400" fill="#ddd3c1"/><path d="M90 120 h120 l30 90 h-180z" fill="#e7b75f"/><rect x="144" y="210" width="12" height="120" fill="#3a3129"/><rect x="100" y="330" width="100" height="14" fill="#3a3129"/></svg></button></div>
+  </div>
+  <div class="fp-stage"><div class="hero-slot"></div><div class="plinth-slot"></div></div>
+</section>
+
+<!-- inset-postcard: the last full-bleed image becomes a framed souvenir -->
+<section id="inset-postcard">
+  <div class="pc-photo"><div class="pc-inner" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#e0a36a"/><circle cx="1100" cy="460" r="150" fill="#f6dcae"/><rect y="560" width="1600" height="440" fill="#2e5566"/><path d="M0 620 q400-60 800 0 t800 0 v380 h-1600z" fill="#244452"/></svg></div></div>
+  <p class="pc-note">inset-postcard · verb: remember</p>
+  <div class="pc-stamp" aria-hidden="true">2026</div>
+</section>
+
+<!-- stepped-window-flipbook: a split name rides the corners of a window that steps open; an accelerating flipbook
+     plays inside; the scene is pre-clipped to the last window, so the hand-off to full-bleed has no cut -->
+<section id="stepped-window-flipbook">
+  <div class="swf-scene" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#2e5566"/><circle cx="1150" cy="380" r="190" fill="#e0a36a"/><path d="M0 700 q400-80 800 0 t800 0 v300 h-1600z" fill="#244452"/><rect y="860" width="1600" height="140" fill="#16130f" opacity=".5"/></svg></div>
+  <div class="swf-window" aria-hidden="true">
+    <div class="swf-frames"></div>
+    <p class="swf-half a">Make</p><p class="swf-half b">Room</p>
+  </div>
+  <h2 class="swf-head"><span class="swf-mask"><span class="swf-word">The name opens</span></span><span class="swf-mask"><span class="swf-word">to let the work out</span></span></h2>
+  <p class="label" style="position:absolute;left:var(--pad);top:6vh;z-index:5;color:#e6dfd1">stepped-window-flipbook · verbs: <b>break open / make room</b></p>
+  <button class="replay" type="button">Replay the opening</button>
+</section>
+
+<!-- footage-lit-type: the headline keeps its contrast with moving footage by carrying a soft negative of it -->
+<section id="footage-lit-type" data-mode="two">
+  <div class="fl-stage">
+    <div class="fl-base">
+      <svg class="fl-film" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#1c1a16"/><circle data-blob="1" cx="420" cy="380" r="300" fill="#c8432a"/><circle data-blob="2" cx="1180" cy="300" r="240" fill="#e7b75f"/><circle data-blob="3" cx="900" cy="720" r="340" fill="#2f4c5a"/><circle data-blob="4" cx="300" cy="780" r="200" fill="#f2ede3"/></svg>
+      <h2 class="fl-head"><span class="fl-w">Lit</span> <span class="fl-w">by the</span> <span class="fl-w">work</span></h2>
+    </div>
+    <div class="fl-top" aria-hidden="true">
+      <p class="fl-head"><span class="fl-w" style="--a:.7">Lit</span> <span class="fl-w" style="--a:.4">by the</span> <span class="fl-w" style="--a:.7">work</span></p>
+    </div>
+  </div>
+  <p class="label">footage-lit-type · verbs: <b>light / belong</b> · each letter carries a soft negative of the film · <button class="fl-toggle" type="button" aria-pressed="false">One-layer version (difference)</button></p>
+</section>
+
+<!-- mark-mask-takeover: the mark's outline draws itself, then its shape becomes the window onto the work.
+     Both outlines are resampled to the same number of points and interpolated, so no morph plugin is needed. -->
+<section id="mark-mask-takeover">
+  <div class="mm-sticky">
+    <div class="mm-work" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="1000" fill="#7b4a2c"/><rect y="600" width="1600" height="400" fill="#3a2733"/><circle cx="560" cy="420" r="150" fill="#f6dcae"/><rect x="980" y="260" width="300" height="420" fill="#c98a3d"/><rect x="1010" y="290" width="240" height="360" fill="#e7b75f"/></svg></div>
+    <svg class="mm-mark" viewBox="0 0 200 260" aria-hidden="true"><path class="mm-outline" pathLength="1" d="M60 250 L82 147.6 A70 70 0 1 1 118 147.6 L140 250 Z"/><path class="mm-detail" pathLength="1" d="M100 168 V228"/></svg>
+    <p class="mm-caption label">mark-mask-takeover · verbs: <b>become / enter through the brand</b></p>
+    <h2 class="mm-title">The mark is<br>the window</h2>
+  </div>
+</section>
+
+<!-- reading-line-index: rows cross a reading line at 50%; one row is active and its poster lands on top of the last -->
+<section id="reading-line-index">
+  <p class="label" style="padding:0 var(--pad)">reading-line-index · verbs: <b>spotlight / choose one</b> · a row becomes active as it crosses the middle of the screen</p>
+  <ol class="rl-list">
+    <li class="rl-row"><span class="rl-num" aria-hidden="true"></span><span class="rl-name">Saltmarsh</span><span class="rl-poster" aria-hidden="true"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#2f4c5a"/><circle cx="150" cy="170" r="84" fill="#e7b75f"/></svg></span><span class="rl-ink" aria-hidden="true"><span class="rl-name">Saltmarsh</span></span></li>
+    <li class="rl-row"><span class="rl-num" aria-hidden="true"></span><span class="rl-name">Copperline</span><span class="rl-poster" aria-hidden="true"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#c8432a"/><rect x="60" y="220" width="180" height="120" fill="#f2ede3"/></svg></span><span class="rl-ink" aria-hidden="true"><span class="rl-name">Copperline</span></span></li>
+    <li class="rl-row"><span class="rl-num" aria-hidden="true"></span><span class="rl-name">Tidewater</span><span class="rl-poster" aria-hidden="true"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#e0a36a"/><path d="M0 250 q75-40 150 0 t150 0 v150 h-300z" fill="#2e5566"/></svg></span><span class="rl-ink" aria-hidden="true"><span class="rl-name">Tidewater</span></span></li>
+    <li class="rl-row"><span class="rl-num" aria-hidden="true"></span><span class="rl-name">Ironbark</span><span class="rl-poster" aria-hidden="true"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#3a3129"/><rect x="120" y="60" width="60" height="300" fill="#8a5a3c"/></svg></span><span class="rl-ink" aria-hidden="true"><span class="rl-name">Ironbark</span></span></li>
+    <li class="rl-row"><span class="rl-num" aria-hidden="true"></span><span class="rl-name">Glasshouse</span><span class="rl-poster" aria-hidden="true"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#dfe6e2"/><path d="M150 90 L250 300 H50z" fill="#5e7a6c"/></svg></span><span class="rl-ink" aria-hidden="true"><span class="rl-name">Glasshouse</span></span></li>
+    <li class="rl-row"><span class="rl-num" aria-hidden="true"></span><span class="rl-name">Kestrel</span><span class="rl-poster" aria-hidden="true"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#1c1a16"/><circle cx="150" cy="200" r="100" fill="#c8432a"/></svg></span><span class="rl-ink" aria-hidden="true"><span class="rl-name">Kestrel</span></span></li>
+    <li class="rl-row"><span class="rl-num" aria-hidden="true"></span><span class="rl-name">Juniper</span><span class="rl-poster" aria-hidden="true"><svg viewBox="0 0 300 400"><rect width="300" height="400" fill="#5e7a6c"/><circle cx="110" cy="150" r="46" fill="#f2ede3"/><circle cx="190" cy="260" r="62" fill="#e9dcc2"/></svg></span><span class="rl-ink" aria-hidden="true"><span class="rl-name">Juniper</span></span></li>
+  </ol>
+</section>
+
+<section class="end">
+  <p class="label">fit-text · the word fills its container exactly</p>
+  <div class="fit-wrap"><span data-fit-text>Every motion names its verb</span></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/Flip.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.21/dist/lenis.min.js"></script>
+<script id="lab-script">
+(() => {
+  "use strict";
+  const LAB = (window.LAB = { ok: [], skipped: [], failed: [], ready: false });
+  const statusEl = document.getElementById("lab-status");
+  const report = () => {
+    statusEl.textContent = `${LAB.ok.length} recipes running · ${LAB.skipped.length} skipped · ${LAB.failed.length} failed` +
+      (LAB.failed.length ? ": " + LAB.failed.map((f) => f.id).join(", ") : "");
+    statusEl.dataset.state = LAB.failed.length ? "fail" : "ok";
+  };
+  if (!window.gsap) { LAB.failed.push({ id: "libraries", error: "GSAP did not load (offline?)" }); report(); return; }
+
+  const plugins = { ScrollTrigger: window.ScrollTrigger, SplitText: window.SplitText, CustomEase: window.CustomEase, Flip: window.Flip };
+  const missing = Object.keys(plugins).filter((k) => !plugins[k]);
+  if (missing.length) LAB.failed.push({ id: "libraries", error: "missing " + missing.join(", ") });
+  gsap.registerPlugin(...Object.values(plugins).filter(Boolean));
+
+  // ?motion=reduce forces the still version: for browsers that can't emulate media queries (Lightpanda) and for review
+  const reduce = new URLSearchParams(location.search).get("motion") === "reduce"
+    || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.toggle("reduce-motion", reduce);
+  const desktop = window.matchMedia("(min-width: 992px)");
+  const DUR = { s: 0.4, m: 0.8, l: 1.2 };
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const recipe = (id, fn) => {
+    try { (fn() === "skip" ? LAB.skipped : LAB.ok).push(id); }
+    catch (e) { LAB.failed.push({ id, error: String((e && e.message) || e) }); console.error("[lab]", id, e); }
+  };
+
+  // ---------- tokens: three durations, three named curves (mirrored as CSS vars in :root) ----------
+  recipe("tokens", () => {
+    CustomEase.create("labOut", "0.25,1,0.5,1");     // arrivals
+    CustomEase.create("labInOut", "0.75,0,0.25,1");  // weighty moves
+    CustomEase.create("labIn", "0.5,0,0.75,0");      // dives and exits
+  });
+
+  // ---------- single-clock: Lenis driven by the GSAP ticker; ScrollTrigger updates on Lenis scroll ----------
+  let lenis = null;
+  recipe("single-clock", () => {
+    if (reduce || !window.Lenis) return "skip";          // reduced motion: native scroll
+    lenis = new Lenis({ autoRaf: false, duration: 1.2 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    window.labLenis = lenis;
+  });
+
+  // ---------- reveal-grammar: declare the content type, one function animates it once ----------
+  recipe("reveal-grammar", () => {
+    if (reduce) return "skip";                           // end state is the natural state
+    const SPLIT = {
+      h: { type: "words,chars", key: "chars", from: { opacity: 0, yPercent: 50, rotateY: 90, transformPerspective: 600 }, stagger: 0.05 },
+      a: { type: "words,chars", key: "chars", from: { opacity: 0, rotateX: 90, x: "3rem", transformOrigin: "50% 100%", transformPerspective: 500 }, stagger: 0.06 },
+      p: { type: "lines", key: "lines", mask: "lines", from: { yPercent: 110 }, stagger: 0.1 },
+    };
+    const trig = (el) => ({ trigger: el.closest("[data-reveal-group]") || el, start: "top 85%", once: true });
+    const groupDelay = (el) => {
+      const g = el.closest("[data-reveal-group]");
+      return g ? $$("[data-reveal]", g).indexOf(el) * 0.1 : 0;
+    };
+    $$("[data-reveal]").forEach((el) => {
+      const type = el.dataset.reveal, cfg = SPLIT[type];
+      if (cfg) {
+        SplitText.create(el, {
+          type: cfg.type, mask: cfg.mask, autoSplit: true,
+          onSplit: (self) => gsap.from(self[cfg.key], { ...cfg.from, duration: DUR.l, ease: "labOut", stagger: cfg.stagger, scrollTrigger: trig(el) }),
+        });
+      } else if (type === "line") {
+        gsap.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: DUR.l, ease: "labInOut", scrollTrigger: trig(el) });
+      } else if (type === "slide") {
+        const inner = el.firstElementChild;
+        gsap.timeline({ scrollTrigger: trig(el) })
+          .fromTo(el, { clipPath: "polygon(0% 0%, 0% 0%, -25% 100%, -25% 100%)" },
+                      { clipPath: "polygon(0% 0%, 125% 0%, 100% 100%, -25% 100%)", duration: DUR.l, ease: "labInOut" }, 0)
+          .fromTo(inner, { scale: 1.4, xPercent: 12 }, { scale: 1, xPercent: 0, duration: DUR.l * 1.2, ease: "labOut" }, 0);
+      } else if (type === "ctn") {
+        gsap.from(el, { opacity: 0, y: 40, duration: DUR.l, ease: "labOut", delay: groupDelay(el), scrollTrigger: trig(el) });
+      }
+    });
+  });
+
+  // ---------- shape-section-rise: CSS does the shape; JS only adds depth to the sticky layer ----------
+  recipe("shape-section-rise", () => {
+    if (reduce) return "skip";
+    gsap.fromTo("#shape-section-rise .rise-scene", { scale: 1 }, { scale: 1.08, ease: "none",
+      scrollTrigger: { trigger: "#shape-section-rise", start: "top top", end: "bottom top", scrub: true } });
+  });
+
+  // ---------- ring-text: words spread around the ring (wordSpacing) while it turns (startOffset) ----------
+  recipe("ring-text", () => {
+    if (reduce) return "skip";
+    const text = $("#ring-text .ring-words");
+    gsap.timeline({ scrollTrigger: { trigger: "#ring-text", start: "top bottom", end: "bottom top", scrub: true } })
+      .fromTo(text, { wordSpacing: "0rem" }, { wordSpacing: "4rem", ease: "none" }, 0)
+      .fromTo($("textPath", text), { attr: { startOffset: "14%" } }, { attr: { startOffset: "30%" }, ease: "none" }, 0);
+  });
+
+  // ---------- dive: scale toward the doorway; the one scrubbed tween that keeps an accelerating ease ----------
+  recipe("dive", () => {
+    if (reduce) return "skip";
+    gsap.timeline({ scrollTrigger: { trigger: "#dive", start: "top top", end: "bottom bottom", scrub: true } })
+      .to("#dive .dive-scene", { scale: 2.4, ease: "labIn" }, 0)
+      .to("#dive .dive-caption", { opacity: 0, yPercent: -30, ease: "none", duration: 0.4 }, 0)
+      .to("#dive .dive-light", { opacity: 1, ease: "labIn", duration: 0.5 }, 0.5);
+  });
+
+  // ---------- frame-open: evenodd polygon = outer rect minus inner rect; the hole can open anywhere ----------
+  const frameMask = (w, h, cx = 50, cy = 50) => {
+    const l = cx - w / 2, r = cx + w / 2, t = cy - h / 2, b = cy + h / 2;
+    return `polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, ${l}% ${t}%, ${r}% ${t}%, ${r}% ${b}%, ${l}% ${b}%, ${l}% ${t}%)`;
+  };
+  recipe("frame-open", () => {
+    const cover = $("#frame-open .frame-cover");
+    const hole = { w: 0, h: 0 };
+    const paint = () => { cover.style.clipPath = frameMask(hole.w, hole.h, 50, 54); };
+    paint();
+    if (reduce) { cover.style.visibility = "hidden"; }
+    else {
+      gsap.timeline({ scrollTrigger: { trigger: "#frame-open", start: "top top", end: "+=120%", scrub: true, pin: true } })
+        .to(hole, { w: 106, h: 112, ease: "none", onUpdate: paint }, 0)
+        .fromTo("#frame-open .frame-room", { scale: 1.2 }, { scale: 1, ease: "none" }, 0)
+        .from("#frame-open .frame-title", { yPercent: 50, opacity: 0, ease: "none", duration: 0.5 }, 0.5);
+    }
+    // the same mask as a once-per-session intro: lock scroll, open, unlock; any click/key skips
+    const intro = $(".intro"), mark = $(".intro-mark", intro), introHole = { w: 0, h: 0 };
+    const paintIntro = () => { intro.style.clipPath = frameMask(introHole.w, introHole.h); };
+    $("#frame-open .replay").addEventListener("click", () => {
+      introHole.w = introHole.h = 0; paintIntro(); intro.classList.add("is-on"); intro.removeAttribute("aria-hidden");
+      lenis && lenis.stop();
+      const done = () => { intro.classList.remove("is-on"); intro.setAttribute("aria-hidden", "true"); lenis && lenis.start(); };
+      const tl = gsap.timeline({ delay: reduce ? 0 : 0.4, onComplete: done })
+        .fromTo(mark, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: reduce ? 0 : DUR.m, ease: "labOut" })
+        .to(introHole, { w: 104, h: 104, duration: reduce ? 0 : 1.8, ease: "labInOut", onUpdate: paintIntro }, "+=0.2")
+        .to(mark, { opacity: 0, duration: reduce ? 0 : DUR.s }, "<");
+      const skip = () => { tl.progress(1); };
+      $(".intro-skip").addEventListener("click", skip, { once: true });
+      window.addEventListener("keydown", skip, { once: true });
+    });
+  });
+
+  // ---------- depth-sandwich: photo and cut-out move TOGETHER (registered); only the word travels ----------
+  recipe("depth-sandwich", () => {
+    const root = $("#depth-sandwich");
+    $(".explode", root).addEventListener("click", (e) => {
+      const on = root.classList.toggle("is-exploded");
+      e.currentTarget.setAttribute("aria-pressed", String(on));
+    });
+    if (reduce) return;
+    gsap.timeline({ scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true } })
+      .fromTo([$(".sw-back", root), $(".sw-front", root)], { yPercent: -4 }, { yPercent: 4, ease: "none" }, 0)
+      .fromTo($(".sw-word", root), { yPercent: 35 }, { yPercent: -35, ease: "none" }, 0);
+  });
+
+  // ---------- scatter-assemble (+ stack-wipe): three-beat letter offsets, gather, then wipe to the next panel ----------
+  const splitLetters = (el) => {
+    const text = el.textContent.trim();
+    el.setAttribute("aria-label", text);
+    el.textContent = "";
+    return Array.from(text).map((ch) => {
+      const s = document.createElement("span");
+      s.className = "ltr"; s.setAttribute("aria-hidden", "true"); s.textContent = ch === " " ? " " : ch;
+      el.appendChild(s);
+      return s;
+    });
+  };
+  recipe("scatter-assemble", () => {
+    const stage = $("#scatter-assemble .stage");
+    const panels = $$(".panel", stage);
+    const words = panels.map((p) => splitLetters($(".scatter", p)));
+    if (reduce) { stage.classList.add("is-static"); return "skip"; }
+    const offset = (i, el) => {                                // beat 0: top · beat 1: bottom edge · beat 2: middle
+      const h = stage.clientHeight, lh = el.offsetHeight || 0, beat = i % 3;
+      return beat === 1 ? h - lh - 48 : beat === 2 ? (h - lh) / 2 - 24 : 0;
+    };
+    const tl = gsap.timeline({ scrollTrigger: { trigger: stage, start: "top top", end: () => "+=" + stage.clientHeight * panels.length,
+      scrub: true, pin: true, invalidateOnRefresh: true } });
+    panels.forEach((panel, k) => {
+      tl.fromTo(words[k], { y: (i, el) => offset(i, el) }, { y: 0, ease: "none", stagger: 0.015 })
+        .fromTo($(".panel-info", panel), { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: "none" }, ">-40%");
+      if (k < panels.length - 1) {                             // stack-wipe: clip this panel away, bottom edge up
+        tl.fromTo(panel, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 100% 0%)", ease: "none" }, "+=0.2");
+      }
+    });
+    LAB.ok.push("stack-wipe");
+  });
+
+  // ---------- verb-sentence: wrap words, fade the [data-cut] words in random order, survivors FLIP to a ghost layout ----------
+  const wrapWords = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const out = [];
+    nodes.forEach((node) => {
+      const cut = !!node.parentElement.closest("[data-cut]");
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((tok) => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(tok)); return; }
+        const s = document.createElement("span");
+        s.className = "w"; s.textContent = tok; if (cut) s.dataset.cut = "1";
+        frag.appendChild(s); out.push(s);
+      });
+      node.replaceWith(frag);
+    });
+    return out;
+  };
+  recipe("verb-sentence", () => {
+    const p = $("#verb-sentence .sculpt");
+    const words = wrapWords(p);
+    const cut = words.filter((w) => w.dataset.cut === "1");
+    const keep = words.filter((w) => w.dataset.cut !== "1");
+    if (reduce) { cut.forEach((w) => w.classList.add("is-gone")); return "skip"; }   // show the after-state
+    const ghost = p.cloneNode(true);                           // the "after" composition, measured, never seen
+    ghost.className = "sculpt-ghost"; ghost.setAttribute("aria-hidden", "true");
+    $$('[data-cut="1"]', ghost).forEach((w) => w.remove());
+    p.parentElement.appendChild(ghost);
+    const ghostKeep = $$(".w", ghost);
+    let delta = keep.map(() => ({ x: 0, y: 0 }));
+    const measure = () => {                                    // offsetLeft/Top ignore transforms, so this is safe mid-scrub
+      delta = keep.map((w, i) => ({ x: ghostKeep[i].offsetLeft - w.offsetLeft, y: ghostKeep[i].offsetTop - w.offsetTop }));
+    };
+    measure();
+    ScrollTrigger.addEventListener("refreshInit", measure);
+    gsap.timeline({ scrollTrigger: { trigger: "#verb-sentence", start: "top top", end: "+=180%", scrub: true, pin: true, invalidateOnRefresh: true } })
+      .to(cut, { opacity: 0, yPercent: () => gsap.utils.random(40, 140), rotation: () => gsap.utils.random(-12, 12), ease: "none",
+                 stagger: { amount: 1, from: "random" } }, 0)
+      .to(keep, { x: (i) => delta[i].x, y: (i) => delta[i].y, ease: "labInOut", duration: 0.9 }, 1.1);
+  });
+
+  // ---------- passe-partout: hover AND focus open the mat; the background parallaxes ----------
+  recipe("passe-partout", () => {
+    const root = $("#passe-partout"), link = $(".pp-window", root);
+    const on = () => root.classList.add("is-open"), off = () => root.classList.remove("is-open");
+    link.addEventListener("pointerenter", on); link.addEventListener("pointerleave", off);
+    link.addEventListener("focus", on); link.addEventListener("blur", off);
+    if (reduce) return;
+    gsap.fromTo($(".pp-bg", root), { yPercent: -8 }, { yPercent: 8, ease: "none",
+      scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  // ---------- opposing-lines ----------
+  recipe("opposing-lines", () => {
+    if (reduce) return "skip";
+    const from = [-14, 16, -6], to = [10, -18, 12];
+    gsap.fromTo("#opposing-lines .ol-line", { xPercent: (i) => from[i % 3] }, { xPercent: (i) => to[i % 3], ease: "none",
+      scrollTrigger: { trigger: "#opposing-lines", start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  // ---------- sentence-toggle: real buttons with aria-pressed, inside the sentence ----------
+  recipe("sentence-toggle", () => {
+    const root = $("#sentence-toggle");
+    const buttons = $$("[data-state]", root), layers = $$("[data-layer]", root);
+    const show = (state, instant) => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.state === state)));
+      layers.forEach((l) => gsap.to(l, { autoAlpha: l.dataset.layer === state ? 1 : 0, duration: instant || reduce ? 0 : DUR.m, ease: "labInOut", overwrite: true }));
+      root.dataset.current = state;
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.state)));
+    show(root.dataset.current || buttons[0].dataset.state, true);
+  });
+
+  // ---------- alpha-video-ornament: play only while visible, never with reduced motion ----------
+  recipe("alpha-video-ornament", () => {
+    const videos = $$("#alpha-video-ornament video");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        const v = e.target;
+        if (reduce || !v.querySelector("source")) return;      // no sources in the lab: the poster stays
+        if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+      }), { rootMargin: "10% 0px" });
+      videos.forEach((v) => io.observe(v));
+    }
+    if (reduce) return;
+    gsap.fromTo("#alpha-video-ornament .ornament", { yPercent: 8 }, { yPercent: -8, ease: "none",
+      scrollTrigger: { trigger: "#alpha-video-ornament", start: "top bottom", end: "bottom top", scrub: 0.5 } });
+  });
+
+  // ---------- flip-plinth: two beats (plinth, then hero) with a pause between; Escape returns ----------
+  recipe("flip-plinth", () => {
+    if (!window.Flip) throw new Error("Flip plugin missing");
+    const root = $("#flip-plinth"), plinth = $(".plinth-slot", root), hero = $(".hero-slot", root);
+    const cards = $$(".fp-card", root), home = new Map(cards.map((c) => [c, c.parentElement]));
+    let busy = false, current = null, wantReturn = false;
+    const setBusy = (v) => { busy = v; root.toggleAttribute("data-busy", v); };   // also a styling/test hook
+    const travel = (el, target) => {
+      const state = Flip.getState(el);
+      target.appendChild(el);
+      return Flip.from(state, { duration: reduce ? 0 : 1.1, absolute: true, ease: "labInOut" });
+    };
+    const putBack = async () => { if (!current) return; const c = current; current = null; await travel(c, home.get(c)); c.focus(); };
+    const settle = () => { setBusy(false); if (wantReturn) { wantReturn = false; returnHome(); } };
+    const returnHome = async () => {                           // Escape mid-transition is queued, never dropped
+      if (busy) { wantReturn = true; return; }
+      setBusy(true);
+      try { await putBack(); } finally { settle(); }
+    };
+    cards.forEach((card) => card.addEventListener("click", async () => {
+      if (busy) return;
+      setBusy(true);
+      try {
+        if (current === card) { await putBack(); return; }
+        await putBack();
+        await travel(card, plinth);                            // beat 1: present
+        await gsap.to({}, { duration: reduce ? 0 : 0.35 });    // the held breath
+        await travel(card, hero);                              // beat 2: become the page
+        current = card;
+      } finally { settle(); }
+    }));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") returnHome(); });
+  });
+
+  // ---------- inset-postcard ----------
+  recipe("inset-postcard", () => {
+    if (reduce) return "skip";
+    gsap.timeline({ scrollTrigger: { trigger: "#inset-postcard", start: "top top", end: "+=100%", scrub: true, pin: true } })
+      .fromTo("#inset-postcard .pc-photo", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(10% 24% 22% 24%)", ease: "none" }, 0)
+      .fromTo("#inset-postcard .pc-inner", { scale: 1.15 }, { scale: 1, ease: "none" }, 0)
+      .from("#inset-postcard .pc-stamp", { opacity: 0, rotation: -18, scale: 1.4, ease: "none", duration: 0.4 }, 0.6)
+      .from("#inset-postcard .pc-note", { opacity: 0, y: 30, ease: "none", duration: 0.4 }, 0.55);
+  });
+
+  // ---------- stepped-window-flipbook: the split name rides the window's corners; four uneven steps; an
+  //            accelerating flipbook; the scene is pre-clipped to the final window, then opens (no cut).
+  //            As a real loader: lenis.stop() first, lenis.start() on complete, once per visit, any key/click skips. ----------
+  recipe("stepped-window-flipbook", () => {
+    const root = $("#stepped-window-flipbook");
+    const win = $(".swf-window", root), box = $(".swf-frames", root), scene = $(".swf-scene", root);
+    const halves = $$(".swf-half", root), words = $$(".swf-word", root);
+    const PALETTE = [["#c8432a", "#f2ede3"], ["#2f4c5a", "#e9dcc2"], ["#e7b75f", "#3a3129"], ["#5e7a6c", "#f2ede3"],
+      ["#8a5a3c", "#f6dcae"], ["#f2ede3", "#c8432a"], ["#d8c7a7", "#2f4c5a"], ["#9b5b3a", "#e6dfd1"],
+      ["#465243", "#e7b75f"], ["#7b4a2c", "#d99a5b"], ["#e0a36a", "#2e5566"], ["#6e5a46", "#d9c9ad"]];
+    box.innerHTML = PALETTE.map(([bg, fg], i) =>
+      `<svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="120" fill="${bg}"/>` +
+      `<circle cx="${30 + (i * 37) % 100}" cy="${36 + (i * 23) % 50}" r="${14 + (i % 4) * 7}" fill="${fg}"/>` +
+      `<rect x="${(i * 53) % 120}" y="84" width="44" height="36" fill="${fg}" opacity=".6"/></svg>`).join("");
+    const frames = $$("svg", box);
+    const STEPS = [[22, 15], [24, 24], [42, 31], [50, 44]];          // vmin: small, small, big, big; the aspect changes each step
+    const times = []; let at = 1.5, gap = 0.34;                       // gaps shrink like a drumroll: .34s down to .1s
+    frames.forEach(() => { times.push(at); at += gap; gap = Math.max(0.1, gap * 0.84); });
+    const openAt = times[times.length - 1];
+    if (reduce) return "skip";                                        // the CSS default is the end state
+    CustomEase.create("labStep", "0.5,0,0,1");
+    let tl = null;
+    const reset = () => {
+      const u = Math.min(root.clientWidth, root.clientHeight) / 100;
+      const [fw, fh] = STEPS[STEPS.length - 1];
+      const iy = Math.max(0, (root.clientHeight - fh * u) / 2), ix = Math.max(0, (root.clientWidth - fw * u) / 2);
+      gsap.set(win, { visibility: "visible", width: 0, height: 0 });
+      gsap.set(frames, { opacity: 0 });
+      gsap.set(halves, { xPercent: 0, yPercent: 0 });
+      gsap.set(scene, { autoAlpha: 0, clipPath: `inset(${iy}px ${ix}px)` });   // pre-clipped to exactly the last window
+      gsap.set(words, { xPercent: (i) => (i % 2 ? -105 : 105) });
+      return u;
+    };
+    const play = () => {
+      if (tl) tl.kill();
+      const u = reset();
+      tl = gsap.timeline({ onComplete: () => gsap.set(win, { visibility: "hidden" }) });
+      STEPS.forEach(([w, h], i) => tl.to(win, { width: w * u, height: h * u, duration: 0.7, ease: "labStep" }, 0.75 + i * 0.7));
+      frames.forEach((f, i) => tl.set(f, { opacity: 1 }, times[i]));
+      tl.set(scene, { autoAlpha: 1 }, openAt)                         // last flipbook frame and the scene share one window
+        .to(scene, { clipPath: "inset(0px 0px)", duration: 1.3, ease: "labInOut" }, openAt)
+        .to(words, { xPercent: 0, duration: 1.3, ease: "labInOut" }, openAt + 0.1)
+        .to(halves[0], { xPercent: -160, yPercent: -260, duration: 1.1, ease: "labIn" }, openAt)
+        .to(halves[1], { xPercent: 160, yPercent: 260, duration: 1.1, ease: "labIn" }, openAt);
+    };
+    reset();                                                          // start state before the section is reached: no flash
+    ScrollTrigger.create({ trigger: root, start: "top 60%", once: true, onEnter: play });
+    $(".replay", root).addEventListener("click", play);
+  });
+
+  // ---------- footage-lit-type: one tween drives the film in BOTH layers, so the two copies can never drift.
+  //            With real video, draw the second copy from the same <video> (canvas) or use the one-layer version. ----------
+  recipe("footage-lit-type", () => {
+    const root = $("#footage-lit-type");
+    const baseFilm = $(".fl-base .fl-film", root);
+    const topFilm = baseFilm.cloneNode(true);
+    $(".fl-top", root).appendChild(topFilm);
+    const btn = $(".fl-toggle", root);
+    btn.addEventListener("click", () => {
+      const one = root.dataset.mode !== "one";
+      root.dataset.mode = one ? "one" : "two";
+      btn.setAttribute("aria-pressed", String(one));
+    });
+    if (reduce) return "skip";                                        // a still frame; the type still keeps its contrast
+    const DRIFT = [[260, 120], [-320, -90], [220, -140], [-180, 100]];
+    const tweens = $$("[data-blob]", baseFilm).map((blob, i) => {
+      const twin = $(`[data-blob="${blob.dataset.blob}"]`, topFilm);
+      const cx = +blob.getAttribute("cx"), cy = +blob.getAttribute("cy"), [dx, dy] = DRIFT[i % DRIFT.length];
+      return gsap.to([blob, twin], { attr: { cx: cx + dx, cy: cy + dy }, duration: 4 + i * 1.3, ease: "sine.inOut",
+        yoyo: true, repeat: -1, paused: true });
+    });
+    ScrollTrigger.create({ trigger: root, start: "top bottom", end: "bottom top",      // only spend frames while visible
+      onToggle: (self) => tweens.forEach((t) => (self.isActive ? t.play() : t.pause())) });
+  });
+
+  // ---------- mark-mask-takeover: draw the mark, then morph its outline into the full stage while the work shows
+  //            through it. Both outlines are resampled to N points, and the rectangle's start point is rotated to the
+  //            closest fit (the "shapeIndex" idea) so the morph doesn't twist. The sticky stage frames the moment,
+  //            so no forced scroll is needed. ----------
+  recipe("mark-mask-takeover", () => {
+    const root = $("#mark-mask-takeover"), stage = $(".mm-sticky", root), work = $(".mm-work", root);
+    const mark = $(".mm-mark", root), outline = $(".mm-outline", root), detail = $(".mm-detail", root), title = $(".mm-title", root);
+    const geometry = typeof outline.getTotalLength === "function" && typeof outline.getPointAtLength === "function";
+    if (reduce || !geometry) return "skip";                           // the CSS default is the end state
+    const N = 120, VB = [200, 260];
+    let from = [], to = [];
+    const rectPoints = (x, y, w, h, n) => Array.from({ length: n }, (_, i) => {
+      let d = (2 * (w + h) * i) / n;                                   // walk the perimeter clockwise from the top-left
+      if (d < w) return [x + d, y]; d -= w;
+      if (d < h) return [x + w, y + d]; d -= h;
+      if (d < w) return [x + w - d, y + h]; d -= w;
+      return [x, y + h - d];
+    });
+    const measure = () => {
+      const L = outline.getTotalLength();
+      if (!(L > 0)) return false;
+      const sr = stage.getBoundingClientRect(), mr = mark.getBoundingClientRect();
+      const s = Math.min(mr.width / VB[0], mr.height / VB[1]);
+      if (!(s > 0)) return false;
+      const ox = mr.left - sr.left + (mr.width - VB[0] * s) / 2, oy = mr.top - sr.top + (mr.height - VB[1] * s) / 2;
+      from = Array.from({ length: N }, (_, i) => { const p = outline.getPointAtLength((L * i) / N); return [ox + p.x * s, oy + p.y * s]; });
+      const rect = rectPoints(-4, -4, sr.width + 8, sr.height + 8, N);
+      let best = 0, bestCost = Infinity;
+      for (let k = 0; k < N; k++) {
+        let c = 0;
+        for (let i = 0; i < N; i++) { const a = from[i], b = rect[(i + k) % N]; c += (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2; }
+        if (c < bestCost) { bestCost = c; best = k; }
+      }
+      to = from.map((_, i) => rect[(i + best) % N]);
+      return true;
+    };
+    const state = { t: 0 };
+    const paint = () => {
+      if (!from.length) return;
+      work.style.clipPath = "polygon(" + from.map((a, i) => {
+        const b = to[i];
+        return `${(a[0] + (b[0] - a[0]) * state.t).toFixed(1)}px ${(a[1] + (b[1] - a[1]) * state.t).toFixed(1)}px`;
+      }).join(",") + ")";
+    };
+    if (!measure()) return "skip";                                    // no usable SVG geometry: keep the end state
+    gsap.set(mark, { visibility: "visible" });
+    gsap.set([outline, detail], { strokeDashoffset: 1, opacity: 1 });
+    gsap.set(work, { autoAlpha: 0 });
+    gsap.set(title, { autoAlpha: 0, yPercent: 40 });
+    paint();
+    const take = gsap.timeline({ paused: true })
+      .to([outline, detail], { opacity: 0, duration: 0.1 }, 0)
+      .to(work, { autoAlpha: 1, duration: 0.3 }, 0)
+      .to(state, { t: 1, duration: 0.9, ease: "labInOut", onUpdate: paint }, 0.05)
+      .to(title, { autoAlpha: 1, yPercent: 0, duration: DUR.m, ease: "labOut" }, 0.6);
+    const draw = (v) => {
+      gsap.fromTo(outline, { strokeDashoffset: v ? 1 : 0 }, { strokeDashoffset: v ? 0 : -1, duration: 1, ease: "labInOut", overwrite: true });
+      gsap.fromTo(detail, { strokeDashoffset: v ? 1 : 0 }, { strokeDashoffset: v ? 0 : -1, duration: 1, delay: 0.25, ease: "labInOut", overwrite: true });
+    };
+    ScrollTrigger.create({ trigger: root, start: "top 65%", onEnter: () => draw(true), onLeaveBack: () => draw(false) });
+    ScrollTrigger.create({ trigger: root, start: "top top", onEnter: () => take.play(), onLeaveBack: () => take.reverse() });
+    ScrollTrigger.addEventListener("refresh", () => { if (measure()) paint(); });
+  });
+
+  // ---------- reading-line-index: rows cross a reading line at 50%; one is active and the rest fade; the newest
+  //            poster stacks on top because its row's z-index is raised. In a real build each row is a link:
+  //            activate on focus too, so keyboard users get the same spotlight. ----------
+  recipe("reading-line-index", () => {
+    const root = $("#reading-line-index"), rows = $$(".rl-row", root);
+    rows.forEach((r, i) => { $(".rl-num", r).textContent = String(i + 1).padStart(2, "0"); });
+    let z = 1;
+    const activate = (row) => rows.forEach((r) => {
+      const on = r === row;
+      r.classList.toggle("is-active", on);
+      r.classList.toggle("is-faded", !!row && !on);
+      if (on) r.style.zIndex = String(++z);
+    });
+    rows.forEach((row, i) => ScrollTrigger.create({ trigger: row, start: "top 50%", end: "bottom 50%",
+      onEnter: () => activate(row), onEnterBack: () => activate(row),
+      onLeave: () => { if (i === rows.length - 1) activate(null); },
+      onLeaveBack: () => { if (i === 0) activate(null); } }));
+    if (reduce) return;                                              // the spotlight is content and stays; the drift is decoration
+    rows.forEach((row, i) => gsap.fromTo(row, { xPercent: 0 }, { xPercent: i % 2 ? 4 : -4, ease: "none",
+      scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: true } }));
+  });
+
+  // ---------- progress-rail: --progress CSS var plus a 00–100 counter ----------
+  recipe("progress-rail", () => {
+    const rail = $(".rail"), num = $(".rail-num", rail);
+    const set = (p) => { rail.style.setProperty("--progress", p.toFixed(4)); num.textContent = String(Math.round(p * 100)).padStart(2, "0"); };
+    ScrollTrigger.create({ trigger: document.documentElement, start: "top top", end: "bottom bottom", onUpdate: (self) => set(self.progress) });
+    set(0);
+  });
+
+  // ---------- velocity-badge: constant spin on the shared ticker; scroll speed boosts it, direction reverses it,
+  //            idle eases it back. An accumulated angle (not a reversed repeating tween) never stalls at its start. ----------
+  recipe("velocity-badge", () => {
+    if (reduce || !lenis) return "skip";
+    const setRotation = gsap.quickSetter(".badge-ring", "rotation", "deg");
+    const BASE = 0.026;                                        // degrees per ms ≈ 26°/s at rest
+    let angle = 0, speed = 1, target = 1, idle = 0;
+    gsap.ticker.add((time, deltaMs) => {
+      speed += (target - speed) * 0.08;                        // ease toward the target speed every frame
+      angle = (angle + speed * BASE * deltaMs) % 360;
+      setRotation(angle);
+    });
+    lenis.on("scroll", (l) => {
+      target = (l.direction || 1) * gsap.utils.clamp(1, 7, 1 + Math.abs(l.velocity || 0) / 6);
+      clearTimeout(idle);
+      idle = setTimeout(() => { target = 1; }, 200);
+    });
+  });
+
+  // ---------- soft-snap: desktop only; 140ms after scrolling stops, glide to a [data-snap] section that is >50% visible ----------
+  recipe("soft-snap", () => {
+    if (reduce || !lenis) return "skip";
+    const targets = $$("[data-snap]");
+    let timer = 0;
+    lenis.on("scroll", () => {
+      if (!desktop.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const vh = window.innerHeight;
+        for (const el of targets) {
+          const r = el.getBoundingClientRect();
+          const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+          if (el.offsetHeight <= vh * 1.25 && visible > vh * 0.5 && Math.abs(r.top) > 2 && Math.abs(r.top) < vh * 0.5) {
+            lenis.scrollTo(el, { duration: DUR.l });
+            break;
+          }
+        }
+      }, 140);
+    });
+  });
+
+  // ---------- fit-text: size a single line to fill its container exactly ----------
+  recipe("fit-text", () => {
+    const els = $$("[data-fit-text]");
+    const fit = () => els.forEach((el) => {
+      el.style.fontSize = "100px";
+      const w = el.scrollWidth, target = el.parentElement.clientWidth;
+      if (w && target) el.style.fontSize = (100 * target) / w + "px";
+    });
+    let t = 0;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
+  });
+
+  // refresh once fonts have settled so every measured start/end is right
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  LAB.ready = true;
+  report();
+})();
+</script>
+</body>
+</html>
