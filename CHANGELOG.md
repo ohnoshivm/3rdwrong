@@ -12,7 +12,7 @@ Changes to the 3RDWRONG Creative Operating System are recorded here.
 - `methods/agent-build-loop.md`: concept, references, minimal visuals, approval, two competing builds, a measured smoothness bar and a release folder with a rollback note.
 - Awwwards motion whiteboard registered as a pinned fetch package from `ohnoshivm/AgentKindLabs`.
 - Igloo teardown in `taste/teardowns/`.
-- Proposed D-0026: describes 3RDWRONG as a creative design studio and replaces only D-0018's category wording.
+- D-0026 (approved): describes 3RDWRONG as a creative design studio and replaces only D-0018's category wording.
 - `3w-motion-teardown` 0.2.0: a quick code-census route with `teardown_fetch.py`; the skill now also appears in the skills table.
 - Experimental `3w-whatsapp-outreach` skill (Outbound, outreach-sequences): suppression and history exclusion, small founder-approved batches, three-paragraph opener, WhatsApp Web paragraph-spacing check before each send, and a vault send log; with a `.claude/skills` link, a proposed tool card and registry routing.
 - `3w-whatsapp-outreach` 0.2.0: ten-template opener library with use conditions, per-batch template rotation, template IDs in the send log, sourced evidence notes, and a typed Shift+Enter spacing method replacing prefilled URL text.

@@ -1,7 +1,7 @@
 # Studio knowledge
 
 3RDWRONG is an independent creative design studio. We specialise in identity,
-brand and websites, with 3D and more. This wording is proposed in
+brand and websites, with 3D and more. This wording is approved in
 [D-0026](decisions/0026-creative-design-studio.md) and replaces only the category
 wording in D-0018.
 

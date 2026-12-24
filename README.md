@@ -1,6 +1,6 @@
 # 3RDWRONG Creative Operating System
 
-3RDWRONG is an independent creative design studio. We specialise in identity, brand and websites, with 3D and more. The wording is proposed in [D-0026](studio/decisions/0026-creative-design-studio.md); the offers and quality bar stay as approved in [D-0018](studio/decisions/0018-design-engineering-studio.md).
+3RDWRONG is an independent creative design studio. We specialise in identity, brand and websites, with 3D and more. The wording is approved in [D-0026](studio/decisions/0026-creative-design-studio.md); the offers and quality bar stay as approved in [D-0018](studio/decisions/0018-design-engineering-studio.md).
 
 The repository is [`ohnoshivm/3rdwrong`](https://github.com/ohnoshivm/3rdwrong), with local home `~/3rdwrong`. Everything committed here is public and open source under the applicable licences, including the [founding blueprint](studio/archive/founding-blueprint-v1.0.md) and [unvalidated pricing hypotheses](studio/pricing.md). See [D-0017](studio/decisions/0017-fully-open-repository.md).
 
@@ -133,7 +133,7 @@ The OS is for the founder, collaborators, researchers, designers, and AI tools w
 
 ## Complete and experimental
 
-The repository foundation, governance rules, validation tools, and entry-point documentation are in place. [D-0018](studio/decisions/0018-design-engineering-studio.md) records the approved offers and quality bar, and [D-0026](studio/decisions/0026-creative-design-studio.md) proposes the creative design studio wording; [D-0019](studio/decisions/0019-organisation-and-loading-policy.md) records the approved organisation and loading policy. The original operating philosophy remains recorded. Positioning wording, offer details, delivery workflows and the 12-month roadmap remain proposed; department guides and the portable registry are integrated, with routing and capability evaluations still proposed.
+The repository foundation, governance rules, validation tools, and entry-point documentation are in place. [D-0018](studio/decisions/0018-design-engineering-studio.md) records the approved offers and quality bar, and [D-0026](studio/decisions/0026-creative-design-studio.md) the creative design studio wording; [D-0019](studio/decisions/0019-organisation-and-loading-policy.md) records the approved organisation and loading policy. The original operating philosophy remains recorded. Positioning wording, offer details, delivery workflows and the 12-month roadmap remain proposed; department guides and the portable registry are integrated, with routing and capability evaluations still proposed.
 
 The studio's own visual identity is still in exploration and is not approved. The skills are experimental. The ICP and existing pricing remain hypotheses and need review for D-0018; Digital Experience pricing is to be set by founder. The ambition to become a leading studio within 6–12 months is an ambition, not current standing or validated market evidence. Statuses on individual documents show what is ready for use and what still needs review.
 

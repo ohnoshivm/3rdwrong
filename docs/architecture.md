@@ -16,7 +16,7 @@ The repository is a version-controlled second brain for durable studio knowledge
 | --- | --- |
 | `INDEX.md` | Generated index of frontmatter documents for people and AI retrieval. |
 | `inbox/` | Temporary capture area for rough public-safe notes, triaged weekly. |
-| `studio/` | Creative design studio description (D-0026, proposed), positioning, offer, philosophy, roadmap, and decision records. |
+| `studio/` | Creative design studio description (D-0026), positioning, offer, philosophy, roadmap, and decision records. |
 | `methods/` | Engagement stages, quality practices, and the learning loop. |
 | `intelligence/` | Cited studies and transferable observations from public work. |
 | `taste/` | Curated aesthetic and experiential references; inspiration only. |

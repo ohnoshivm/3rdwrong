@@ -2,10 +2,13 @@
 id: D-0026
 title: Creative design studio wording
 type: decision
-status: proposed
+status: approved
 date: 2026-12-24
 owner: founder
 last_reviewed: 2026-12-25
+approved_by: founder
+approved_on: 2026-12-25
+approval_source: founder reply "yes, make it official" to the exact studio line, 3RDWRONG working session, 2026-12-25
 ---
 
 # D-0026: Creative design studio wording
@@ -23,9 +26,9 @@ D-0018's offers, its two pillars and its quality bar still stand.
 
 ## Status
 
-Proposed. The wording follows a founder instruction, but the founder has not yet
-reviewed this record. Until then, public entry pages use the new wording and
-D-0018 stays the approved decision for everything else.
+Approved by the founder on 2026-12-25. The approval covers the studio line above
+and nothing else. D-0018 stays the approved decision for the offers, the two
+pillars and the quality bar.
 
 ## Rationale
 
@@ -61,5 +64,5 @@ tested.
 
 ## Revision triggers
 
-Review when the founder confirms or changes the wording, when positioning v0.2 is
+Review when the founder changes the wording, when positioning v0.2 is
 revised, or when buyer conversations show that the description misleads.
