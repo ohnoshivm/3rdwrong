@@ -414,6 +414,165 @@ The entries below are new references from a studio research pass. Use the transf
 
 **What to study — Interpretation:** how a studio presents brand and digital work for a varied, international portfolio without losing a clear point of view.
 
+<!-- SWIPE-BOARD:START -->
+
+## Website board (2026-12-25)
+
+Reference sites and works collected for the 3RDWRONG website, each with a clip or image and notes on the [swipe board](swipe-board/README.md). The clips and images belong to their makers.
+
+### The first five seconds
+
+- [The Renaissance Edition](https://www.shopify.com/editions/winter2026), Shopify Design. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#the-renaissance-edition)
+- [Koalas to the Max](https://koalastothemax.com/), Vadim Ogievetsky. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#koalas-to-the-max)
+- [Three Zero Five](https://threezerofive.studio/en), Three Zero Five (London shared studio). [Clip and notes](swipe-board/h01-the-first-five-seconds.md#three-zero-five)
+- [Resn](https://resn.co.nz/), Resn (New Zealand). [Clip and notes](swipe-board/h01-the-first-five-seconds.md#resn)
+- [ertdfgcvb](https://ertdfgcvb.xyz/), Andreas Gysin (Lugano, Switzerland). [Clip and notes](swipe-board/h01-the-first-five-seconds.md#ertdfgcvb)
+- [KPR: Loader](https://kprverse.com/), Resn. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#kpr-loader)
+- [Oryzo AI](https://oryzo.ai), Lusion. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#oryzo-ai)
+- [Siena Film Foundation: Brand Intro Animation](https://siena.film), Niccolò Miranda. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#siena-film-foundation-brand-intro-animation)
+- [The Line Studio: Loading 24FPS](https://thelinestudio.com/). [Clip and notes](swipe-board/h01-the-first-five-seconds.md#the-line-studio-loading-24fps)
+- [Grids: Grids Loading](https://grids03.obys.agency/), Obys. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#grids-grids-loading)
+- [Griflan: Loading Screen](https://griflan.com/). [Clip and notes](swipe-board/h01-the-first-five-seconds.md#griflan-loading-screen)
+- [Huy Phan Vol.2](https://huyml.co/), Huy Phan. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#huy-phan-vol2)
+- [AW Portfolio](https://wodniack.dev/), Antoine Wodniack. [Clip and notes](swipe-board/h01-the-first-five-seconds.md#aw-portfolio)
+
+### Studios that sell a point of view
+
+- [NOT Wieden+Kennedy](https://notwk.london/), NOT Wieden+Kennedy (London). [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#not-wiedenkennedy)
+- [Foreign Policy](https://www.foreignpolicy.design/), Foreign Policy Design (Singapore), site with TWOMUCH. [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#foreign-policy)
+- [Mother Family](https://www.motherfamily.com/), Mother, site by Alright Studio (New York). [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#mother-family)
+- [TWOMUCH](https://www.twomuch.studio/play), TWOMUCH.STUDIO (London and Vancouver). [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#twomuch)
+- [BEIGE FORCE](https://beigeforce.com/), Andrew Alford Creative with Small Parade. [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#beige-force)
+- [Noomo Agency](https://noomoagency.com). [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#noomo-agency)
+- [Immersive Garden website: Sections](https://immersive-g.com/), Immersive Garden. [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#immersive-garden-website-sections)
+- [Akaru: Lateral slider](https://akaru.fr/). [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#akaru-lateral-slider)
+- [Akaru](https://akaru.fr/). [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#akaru)
+- [Griflan: Mouse and scroll interaction](https://griflan.com/). [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#griflan-mouse-and-scroll-interaction)
+- [Carter Ogunsola](https://carterogunsola.com), Carter Ogunsola O. [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#carter-ogunsola)
+- [L'Étude - Creative Studio](https://letude.group), L'Étude. [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#létude---creative-studio)
+- [The Blimp](https://www.blimp.gr/), Yannis Yannakopoulos. [Clip and notes](swipe-board/h02-studios-that-sell-a-point-of-view.md#the-blimp)
+
+### The identity is the interface
+
+- [Dropbox Brand: Typography Cursors](https://brand.dropbox.com/), Daybreak Studio. [Clip and notes](swipe-board/h03-the-identity-is-the-interface.md#dropbox-brand-typography-cursors)
+- [Dropbox Brand: Logo Design Breakdown](https://brand.dropbox.com/), Daybreak Studio. [Clip and notes](swipe-board/h03-the-identity-is-the-interface.md#dropbox-brand-logo-design-breakdown)
+- [Obys](https://obys.agency/). [Clip and notes](swipe-board/h03-the-identity-is-the-interface.md#obys)
+- [A24](https://a24.raviklaassens.com/), Ravi Klaassens. [Clip and notes](swipe-board/h03-the-identity-is-the-interface.md#a24)
+- [PP Neue Montreal](https://neuemontreal.com/), Demande Spéciale. [Clip and notes](swipe-board/h03-the-identity-is-the-interface.md#pp-neue-montreal)
+- [Seasoned](https://seasoned.koto.studio), Koto. [Clip and notes](swipe-board/h03-the-identity-is-the-interface.md#seasoned)
+
+### Type that behaves
+
+- [Climate Crisis Font](https://kampanjat.hs.fi/climatefont/index.html), Helsingin Sanomat (Finland). [Clip and notes](swipe-board/h04-type-that-behaves.md#climate-crisis-font)
+- [Three Zero Five Studio](https://threezerofive.studio/), Jai Sandhu. [Clip and notes](swipe-board/h04-type-that-behaves.md#three-zero-five-studio)
+- [Exat](https://exat.hottype.co/), Studio Size for Hot Type (Croatia). [Clip and notes](swipe-board/h04-type-that-behaves.md#exat)
+- [Why Zero: Narrative Scroll](https://why.zero.university/), Sindhur Dutta. [Clip and notes](swipe-board/h04-type-that-behaves.md#why-zero-narrative-scroll)
+- [Siena Film Foundation: Contact Type Lettering](https://siena.film), Niccolò Miranda. [Clip and notes](swipe-board/h04-type-that-behaves.md#siena-film-foundation-contact-type-lettering)
+- [Tracing Art](https://www.getty.edu/tracingart/), Resn. [Clip and notes](swipe-board/h04-type-that-behaves.md#tracing-art)
+- [FORMAT](https://format.obys.agency/), Obys. [Clip and notes](swipe-board/h04-type-that-behaves.md#format)
+- [Exat typeface](https://exat.hottype.co/), Studio Size. [Clip and notes](swipe-board/h04-type-that-behaves.md#exat-typeface)
+- [Lifeworld by Olafur Eliasson](https://lifeworld.wetransfer.com), WeTransfer. [Clip and notes](swipe-board/h04-type-that-behaves.md#lifeworld-by-olafur-eliasson)
+
+### Worlds you enter
+
+- [Lusion v3: Scroll animation](https://lusion.co/), Lusion. [Clip and notes](swipe-board/h05-worlds-you-enter.md#lusion-v3-scroll-animation)
+- [The Renaissance Edition: Hero transition](https://www.shopify.com/editions/winter2026), Shopify Design. [Clip and notes](swipe-board/h05-worlds-you-enter.md#the-renaissance-edition-hero-transition)
+- [Montfort: 3D transition](https://mont-fort.com/), Immersive Garden. [Clip and notes](swipe-board/h05-worlds-you-enter.md#montfort-3d-transition)
+- [Ponpon Mania](https://ponpon-mania.com/), Patrick Heng. [Clip and notes](swipe-board/h05-worlds-you-enter.md#ponpon-mania)
+- [Unseen Studio 2025 Wrapped: Scrolling Timeline](https://2025.unseen.co/), Unseen Studio. [Clip and notes](swipe-board/h05-worlds-you-enter.md#unseen-studio-2025-wrapped-scrolling-timeline)
+
+### One object, perfectly made
+
+- [Lusion v3: Reactive cursor interaction](https://lusion.co/), Lusion. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#lusion-v3-reactive-cursor-interaction)
+- [Oryzo AI: Intro Transition](https://oryzo.ai), Lusion. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#oryzo-ai-intro-transition)
+- [Oryzo AI: 3D -\> 2D -\> 3D Transition](https://oryzo.ai), Lusion. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#oryzo-ai-3d---2d---3d-transition)
+- [Oryzo AI: Reveal Transition](https://oryzo.ai), Lusion. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#oryzo-ai-reveal-transition)
+- [Oryzo AI: WebGL Sketches Interaction](https://oryzo.ai), Lusion. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#oryzo-ai-webgl-sketches-interaction)
+- [Anime.js: Scroll scrubber](https://animejs.com), Julian Garnier. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#animejs-scroll-scrubber)
+- [Anime.js](https://animejs.com), Julian Garnier. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#animejs)
+- [Delta Cafés: Product Page](https://deltacafes.com/en), Bürocratik. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#delta-cafés-product-page)
+- [The Watch](https://thewatch.60fps.fr/), 60fps. [Clip and notes](swipe-board/h06-one-object-perfectly-made.md#the-watch)
+
+### Wrong on purpose
+
+- [ToyFight: Jumble Footer](https://www.toyfight.co). [Clip and notes](swipe-board/h07-wrong-on-purpose.md#toyfight-jumble-footer)
+- [Unbelievably Crap](https://www.unbelievablycrap.com/), Liubomyr Ulytskyi. [Clip and notes](swipe-board/h07-wrong-on-purpose.md#unbelievably-crap)
+
+### Off the map
+
+- [197 Historias Ilustradas](https://www.197historiasilustradas.com/), ++hellohello. [Clip and notes](swipe-board/h08-off-the-map.md#197-historias-ilustradas)
+- [Mosby's Files](https://www.mosbyfiles.com/), Tubik. [Clip and notes](swipe-board/h08-off-the-map.md#mosbys-files)
+
+### Showing the work
+
+- [Siena Film Foundation: Film Strip Slider](https://siena.film), Niccolò Miranda. [Clip and notes](swipe-board/h09-showing-the-work.md#siena-film-foundation-film-strip-slider)
+- [Siena Film Foundation: Procedural Slider Re-Arrangment](https://siena.film), Niccolò Miranda. [Clip and notes](swipe-board/h09-showing-the-work.md#siena-film-foundation-procedural-slider-re-arrangment)
+- [Inkfish: Work Hover](https://inkfishnyc.com/), DashDigital. [Clip and notes](swipe-board/h09-showing-the-work.md#inkfish-work-hover)
+- [B/D® JAMS](https://www.awwwards.com/sites/b-d-r-jams), BASIC/DEPT®. [Clip and notes](swipe-board/h09-showing-the-work.md#bd-jams)
+- [Preymaker: Works Page](https://preymaker.com/), DashDigital. [Clip and notes](swipe-board/h09-showing-the-work.md#preymaker-works-page)
+- [Neutomni](https://neutomni.com/). [Clip and notes](swipe-board/h09-showing-the-work.md#neutomni)
+- [A24](https://a24.raviklaassens.com/), Ravi Klaassens. [Clip and notes](swipe-board/h09-showing-the-work.md#a24)
+- [fromanother.love](https://www.fromanother.love/), fromanother. [Clip and notes](swipe-board/h09-showing-the-work.md#fromanotherlove)
+- [L'Étude - Creative Studio: Work page interactions with filters](https://letude.group), L'Étude. [Clip and notes](swipe-board/h09-showing-the-work.md#létude---creative-studio-work-page-interactions-with-filters)
+
+### Moving between things
+
+- [Floema: Scroll video zooming](https://www.floema.com/en), Bürocratik. [Clip and notes](swipe-board/s01-moving-between-things.md#floema-scroll-video-zooming)
+- [Immersive Garden website: Menu Transition](https://immersive-g.com/), Immersive Garden. [Clip and notes](swipe-board/s01-moving-between-things.md#immersive-garden-website-menu-transition)
+- [MindMarket](https://mindmarket.com/), Louis Paquet. [Clip and notes](swipe-board/s01-moving-between-things.md#mindmarket)
+- [Delta Cafés: Header video zooming](https://deltacafes.com/en), Bürocratik. [Clip and notes](swipe-board/s01-moving-between-things.md#delta-cafés-header-video-zooming)
+- [Pensatori Irrazionali: Menu](https://pensatori-irrazionali.com/). [Clip and notes](swipe-board/s01-moving-between-things.md#pensatori-irrazionali-menu)
+- [Preymaker: Mask Transition](https://preymaker.com/), DashDigital. [Clip and notes](swipe-board/s01-moving-between-things.md#preymaker-mask-transition)
+- [Carter Ogunsola](https://carterogunsola.com), Carter Ogunsola O. [Clip and notes](swipe-board/s01-moving-between-things.md#carter-ogunsola)
+- [SOHub: Next Project](https://sohub.digital), Pensatori Irrazionali. [Clip and notes](swipe-board/s01-moving-between-things.md#sohub-next-project)
+
+### Endings and forgotten corners
+
+- [Aurel's Grand Theater: the stage door](https://aurelienvigne.com/), Aurélien Vigne. [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#aurels-grand-theater-the-stage-door)
+- [Made by Büro: I'm Lost Too](https://madebyburo.com/404), Büro. [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#made-by-büro-im-lost-too)
+- [Dardo: the dart lands](https://dardo.studio/), Dardo. [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#dardo-the-dart-lands)
+- [Oryzo AI: Footer Interactive Particles](https://oryzo.ai), Lusion. [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#oryzo-ai-footer-interactive-particles)
+- [Why Zero: Waitlist Form with Personalized Origami](https://why.zero.university/), Sindhur Dutta. [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#why-zero-waitlist-form-with-personalized-origami)
+- [twks: Footer](https://twks.ch/en). [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#twks-footer)
+- [Emotion Agency: Contact Page](https://emotion-agency.com/). [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#emotion-agency-contact-page)
+- [Sweet Tape](https://sweet-tape.com/), bikebear. [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#sweet-tape)
+- [ToyFight](https://www.toyfight.co). [Clip and notes](swipe-board/s02-endings-and-forgotten-corners.md#toyfight)
+
+### Wrong on purpose, for 500 years
+
+- [The slipping triglyphs, Palazzo Te](https://commons.wikimedia.org/wiki/File:Mantova_Palazzo_Te_Palasthof_2.jpg), Giulio Romano. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#the-slipping-triglyphs-palazzo-te)
+- [Opening titles, Monty Python and the Holy Grail](https://www.artofthetitle.com/title/monty-python-and-the-holy-grail/), Monty Python; directed by Terry Gilliam and Terry Jones. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#opening-titles-monty-python-and-the-holy-grail)
+- [The upside-down pillar of Yomeimon gate, Nikko Toshogu](https://www.mlit.go.jp/tagengo-db/en/R2-00012.html), Tokugawa shrine builders. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#the-upside-down-pillar-of-yomeimon-gate-nikko-toshogu)
+- [Chair for Very Brief Visits (Singer)](https://www.zanotta.com/en-us/products/edizioni/singer), Bruno Munari. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#chair-for-very-brief-visits-singer)
+- [St Peter's Church, Klippan](https://dac.dk/en/magazine/places/church-of-saint-peter-klippan-669), Sigurd Lewerentz. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#st-peters-church-klippan)
+- [Three-legged office chair for Johnson Wax](https://collections.vam.ac.uk/item/O56348), Frank Lloyd Wright. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#three-legged-office-chair-for-johnson-wax)
+- [Tristram Shandy: the marbled page and the missing chapter](https://www.gutenberg.org/cache/epub/39270/pg39270-images.html), Laurence Sterne. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#tristram-shandy-the-marbled-page-and-the-missing-chapter)
+- [The world in a clover leaf](https://en.wikipedia.org/wiki/Heinrich_B%C3%BCnting), Heinrich Bünting. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#the-world-in-a-clover-leaf)
+- [Trois morceaux en forme de poire (Three Pieces in the Shape of a Pear)](https://en.wikipedia.org/wiki/Trois_Morceaux_en_forme_de_poire), Erik Satie. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#trois-morceaux-en-forme-de-poire-three-pieces-in-the-shape-of-a-pear)
+- [Kuba raffia cloth](https://commons.wikimedia.org/w/index.php?curid=8871872), Kuba artists, names not recorded. [Image and notes](swipe-board/x01-wrong-on-purpose-for-500-years.md#kuba-raffia-cloth)
+
+### Mistakes that won
+
+- [3 Standard Stoppages](https://www.moma.org/collection/works/78990), Marcel Duchamp. [Image and notes](swipe-board/x02-mistakes-that-won.md#3-standard-stoppages)
+- [The V-style](https://snl.no/Jan_Boklöv), Jan Boklöv. [Image and notes](swipe-board/x02-mistakes-that-won.md#the-v-style)
+- [Treskilling Yellow](https://en.wikipedia.org/wiki/Treskilling_Yellow), Swedish Post (printing error). [Image and notes](swipe-board/x02-mistakes-that-won.md#treskilling-yellow)
+- [TB-303 Bass Line](https://en.wikipedia.org/wiki/Roland_TB-303), Roland. [Image and notes](swipe-board/x02-mistakes-that-won.md#tb-303-bass-line)
+- [Throwing Three Balls in the Air to Get a Straight Line (Best of Thirty-Six Attempts)](https://www.sfmoma.org/artwork/2017.32.A-L/), John Baldessari. [Image and notes](swipe-board/x02-mistakes-that-won.md#throwing-three-balls-in-the-air-to-get-a-straight-line-best-of-thirty-six-attempts)
+- ['10 Fold ???' logbook page](https://www.nist.gov/node/1109896), Dan Shechtman. [Image and notes](swipe-board/x02-mistakes-that-won.md)
+- [Plopp stool](https://artsandculture.google.com/asset/plopp-metal-stool-oskar-zi%C4%99ta/tAGMYaYL2gyaaw), Oskar Zieta. [Image and notes](swipe-board/x02-mistakes-that-won.md#plopp-stool)
+- [Three-sided football](https://en.wikipedia.org/wiki/Three-sided_football), Asger Jorn (idea). [Image and notes](swipe-board/x02-mistakes-that-won.md#three-sided-football)
+
+### Your eye is wrong
+
+- [In Absentia](https://www.alexandergray.com/exhibitions/422-regina-silveira-in-absentia-collection-aldrich-contemporary-art-museum/), Regina Silveira. [Image and notes](swipe-board/x03-your-eye-is-wrong.md#in-absentia)
+- [Saint Francis of Paola, anamorphic wall painting](https://www.lindahall.org/maignan2/), Emmanuel Maignan. [Image and notes](swipe-board/x03-your-eye-is-wrong.md#saint-francis-of-paola-anamorphic-wall-painting)
+- [Opus 1, the impossible triangle](https://escherinhetpaleis.nl/en/escher-today/oscar-reutersvard), Oscar Reutersvärd. [Image and notes](swipe-board/x03-your-eye-is-wrong.md#opus-1-the-impossible-triangle)
+- [Three hares sharing three ears, Mogao Cave 407](https://govt.chinadaily.com.cn/s/202302/03/WS63dca680498ea274927aeead/three-rabbits-sharing-three-ears-depicted-in-dunhuang-murals.html), Unknown painters. [Image and notes](swipe-board/x03-your-eye-is-wrong.md#three-hares-sharing-three-ears-mogao-cave-407)
+- [Chairs and the Table in Perspective](https://www.momat.go.jp/en/collection/s00221), Jiro Takamatsu. [Image and notes](swipe-board/x03-your-eye-is-wrong.md#chairs-and-the-table-in-perspective)
+- [The hanging pillar, Veerabhadra temple, Lepakshi](https://en.wikipedia.org/wiki/Veerabhadra_Temple,_Lepakshi), Vijayanagara builders. [Image and notes](swipe-board/x03-your-eye-is-wrong.md#the-hanging-pillar-veerabhadra-temple-lepakshi)
+
+<!-- SWIPE-BOARD:END -->
+
 ## Tier 3 — Best websites to discover more references
 
 These are discovery sources; see the relevant entries in [Inspiration discovery sources](discovery-sources.md) for verification, use notes and shared cautions.

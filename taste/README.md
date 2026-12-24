@@ -43,6 +43,7 @@ Do not copy layouts, copy, characters, imagery, objects, brand identities or dis
 4. Label claims **Documented**, **Interpretation**, **Hypothesis** or **Unknown**. Cite documented claims;
    call unsupported details unverified or omit them. A source's self-report is not independent measurement.
 5. Store notes and links only: no images, downloaded assets, copied site code or third-party design files.
+   The one exception is the [swipe board](swipe-board/README.md), which holds credited clips and images ([D-0027](../studio/decisions/0027-public-swipe-board.md)).
    A reference confers no permission to reproduce its work.
 6. For a new research document, use frontmatter with `type: research`, `status: reference`, `owner: founder`,
    `last_reviewed`, `review_every_days` and `sources` entries containing `title`, `url` and `accessed`.
@@ -50,13 +51,14 @@ Do not copy layouts, copy, characters, imagery, objects, brand identities or dis
 
 ## Taste Graph
 
-The [Taste Graph](graph/README.md) turns these lists into a local PostgreSQL knowledge graph of references, patterns, principles and anti-patterns ([D-0020](../studio/decisions/0020-taste-graph.md)). Agents load a reference pack from it through the [`3w-taste-graph`](../skills/3w-taste-graph/SKILL.md) skill before any creative-output task. Captured media and third-party text stay on the founder's machine, never in this repository.
+The [Taste Graph](graph/README.md) turns these lists into a local PostgreSQL knowledge graph of references, patterns, principles and anti-patterns ([D-0020](../studio/decisions/0020-taste-graph.md)). Agents load a reference pack from it through the [`3w-taste-graph`](../skills/3w-taste-graph/SKILL.md) skill before any creative-output task. Its captured media and third-party text stay on the founder's machine, never in this repository.
 
 ## File index
 
 | File | Purpose |
 | --- | --- |
 | [Swipe file](swipe-file.md) | Founder's three-tier master list and pick-list of website references. |
+| [Swipe board](swipe-board/README.md) | Clips, images and notes for the sites and works collected for the 3RDWRONG website. |
 | [Inspiration discovery sources](discovery-sources.md) | Discovery-source verification and use guidance. |
 | [Award Site Teardowns](award-site-teardowns.md) | Primary taste resource for structured award-site analysis; complements the original-site benchmarks and browser prompts in studio-websites.md. |
 | [Studio websites](studio-websites.md) | Six primary benchmarks, four further references, two provisional Indian leads, source checks and deep-study priorities. |

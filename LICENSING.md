@@ -32,7 +32,9 @@ The repository's MIT licence (code) and CC BY 4.0 licence (documentation) do not
 
 ## Third-party and excluded material
 
-Third-party material linked to or quoted for commentary remains under its owners' rights and terms. A citation does not relicense it. No third-party images are committed as repository assets.
+Third-party material linked to or quoted for commentary remains under its owners' rights and terms. A citation does not relicense it.
+
+The clips and images in `taste/swipe-board/media/` belong to the studios, artists, museums and photographers credited beside them. They are shown for commentary, by founder decision ([D-0027](studio/decisions/0027-public-swipe-board.md)). Neither licence in this repository covers them, except where an entry names its own open licence. No other third-party images are committed as repository assets.
 
 The name **3RDWRONG**, and any future logos or brand assets, are not licensed by MIT or CC BY 4.0. Trademark and brand rights are reserved.
 
