@@ -31,6 +31,7 @@ proposed and hypothesis entries are not approved policy.
 | [Growth defaults](0024-growth-defaults.md) | D-0024 | Growth defaults | approved | 2026-10-23 |
 | [Creative Technology selection policy](0025-creative-technology-selection-policy.md) | D-0025 | Creative Technology selection policy | approved | 2026-10-23 |
 | [Creative design studio wording](0026-creative-design-studio.md) | D-0026 | Creative design studio wording | approved | 2026-12-24 |
+| [Publish the swipe board with clips and images](0027-public-swipe-board.md) | D-0027 | Publish the swipe board with clips and images | approved | 2026-12-25 |
 
 D-0018 supersedes D-0001 and D-0002; their original text is retained as history.
 Approved direction does not promote the related positioning, offer, ICP,
